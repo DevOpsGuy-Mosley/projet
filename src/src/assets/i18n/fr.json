@@ -1722,10 +1722,6 @@
   "auto_chap_chap_garantees_title": "Sélectionnez le pack qui correspond le mieux à vos besoins",
   "recommended": "recommandé",
   "vehicle_payload": "Charge utile (en tonnes)",
-  "charge_utile_warning_message": "La charge utile maximale autorisée est de 7,5 tonnes.",
-  "annual_premium_from": "Prime annuelle à partir de",
-  "firstname_lastname__email_placeholder": "Récherchez par: Nom/Prénom/Email",
-  "EditLead": "Modification du prospect",
-  "lead_create_phone_no_exist": "Ce numéro de téléphone est déjà lié à un autre prospect. Merci de saisir une adresse e-mail ou de changer le numéro.",
-  "errors_lead_create_phone_no_exist_title": "Erreur : numéro déjà utilisé."
+  "charge_utile_warning_message": "La charge utile maximale autorisée est de 3,5 tonnes.",
+  "annual_premium_from": "Prime annuelle à partir de"
 }

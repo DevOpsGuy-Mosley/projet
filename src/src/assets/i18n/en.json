@@ -1731,9 +1731,5 @@
   "recommended": "recommended",
   "vehicle_payload": "Payload (in tons)",
   "charge_utile_warning_message": "The maximum payload is 7.5 tonnes.",
-  "annual_premium_from": "Annual premium from",
-  "firstname_lastname__email_placeholder": "Search by: Last name/First name/Email",
-  "EditLead": "Edit Lead",
-  "lead_create_phone_no_exist": "This phone number is already linked to another prospect. Please enter an email address or change the number.",
-  "errors_lead_create_phone_no_exist_title": "Error: number already in use."
+  "annual_premium_from": "Annual premium from"
 }

@@ -227,16 +227,17 @@ export class PolicyMngpolicyComponent implements OnInit {
           : PolicyStatusEnum.RENEWALS
             ? "renew"
             : "";
-    const newData = {
+
+    const newData: PolicyDetailsToTableData = {
       id: policyDetails.id ?? 0,
       contractNumber: policyDetails?.contractNumber ?? "",
-      dateOfEffect: (policyDetails?.dateEndEffect as string) ?? "",
-      dateEndEffect: (policyDetails?.dateOfEffect as string) ?? "",
+      dateOfEffect: policyDetails?.dateEndEffect ?? "",
+      dateEndEffect: policyDetails?.dateOfEffect ?? "",
       idDiapazon: policyDetails?.customer?.idDiapazon,
       nonLifeProduct: policyDetails?.nonLifeProduct,
       productModelCode: policyDetails?.productModel?.code,
       status: status,
-      expiration: (policyDetails?.expiration as string) ?? "",
+      expiration: policyDetails?.expiration ?? "",
       productModel: policyDetails?.productModel?.label ?? "",
       fullname: `${policyDetails?.customer?.firstname} ${policyDetails?.customer?.lastname}`,
       firstname: policyDetails?.customer?.firstname ?? "",
@@ -246,9 +247,15 @@ export class PolicyMngpolicyComponent implements OnInit {
       email: policyDetails?.customer?.email ?? "",
     };
 
-    this.policyDetailsToTable = [...this.policyDetailsToTable, ...[newData]];
-  }
+    // ✅ Check for duplicate using 'id'
+    const exists = this.policyDetailsToTable.some(
+      (item) => item.id === newData.id,
+    );
 
+    if (!exists) {
+      this.policyDetailsToTable = [...this.policyDetailsToTable, newData];
+    }
+  }
   filterPoliciesDetails() {
     const contractActif = this.policyDetailsList.filter(
       (policy) => policy.policyStatus.label === PolicyStatusEnum.ACTIF,
