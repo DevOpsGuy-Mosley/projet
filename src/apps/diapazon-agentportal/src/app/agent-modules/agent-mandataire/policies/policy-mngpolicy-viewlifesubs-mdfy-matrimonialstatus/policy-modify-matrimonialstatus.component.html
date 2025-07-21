@@ -1,0 +1,46 @@
+<form
+  [formGroup]="formModifyMatrimonialStatus"
+  (ngSubmit)="formModifyMatrimonialStatus.valid && btnUpdate()">
+  <div>
+    <h4>{{ "modify_matrstatus" | translate }}</h4>
+  </div>
+  <div class="row m-0" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-12"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "mtrmonal_stats" | translate }}</mat-label>
+      <mat-error *ngIf="formModifyMatrimonialStatus.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="ddnMatrimonialStatus">
+        <mat-option class="list_style" value="Single"
+          >{{ "single" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="Married"
+          >{{ "married" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="Divorced"
+          >{{ "divorced" | translate }}</mat-option
+        >
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+    </mat-form-field>
+  </div>
+  <div class="row m-0 flex-fill justify-content-end">
+    <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()"
+      >{{ "cancel" | translate }}</a
+    >
+    <button mat-flat-button class="confirmbtn" type="submit">
+      {{ "update" | translate }}
+    </button>
+  </div>
+</form>

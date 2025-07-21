@@ -1,0 +1,312 @@
+<p-toast position="top-center" key="tc"></p-toast>
+<form [formGroup]="myFormAPAClaim">
+  <div style="margin-top: 15px"></div>
+  <div style="overflow: hidden">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <label class="header"> {{ "clm_dclrn" | translate }} </label>
+    </div>
+
+    <div
+      class="row m-0 flex-fill"
+      style="
+        background-color: transparent;
+        padding-left: 1em;
+        padding-right: 1em;
+      ">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label style="text-align: justify"
+          >{{ "plcy_num" | translate }}</mat-label
+        >
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="text"
+          formControlName="policynoFormControl" />
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label style="text-align: justify"
+          >{{ "lst_name" | translate }}</mat-label
+        >
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="text"
+          formControlName="lastnameFormControl" />
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label style="text-align: justify"
+          >{{ "fst_name" | translate }}</mat-label
+        >
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="text"
+          formControlName="firstnameFormControl" />
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "typ_acdnt" | translate }}</mat-label>
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix>
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-select class="list_style" formControlName="accdntFormControl">
+          <mat-option class="list_style" value="Traffic accident"
+            >{{ "trfc_acdnt" | translate }}</mat-option
+          >
+          <mat-option class="list_style" value="Professional accident"
+            >{{ "prfsnl_acdnt" | translate }}
+          </mat-option>
+          <mat-option class="list_style" value="Others to specify"
+            >{{ "othr_spcfy" | translate }}</mat-option
+          >
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div
+      class="row m-0 flex-fill"
+      style="
+        background-color: transparent;
+        padding-left: 1em;
+        padding-right: 1em;
+      ">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>Date</mat-label>
+        <input
+          matInput
+          (click)="pickerdob1.open()"
+          (keydown)="(false)"
+          autocomplete="off"
+          [matDatepicker]="pickerdob1"
+          formControlName="dateFormControl" />
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix [for]="pickerdob1">
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-datepicker #pickerdob1></mat-datepicker>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "time" | translate }}</mat-label>
+        <input matInput type="time" formControlName="timeFormControl" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label style="text-align: justify"
+          >{{ "locn" | translate }}</mat-label
+        >
+        <input
+          matInput
+          placeholder="{{ 'type_here' | translate }}"
+          type="text"
+          formControlName="locationFormControl" />
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "ntre_dmgs" | translate }}</mat-label>
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix>
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+        <mat-select
+          class="list_style"
+          #ill
+          formControlName="damagesFormControl"
+          (ngModelChange)="onNatureChange(ill.value)">
+          <mat-option class="list_style" value="Corporal injuries"
+            >{{ "crprl_injrs" | translate }}</mat-option
+          >
+          <mat-option class="list_style" value="Permanent and Total Disability">
+            {{ "prmnt_tot_dsblty" | translate }}
+          </mat-option>
+          <mat-option class="list_style" value="Death"
+            >{{ "dth" | translate }}</mat-option
+          >
+        </mat-select>
+      </mat-form-field>
+    </div>
+    <div
+      class="row m-0 flex-fill"
+      style="
+        background-color: transparent;
+        padding-left: 1em;
+        padding-right: 1em;
+      ">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "crcmstnc" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="circumstancesFormControl" />
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.death === 'Death'">
+        <mat-label>{{ "nme_dclrnt" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="declarantFormControl" />
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.death === 'Death'">
+        <mat-label>{{ "cntct_o_dclrnt" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="contFormControl" />
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.death === 'Death'">
+        <mat-label>{{ "eml_dclrnt" | translate }}</mat-label>
+        <input
+          matInput
+          type="email"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="emailFormControl" />
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.death === 'Death'">
+        <mat-label>{{ "rltnshp_insrd" | translate }}</mat-label>
+        <mat-error *ngIf="myFormAPAClaim.invalid">
+          {{ "req_field" | translate }}
+        </mat-error>
+        <mat-datepicker-toggle matSuffix>
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+
+        <mat-select
+          class="list_style"
+          #ill
+          formControlName="relationFormControl">
+          <mat-option class="list_style" value="Cousine">Cousine</mat-option>
+          <mat-option class="list_style" value="Tante">Tante</mat-option>
+          <mat-option class="list_style" value="Frère">Frère</mat-option>
+          <mat-option class="list_style" value="Cousin">Cousin</mat-option>
+          <mat-option class="list_style" value="Fille">Fille</mat-option>
+          <mat-option class="list_style" value="Père">Père</mat-option>
+          <mat-option class="list_style" value="Petite Fille"
+            >Petite Fille</mat-option
+          >
+          <mat-option class="list_style" value="Petit Fils"
+            >Petit Fils</mat-option
+          >
+          <mat-option class="list_style" value="Grand Mère"
+            >Grand Mère</mat-option
+          >
+          <mat-option class="list_style" value="Epoux">Epouxe</mat-option>
+          <mat-option class="list_style" value="Mère">Mère</mat-option>
+          <mat-option class="list_style" value="Neveu">Neveu</mat-option>
+          <mat-option class="list_style" value="Nièce">Nièce</mat-option>
+          <mat-option class="list_style" value="Autre">Autre</mat-option>
+          <mat-option class="list_style" value="Sœur">Sœur</mat-option>
+          <mat-option class="list_style" value="Fils">Fils</mat-option>
+          <mat-option class="list_style" value="Oncle">Oncle</mat-option>
+          <mat-option class="list_style" value="Epouse">Epouse</mat-option>
+          <mat-option class="list_style" value="Autre">Autre</mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field class="col-lg-3" appearance="fill">
+        <mat-label>{{ "id_insrd" | translate }}</mat-label>
+        <mat-toolbar>
+          <input matInput [value]="this.idinsured" readonly name="File" />
+          <img src="assets/images/upload.svg" />
+        </mat-toolbar>
+        <input
+          type="file"
+          #uploadControl
+          id="fileControlInput"
+          (change)="onChange($event)"
+          formControlName="uploadfileFormControl" />
+      </mat-form-field>
+      <div class="row m-0 flex-fill justify-content-end">
+        <button
+          mat-flat-button
+          type="submit"
+          (click)="btnSubmit()"
+          class="submitbtn col-md-1"
+          style="margin-top: 5%">
+          {{ "submit" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</form>

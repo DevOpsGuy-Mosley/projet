@@ -1,17 +1,15 @@
 {
   "root": true,
-  "ignorePatterns": ["projects/**/*"],
+  "ignorePatterns": ["**/*"],
   "overrides": [
     {
       "files": ["*.ts"],
       "parserOptions": {
-        "project": ["**/tsconfig.json"],
         "createDefaultProgram": true,
         "ecmaVersion": 2020,
         "sourceType": "module",
         "tsconfigRootDir": "__dirname"
       },
-
       "parser": "@typescript-eslint/parser",
       "extends": [
         "eslint:recommended",
@@ -41,13 +39,44 @@
         "@typescript-eslint/no-empty-function": "off",
         "@angular-eslint/no-empty-lifecycle-method": "off",
         "@typescript-eslint/no-explicit-any": ["off"],
-        "prettier/prettier": ["error", { "endOfLine": "lf" }]
+        "prettier/prettier": [
+          "error",
+          {
+            "endOfLine": "lf"
+          }
+        ]
       }
     },
     {
       "files": ["*.html"],
       "extends": ["plugin:@angular-eslint/template/recommended"],
-      "rules": { "prettier/prettier": ["error", { "parser": "angular" }] }
+      "rules": {
+        "prettier/prettier": [
+          "error",
+          {
+            "parser": "angular"
+          }
+        ]
+      }
+    },
+    {
+      "files": ["*.ts", "*.tsx", "*.js", "*.jsx"],
+      "rules": {
+        "@nx/enforce-module-boundaries": [
+          "error",
+          {
+            "enforceBuildableLibDependency": true,
+            "allow": [],
+            "depConstraints": [
+              {
+                "sourceTag": "*",
+                "onlyDependOnLibsWithTags": ["*"]
+              }
+            ]
+          }
+        ]
+      }
     }
-  ]
+  ],
+  "plugins": ["@nx"]
 }

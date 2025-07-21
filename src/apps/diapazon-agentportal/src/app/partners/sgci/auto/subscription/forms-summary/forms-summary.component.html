@@ -1,0 +1,405 @@
+<form
+  id="summary-forms"
+  [formGroup]="autoSubscriptionForms"
+  class="summary-forms mt-4">
+  <div
+    class="row m-0 flex-fill gap-2"
+    style="background-color: transparent"
+    formGroupName="formsSummary">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field class="col-lg-3" appearance="outline">
+        <mat-label>{{ "efft_date" | translate }}</mat-label>
+        <input
+          matInput
+          (click)="pickerdob.open()"
+          (keydown)="(false)"
+          autocomplete="off"
+          [matDatepicker]="pickerdob"
+          formControlName="effectiveDate"
+          [min]="minDate" />
+
+        <mat-datepicker-toggle matSuffix [for]="pickerdob">
+        </mat-datepicker-toggle>
+        <mat-datepicker #pickerdob></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="mat-accordion-container mb-3">
+      <!-- <mat-accordion multi class="mat-accordion sgci-mat-accordion">
+        <mat-expansion-panel class="color mat-expansion-panel">
+          <mat-expansion-panel-header
+            class="mat-expansion-panel-header mat-expansion-panel-header-items">
+            <mat-panel-title
+              class="question mat-panel-title"
+              style="justify-content: space-between">
+              {{ "partner_information" | translate }}
+              <button
+                mat-flat-button
+                class="btn-edt"
+                (click)="handleEdition(0)">
+                {{ "edt" | translate }}
+              </button>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="row m-0 flex-fill" style="background-color: transparent">
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "Intermediate_code" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="codePartner" />
+            </mat-form-field>
+
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "FirstName" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="namePartner" />
+            </mat-form-field>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion> -->
+
+      <!-- <hr class="sgci-diviser-accordion" /> -->
+
+      <mat-accordion multi class="mat-accordion sgci-mat-accordion">
+        <mat-expansion-panel class="color mat-expansion-panel">
+          <mat-expansion-panel-header
+            class="mat-expansion-panel-header mat-expansion-panel-header-items">
+            <mat-panel-title
+              class="question mat-panel-title"
+              style="justify-content: space-between">
+              {{ "vehicle_information" | translate }}
+              <button
+                mat-flat-button
+                class="btn-edt"
+                (click)="handleEdition(1)">
+                {{ "edt" | translate }}
+              </button>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="row m-0 flex-fill" style="background-color: transparent">
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "mke" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="make" />
+            </mat-form-field>
+
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "mdl" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="model" />
+            </mat-form-field>
+
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "registrationno_label" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="registrationNo" />
+            </mat-form-field>
+
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "chsis_no" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="chassisNo" />
+            </mat-form-field>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+
+      <hr class="sgci-diviser-accordion" />
+
+      <mat-accordion multi class="mat-accordion sgci-mat-accordion">
+        <mat-expansion-panel class="color mat-expansion-panel">
+          <mat-expansion-panel-header
+            class="mat-expansion-panel-header mat-expansion-panel-header-items">
+            <mat-panel-title
+              class="question mat-panel-title"
+              style="justify-content: space-between">
+              {{ "driver_information" | translate }}
+              <button
+                mat-flat-button
+                class="btn-edt"
+                (click)="handleEdition(2)">
+                {{ "edt" | translate }}
+              </button>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <div class="row m-0 flex-fill" style="background-color: transparent">
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "plc_obtning" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="obtainedPlace" />
+            </mat-form-field>
+
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "ctgry" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="drivingLicenceCategory" />
+            </mat-form-field>
+
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "num" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="drivingLicenceNo" />
+            </mat-form-field>
+
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "dt_obtning" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="dateObtained" />
+            </mat-form-field>
+
+            @if (!isUsualdriver) {
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "ttl" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="drivingTitle" />
+            </mat-form-field>
+
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "FirstName" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="firstname" />
+            </mat-form-field>
+
+            <mat-form-field
+              class="col-lg-12 read-only-form-field"
+              appearance="fill">
+              <mat-label>{{ "Contact" | translate }}</mat-label>
+              <input
+                matInput
+                readonly
+                type="text"
+                placeholder="{{ 'type_here' | translate }}"
+                formControlName="contact" />
+            </mat-form-field>
+            }
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+
+      <hr class="sgci-diviser-accordion" />
+    </div>
+
+    <div class="signature-block">
+      <div
+        class="checkbox row m-0 flex-fill gap-2 d-flex justify-content-center">
+        <section
+          class="sgci-section col-sm-12 col-md-12 col-lg-6 m-0 flex-fill"
+          style="background-color: transparent">
+          <mat-checkbox
+            class="mat-checkbox col-md-3"
+            [ngModel]="isCorrectInfoAccepted"
+            #checkacceptInfo
+            formControlName="acceptExactInfos"
+            (change)="chkAcceptCorrectInfo(checkacceptInfo.checked)">
+            {{ "hv_prvd" | translate }}<a (click)="linkCorrectInfo()">
+              <u class="terms"> {{ "correct_info" | translate }} </u>
+            </a>
+          </mat-checkbox>
+        </section>
+
+        <section
+          class="sgci-section col-sm-12 col-md-12 col-lg-6 m-0 flex-fill"
+          style="background-color: transparent">
+          <mat-checkbox
+            class="mat-checkbox col-md-3"
+            [checked]="isAccepted"
+            #checkaccept
+            formControlName="acceptGeneralInfo"
+            (change)="chkaccept(checkaccept.checked)">
+            {{ "acpt_trms" | translate }}
+            <a (click)="linkTerms()">
+              <u class="terms"> {{ "terms" | translate }}</u>
+            </a>
+          </mat-checkbox>
+        </section>
+      </div>
+
+      <div class="row m-0 flex-fill">
+        <mat-radio-group
+          (change)="onChange($event)"
+          class="row gap-2 sgci-mat-radio-group">
+          <mat-radio-button
+            class="radio-option col-sm-12 col-md-4 col-lg-2"
+            value="1"
+            [checked]="true">
+            {{ "Signez ici avec votre doigt" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            class="radio-option col-sm-12 col-md-6 col-lg-2"
+            value="2">
+            {{ "upload_sign" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <div class="column-gap-4 row signature-container m-0 flex-fill">
+        @if (signselection === "2") {
+        <div
+          class="col-sm-12 col-md-6 col-lg-4 d-flex uploadfile-container flex-column form-group">
+          <mat-form-field appearance="outline">
+            <mat-toolbar>
+              <mat-icon style="color: #0075c9">camera_enhance</mat-icon>
+              <input
+                matInput
+                value="{{ signfilename | translate }}"
+                readonly
+                name="File"
+                multiple />
+            </mat-toolbar>
+            <input
+              type="file"
+              accept=".jng, .jpeg, .jpg, .pdf"
+              #uploadControl
+              class="fileControlInput"
+              (change)="signuploadChange($event)" />
+          </mat-form-field>
+        </div>
+        } @else if (signselection === "1") {
+        <div class="col-sm-2 col-md-3 mb-3 col-lg-4 signature-content">
+          <app-signature-pad-standalone
+            (drawStart)="signPadDraw()"
+            #signature
+            style="background-color: white"
+            (drawEnd)="drawComplete($event)"
+            [options]="
+                this.signaturePadOptions
+              "></app-signature-pad-standalone>
+        </div>
+
+        <div class="row ps-5 mt-3 mb-4 flex-fill button-content">
+          <button
+            mat-flat-button
+            color="primary"
+            class="clearbtn col-sm-2 col-md-2 col-lg-1"
+            (click)="btnClearSign()">
+            {{ "clear" | translate }}
+          </button>
+        </div>
+        }
+      </div>
+
+      <div class="checkbox row m-0 flex-fill d-flex justify-content-center">
+        <h5 class="header-title text-center">
+          {{ "Choisissez comment vous souhaitez recevoir les mises à jour :" |
+          translate }}
+        </h5>
+
+        <section
+          class="sgci-section col-sm-12 col-md-12 col-lg-6 m-0 flex-fill section"
+          style="background-color: transparent">
+          <mat-checkbox
+            class="mat-checkbox col-md-3"
+            #checkacceptInfo
+            (change)="messageReceptionChoice('WhatsApp')">
+            {{ "WhatsApp" | translate }}<a (click)="linkCorrectInfo()"></a>
+          </mat-checkbox>
+        </section>
+
+        <section
+          class="sgci-section col-sm-12 col-md-12 col-lg-6 m-0 flex-fill section"
+          style="background-color: transparent">
+          <mat-checkbox
+            class="mat-checkbox col-md-3"
+            [checked]="isAccepted"
+            #checkaccept
+            (change)="messageReceptionChoice('WhatsApp')">
+            {{ "Email" | translate }}<a (click)="linkTerms()"></a>
+          </mat-checkbox>
+        </section>
+      </div>
+    </div>
+
+    <div
+      class="row gap-4 m-0 flex-fill justify-content-center button-group sgci-button-group">
+      <button
+        mat-stroked-button
+        color="primary"
+        matStepperPrevious
+        class="previs-button order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+        {{ "previs" | translate }}
+      </button>
+
+      <button
+        mat-flat-button
+        color="primary"
+        [disabled]="
+          autoSubscriptionForms?.get('driverInfoForms')?.invalid ||
+          !isApproved()
+        "
+        matStepperNext
+        class="next-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </div>
+</form>

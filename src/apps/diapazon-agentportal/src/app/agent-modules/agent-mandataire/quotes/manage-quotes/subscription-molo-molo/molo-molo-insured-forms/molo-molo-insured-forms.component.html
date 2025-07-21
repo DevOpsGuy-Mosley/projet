@@ -1,0 +1,398 @@
+<form
+  id="molo-molo-insured-forms"
+  [formGroup]="subscriptionMoloMoloForms"
+  class="row molo-molo-insured-forms g-4 p-2 mb-5">
+  <div formGroupName="moloMoloInsuredForms" class="from-group-container">
+    <h5 id="insure-form-title" class="title text-start mb-4">
+      {{ "molo_molo_insured_form_title" | translate }}
+    </h5>
+    <div class="upload-id-document pt-4 gap-2 form-group">
+      <div
+        class="d-flex justify-content-center agent-uploadfile-container gap-5 form-group">
+        <mat-form-field
+          [ngClass]="!isEditable ? 'readonly-form-field' : ''"
+          appearance="outline"
+          class="col-sm-12 col-md-12 col-lg-6 uploadfile-content">
+          <mat-toolbar class="mat-toolbar gap-3 d-flex justify-content-center">
+            <img
+              id="product-voyage-image"
+              mat-card-image
+              src="assets\images\upload.svg"
+              alt="upload"
+              width="30" />
+            <input
+              matInput
+              id="uploadIdDocumentName"
+              value="{{ uploadIdDocumentName | translate }}"
+              readonly
+              name="File"
+              accept=".jng, .jpeg, .jpg, .pdf"
+              capture="environment"
+              multiple />
+          </mat-toolbar>
+          <input
+            type="file"
+            accept=".jng, .jpeg, .jpg, .pdf"
+            capture="environment"
+            #uploadDamagePhotoControl
+            class="fileControlInput"
+            (change)="handleUploadIdDocument($event)" />
+        </mat-form-field>
+        @if (isEmailExit) {
+        <div class="p-2 justify-content-end">
+          @if (isEditable) {
+          <button
+            id="btn-edit"
+            color="primary"
+            (click)="onEdit()"
+            mat-flat-button>
+            Modifier
+          </button>
+          } @else {
+          <button
+            id="btn-set-edit"
+            color="primary"
+            (click)="onsetEdit()"
+            mat-flat-button>
+            Editer
+          </button>
+          }
+        </div>
+        }
+      </div>
+    </div>
+    <div
+      class="row m-0 flex-fill vehicul-form-field form-group-container justify-content-center">
+      <div
+        class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "fst_name" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          [ngClass]="!isEditable ? 'readonly-form-field' : ''"
+          appearance="outline"
+          class="mat-form-field">
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="firstname"
+            [ngClass]="!isEditable ? 'readonly-input' : ''"
+            [readonly]="!isEditable"
+            required />
+          <mat-error class="mb-sm-4 mat-error" *ngIf="firstnameControlErrors">
+            {{ firstnameControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "lst_name" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          [ngClass]="!isEditable ? 'readonly-form-field' : ''"
+          appearance="outline"
+          class="mat-form-field">
+          <input
+            matInput
+            required
+            [ngClass]="!isEditable ? 'readonly-input' : ''"
+            [readonly]="!isEditable"
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="lastname" />
+          <mat-error class="mb-sm-4 mat-error" *ngIf="lastnameControlErrors">
+            {{ lastnameControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div
+      class="row m-0 flex-fill vehicul-form-field form-group-container justify-content-center">
+      <div
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "dob" | translate }} <span class="no-star">*</span></mat-label
+        >
+
+        <mat-form-field
+          [ngClass]="!isEditable ? 'readonly-form-field' : ''"
+          class="mat-form-field"
+          appearance="outline">
+          <input
+            matInput
+            [readonly]="!isEditable"
+            [ngClass]="!isEditable ? 'readonly-input' : ''"
+            (click)="pickerdob.open()"
+            #dateValue
+            (keydown)="(false)"
+            autocomplete="off"
+            [matDatepicker]="pickerdob"
+            formControlName="birthdate"
+            [max]="validateDateOfBirthService.dateOfBirthMax()"
+            (ngModelChange)="
+              validateDateOfBirthService.handleAgeValidations(
+                $event,
+                moloMoloInsuredForms,
+                'birthdate'
+              )
+            "
+            required />
+          <mat-datepicker-toggle matSuffix [for]="pickerdob">
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdob></mat-datepicker>
+          <mat-error *ngIf="birthdateControlErrors">
+            {{ birthdateControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "birth_place" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          [ngClass]="!isEditable ? 'readonly-form-field' : ''"
+          class="mat-form-field"
+          appearance="outline">
+          <input
+            matInput
+            [ngClass]="!isEditable ? 'readonly-input' : ''"
+            [readonly]="!isEditable"
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            formControlName="birthplace"
+            required />
+
+          <mat-error *ngIf="birthplaceControlErrors">
+            {{ birthplaceControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div
+      class="row m-0 flex-fill vehicul-form-field form-group-container justify-content-center">
+      <div
+        class="col-sm-12 col-md-12 col-lg-6 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "id_card_type" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+
+        <mat-form-field class="mat-form-field" appearance="outline">
+          <mat-select
+            class="list_style"
+            [disabled]="!isEditable"
+            matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            formControlName="idCardType"
+            required>
+            <mat-option class="list_style" value="CNI">
+              {{ "CNI" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="ATTESTATION">
+              {{ "identification_certificate" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="PASSPORT">
+              {{ "passeport" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="NON_DEFINI">
+              {{ "Other" | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="idCardTypeControlErrors">
+            {{ idCardTypeControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div
+        class="col-sm-12 col-md-12 col-lg-6 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "id_number" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          [ngClass]="!isEditable ? 'readonly-form-field' : ''"
+          class="mat-form-field"
+          appearance="outline">
+          <input
+            required
+            matInput
+            [ngClass]="!isEditable ? 'readonly-input' : ''"
+            [readonly]="!isEditable"
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            formControlName="idNumber" />
+          <mat-error *ngIf="idNumberControlErrors">
+            {{ idNumberControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+
+    <div
+      class="row m-0 flex-fill vehicul-form-field form-group-container justify-content-center">
+      <div
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "gender" | translate }} <span class="no-star">*</span></mat-label
+        >
+
+        <mat-form-field
+          [ngClass]="!isEditable ? 'readonly-form-field' : ''"
+          class="mat-form-field"
+          appearance="outline">
+          <mat-select
+            class="list_style"
+            [disabled]="!isEditable"
+            matNativeControl
+            formControlName="gender"
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            required>
+            @for (gender of genderOptions; track $index) {
+            <mat-option class="list_style" value="{{ gender.value }}">
+              {{ gender.label | translate }}
+            </mat-option>
+            }
+          </mat-select>
+          <mat-error *ngIf="genderControlErrors">
+            {{ genderControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "marital_status" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+
+        <mat-form-field class="mat-form-field" appearance="outline">
+          <mat-select
+            class="list_style"
+            matNativeControl
+            [disabled]="!isEditable"
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            formControlName="matrimonialstatus"
+            required>
+            <mat-option class="list_style" value="Single">
+              {{ "single" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Married">
+              {{ "married" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Divorced">
+              {{ "divorced" | translate }}
+            </mat-option>
+          </mat-select>
+
+          <mat-error *ngIf="matrimonialstatusControlErrors">
+            {{ matrimonialstatusControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+    <div
+      class="row m-0 flex-fill vehicul-form-field form-group-container justify-content-start">
+      <div
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "ph_no" | translate }} <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          [ngClass]="!isEditable ? 'readonly-form-field' : ''"
+          class="mat-form-field"
+          appearance="outline">
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            maxlength="10"
+            minlength="10"
+            [ngClass]="!isEditable ? 'readonly-input' : ''"
+            [readonly]="!isEditable"
+            type="text"
+            formControlName="phone"
+            required />
+
+          <mat-error *ngIf="phoneNoFormControlErrors">
+            {{ phoneNoFormControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+        <mat-label class="label"
+          >{{ "geographical_location" | translate }}</mat-label
+        >
+        <mat-form-field
+          [ngClass]="!isEditable ? 'readonly-form-field' : ''"
+          class="mat-form-field"
+          appearance="outline">
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            type="text"
+            [ngClass]="!isEditable ? 'readonly-input' : ''"
+            [readonly]="!isEditable"
+            formControlName="address" />
+          <mat-error *ngIf="addressControlErrors">
+            {{ addressControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+    </div>
+  </div>
+  <div class="row m-0 flex-fill justify-content-start mt-4 button-group">
+    <div
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+      <button
+        mat-stroked-button
+        color="primary"
+        id="previousbtnview"
+        matStepperPrevious
+        class="p-4 order-last order-sm-last order-md-first order-lg-first">
+        {{ "previs" | translate }}
+      </button>
+    </div>
+    <div
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+      @if (isEmailExit) {
+      <button
+        mat-flat-button
+        matStepperNext
+        [disabled]="
+            subscriptionMoloMoloForms?.get('moloMoloInsuredForms')?.invalid
+          "
+        [ngClass]="{
+            btndisabled: subscriptionMoloMoloForms?.get('moloMoloInsuredForms')
+              ?.invalid,
+          }"
+        color="primary"
+        class="new-btn-next p-4">
+        {{ "next" | translate }}
+      </button>
+      } @else {
+      <button
+        mat-flat-button
+        [disabled]="
+            subscriptionMoloMoloForms?.get('moloMoloInsuredForms')?.invalid
+          "
+        [ngClass]="{
+            btndisabled: subscriptionMoloMoloForms?.get('moloMoloInsuredForms')
+              ?.invalid,
+          }"
+        color="primary"
+        (click)="handleAddCustomer()"
+        class="new-btn-next p-4">
+        {{ "add_nw_cust" | translate }}
+      </button>
+      }
+    </div>
+  </div>
+</form>

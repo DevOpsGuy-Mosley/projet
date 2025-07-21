@@ -1,0 +1,118 @@
+<form
+  id="payment-forms"
+  [formGroup]="autoSubscriptionForms"
+  class="payment-forms mt-5">
+  <div class="row mt-5 gap-4 m-0 flex-fill justify-content-center">
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "holder_s_name" | translate }}</mat-label>
+      <mat-form-field
+        class="col-sm-12 col-md-12 col-lg-12"
+        appearance="outline"
+        formGroupName="paymentForms">
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="holdersName" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div
+    class="row m-0 flex-fill justify-content-center"
+    style="background-color: transparent">
+    <div class="col-sm-4 col-md-4 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "card_no" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="paymentForms">
+        <input
+          matInput
+          type="text"
+          placeholder="XXXXX"
+          formControlName="cardNumber" />
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-2 col-md-4 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "CVV" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="paymentForms">
+        <input
+          matInput
+          type="text"
+          placeholder="XXX"
+          formControlName="securityCode" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div
+    class="row m-0 flex-fill justify-content-center"
+    style="background-color: transparent">
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "expiry_month" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="paymentForms">
+        <mat-select
+          class="list_style"
+          matNativeControl
+          placeholder="{{ 'select_field_placeholder' | translate }}"
+          formControlName="expirationMonth">
+          @for (month of months; track month; let idx = $index) {
+          <mat-option class="list_style" value="MISTER">{{ month }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column">
+      <mat-label class="label">{{ "expiry_year" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="paymentForms">
+        <mat-select
+          class="list_style"
+          matNativeControl
+          placeholder="{{ 'select_title' | translate }}"
+          formControlName="expirationYear">
+          @for (year of nextYears; track year; let idx = $index) {
+          <mat-option class="list_style" value="MISTER">{{ year }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div class="row m-0 flex-fill form-group-amount last-block mb-3">
+    <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+      <mat-label class="label">{{ "Montant total" | translate }}</mat-label>
+      <mat-form-field
+        class="col-lg-4 read-only-form-field"
+        appearance="fill"
+        formGroupName="paymentForms">
+        <input
+          matInput
+          readonly
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="totalAmount" />
+      </mat-form-field>
+    </div>
+  </div>
+
+  <div
+    class="row mt-5 gap-4 m-0 flex-fill justify-content-center sgci-button-group">
+    <button
+      mat-stroked-button
+      color="primary"
+      matStepperPrevious
+      class="previs-button order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "previs" | translate }}
+    </button>
+
+    <button
+      mat-flat-button
+      color="primary"
+      [disabled]="autoSubscriptionForms?.get('vehicleInfoForms')?.invalid"
+      matStepperNext
+      (click)="onBuySubmited()"
+      class="next-button order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+      {{ "Payer" | translate }}
+    </button>
+  </div>
+</form>

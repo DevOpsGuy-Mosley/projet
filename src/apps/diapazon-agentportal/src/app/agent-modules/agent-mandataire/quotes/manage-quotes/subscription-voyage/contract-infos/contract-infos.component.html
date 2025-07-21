@@ -1,0 +1,69 @@
+<div class="contract-infos">
+  <div class="contract-infos-content gap-4 container">
+    <div class="row mb-4 gap-4 dates-content">
+      <div class="col-sm-12 col-md-4 col-lg-3">
+        <span id="departure-date-title"
+          >{{ "departure_date" | translate }}:</span
+        >
+        <span class="ms-1 item-value" id="departure-date-value">
+          {{ contractInfoFormsDefaultData?.departureDate }}
+        </span>
+      </div>
+
+      <div class="col-sm-12 col-md-4 col-lg-3">
+        <span id="return-date-title">{{ "return_date" | translate }}:</span>
+        <span class="ms-1 item-value" id="return-date-value">
+          {{ contractInfoFormsDefaultData?.arrivalDate }}
+        </span>
+      </div>
+      <div class="col-sm-12 col-md-4 col-lg-3 significant-values">
+        <span id="expiration-date-title"
+          >{{ "expiration_date" | translate }}:</span
+        >
+        <span class="ms-1">
+          {{ contractInfoFormsDefaultData?.expirationDate }}
+        </span>
+      </div>
+      <div class="col-sm-12 col-md-4 col-lg-3 significant-values">
+        <span id="cont_length-title">{{ "cont_length" | translate }}:</span>
+        <span class="ms-1">
+          {{ contractInfoFormsDefaultData?.periodValidity }}</span
+        >
+      </div>
+
+      <div class="col-sm-12 col-md-4 col-lg-3">
+        <span>{{ "destination" | translate }}:</span>
+        <span class="ms-1 item-value">
+          {{ contractInfoFormsDefaultData?.destination }}</span
+        >
+      </div>
+
+      <div class="col-sm-12 col-md-4 col-lg-3">
+        <span>{{ "premium_payable" | translate }}:</span>
+        <span class="ms-1 item-value">
+          {{ formateNumbeService.handleFormateCurrentNumber(
+          contractInfoFormsDefaultData?.primeTTC ) }}</span
+        >
+      </div>
+    </div>
+
+    <div class="row button-group gap-4 m-0 flex-fill justify-content-end">
+      <button
+        mat-stroked-button
+        color="primary"
+        id="btn-previous"
+        matStepperPrevious
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-3 col-lg-1">
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        color="primary"
+        matStepperNext
+        id="btn-save"
+        class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-3 col-lg-1">
+        {{ "next" | translate }}
+      </button>
+    </div>
+  </div>
+</div>

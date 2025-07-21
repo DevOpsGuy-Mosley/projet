@@ -1,0 +1,102 @@
+<form [formGroup]="FGviewMotoQuote">
+  <div style="margin-top: 15px"></div>
+  <div class="bodystyle">
+    <div style="margin-top: 15px"></div>
+    <div class="row m-0 flex-fill">
+      <label class="label">{{ "Simulation_details" | translate }}</label>
+    </div>
+    <div class="row m-0 flex-fill">
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> {{ "prem_amt" | translate }} </label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label2">
+            {{ formateNumbeService.handleFormateCurrentNumber(totalAmount) }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 flex-fill justify-content-center">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> Profession</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label-content">
+            {{ inputsMotorcycle?.profession.toLocaleLowerCase() | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 flex-fill justify-content-center">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> {{ "cub_cap" | translate }}</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label-content"> {{ cylinder | translate }} </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label">{{ "start_date" | translate }} </label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label-content">
+            {{ inputsMotorcycle?.effectiveDate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> {{ "periodcty" | translate }}</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label-content">
+            {{ inputsMotorcycle?.periodicity.toString() | translate }}
+          </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label">{{ "seniority" | translate }} </label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label-content"> {{ seniority | translate }} </label>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2">
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label"> {{ "typeClient" | translate }}</label>
+        </div>
+        <div class="row m-0 flex-fill" style="background-color: transparent">
+          <label class="label-content"> {{ typeClient | translate }} </label>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 15px"></div>
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <h5 class="header">{{ "gurant_incld" | translate }}</h5>
+      <section class="example-section">
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="true"
+          [disabled]="true"
+          >{{ "public_liability" | translate }}
+        </mat-checkbox>
+
+        <mat-checkbox
+          class="example-margin col-md-2"
+          [checked]="true"
+          [disabled]="true"
+          >{{ "def_appeal" | translate }}
+        </mat-checkbox>
+
+        <div style="margin-top: 15px"></div>
+      </section>
+    </div>
+  </div>
+</form>

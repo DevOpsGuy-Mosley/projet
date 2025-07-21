@@ -1,0 +1,78 @@
+<div class="payment-by-orange-process-body">
+  <div class="otp-content" *ngIf="isAcceptOrangePayment">
+    <h5 clas="orange-paiement-header">
+      {{ "orange_paiement_header" | translate }}
+    </h5>
+    <div class="d-flex justify-content-center">
+      <p>{{ "orange_paiement_message" | translate }}</p>
+    </div>
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <form #myForm="ngForm" (ngSubmit)="onSendOtp(myForm)">
+        <mat-form-field class="col-md-6" appearance="fill">
+          <mat-label> {{ "orange_otp_infos" | translate }}</mat-label>
+          <input
+            matInput
+            class="color"
+            type="number"
+            id="otp"
+            name="otp"
+            ngModel
+            #otp="ngModel"
+            required />
+        </mat-form-field>
+        <mat-error
+          class="d-flex justify-content-start invalid-otp"
+          *ngIf="otp.invalid && otp.touched && otp.errors?.required">
+          {{ "otp_orange_field_warning" | translate }}
+        </mat-error>
+        <mat-error
+          *ngIf="isInvalidOTP"
+          class="d-flex justify-content-start invalid-otp"
+          role="alert">
+          {{ "invalid_otp_message" | translate }}
+        </mat-error>
+
+        <div class="row m-0 mt-4 gap-3 justify-content-end button-container">
+          <button
+            mat-stroked-button
+            color="primary"
+            (click)="goBack()"
+            class="btn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1"
+            style="margin-top: 5%">
+            {{ "cancel" | translate }}
+          </button>
+          <button
+            mat-flat-button
+            color="primary"
+            type="submit"
+            [disabled]="iscurrentSubmited || myForm.invalid"
+            class="btn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-2"
+            style="margin-top: 5%">
+            Ok
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <div class="orange-paiement-accept" *ngIf="!isAcceptOrangePayment">
+    <h5 class="orange-paiement-header">
+      {{ "orange_paiement_header" | translate }}
+    </h5>
+    <div class="content d-flex flex-column justify-content-center">
+      <p class="orange-paiement-accept-message-01">
+        {{ "orange_paiement_accept_message_01" | translate }}
+      </p>
+      <p>{{ "orange_paiement_accept_message_02" | translate }}</p>
+    </div>
+    <div class="row m-0 mt-4 justify-content-end button-container">
+      <button
+        mat-flat-button
+        color="primary"
+        (click)="onAcceptOrangePayment()"
+        class="btn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+        style="margin-top: 5%">
+        Ok
+      </button>
+    </div>
+  </div>
+</div>

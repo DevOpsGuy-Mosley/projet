@@ -1,0 +1,227 @@
+<div style="margin-top: 15px"></div>
+<form [formGroup]="myFormInfoBenef">
+  <div class="row m-0" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label> {{ "benf" | translate }} </mat-label>
+      <input
+        matInput
+        class="color"
+        [readonly]="this.type"
+        formControlName="txtbenficiary" />
+    </mat-form-field>
+
+    <label class="col-lg-1" (click)="onModify(this.type)">
+      {{ "modify" | translate }}
+    </label>
+  </div>
+  <div class="row m-0" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-2"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.type === false">
+      <mat-label>{{ "benf_type" | translate }}</mat-label>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-datepicker #dropdown></mat-datepicker>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        #benf
+        (valueChange)="onbenefchange(benf.value)"
+        formControlName="ddnbenficiary">
+        <mat-option class="list_style" value="LEGAL"
+          >{{ "lgl_bnfisr" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="BENEFICIAIRE"
+          >{{ "ad_bnfsry" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="No Changes"
+          >{{ "no_changes" | translate }}</mat-option
+        >
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div class="row m-0 justify-content-end" *ngIf="this.add">
+    <button (click)="AddBenefy()" mat-flat-button class="add_btn col-md-2">
+      {{ "ad_bnfsry" | translate }}
+    </button>
+  </div>
+
+  <div class="row m-0">
+    <div style="margin-top: 15px"></div>
+    <div *ngIf="this.addbenf === true">
+      <div
+        class="row m-0"
+        style="
+          background-color: transparent;
+          padding-left: 2.5em;
+          padding-right: 1em;
+        ">
+        <div class="col-lg-12 table">
+          <p-table
+            [value]="this.benefInfo"
+            styleClass="p-datatable-customers"
+            [rows]="10"
+            [autoLayout]="true"
+            [paginator]="true">
+            <ng-template pTemplate="header">
+              <tr class="head">
+                <th class="sr">{{ "srno" | translate }}</th>
+
+                <th>{{ "nme" | translate }}</th>
+                <th>{{ "gndr" | translate }}</th>
+                <th>{{ "d_o_b" | translate }}</th>
+                <th>{{ "rltnshp" | translate }}</th>
+                <th>{{ "benf_per" | translate }}</th>
+
+                <th>{{ "email" | translate }}</th>
+                <th>{{ "phn" | translate }}</th>
+
+                <th>{{ "modfy" | translate }}</th>
+                <th>{{ "dlt" | translate }}</th>
+              </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-rowIndex="rowIndex" let-value>
+              <tr>
+                <td>
+                  <span class="p-column-title">srno</span>
+                  <span>{{ rowIndex + 1 }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Name</span>
+                  <span>{{ value.firstName + " " + value.lastName }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Gender</span>
+                  <span *ngIf="value.gender === '1'">Féminin</span>
+                  <span *ngIf="value.gender === '0'">Masculin</span>
+                </td>
+                <td>
+                  <span class="p-column-title">D.O.B</span>
+                  <span>{{ value.dob }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Relationship</span>
+                  <span>{{ value.relationship }}</span>
+                  <!-- <span>*ngIf="value.relationship==='R011'">{{'wife' | translate}}</span>
+                  <span>*ngIf="value.relationship==='R012'">{{'husband' | translate}}</span> -->
+                </td>
+                <td>
+                  <span class="p-column-title">Benificiary Percentage</span>
+                  <span>{{ value.percentage }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Email</span>
+                  <span>{{ value.email }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Phone</span>
+                  <span>{{ value.phone }}</span>
+                </td>
+
+                <td>
+                  <a
+                    class="edit"
+                    (click)="
+                      btnEdit(value.firstName, value.lastName, value.email)
+                    "
+                    >Edit</a
+                  >
+                </td>
+
+                <td>
+                  <a
+                    class="delete"
+                    (click)="btnDelete(value.firstName, value.lastName)"
+                    >Delete</a
+                  >
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="this.nochange === true">
+    <div class="row m-0 justify-content-end">
+      <div style="margin-top: 15px"></div>
+      <div
+        class="row m-0"
+        style="
+          background-color: transparent;
+          padding-left: 2.5em;
+          padding-right: 1em;
+        ">
+        <div class="col-lg-12 table">
+          <p-table
+            [value]="benefy"
+            styleClass="p-datatable-customers"
+            [rows]="10"
+            [autoLayout]="true"
+            [paginator]="true">
+            <ng-template pTemplate="header">
+              <tr class="head">
+                <th class="sr">{{ "srno" | translate }}</th>
+
+                <th>{{ "nme" | translate }}</th>
+                <th>{{ "gndr" | translate }}</th>
+                <th>{{ "d_o_b" | translate }}</th>
+                <th>{{ "rltnshp" | translate }}</th>
+                <th>{{ "benf_per" | translate }}</th>
+
+                <th>{{ "email" | translate }}</th>
+                <th>{{ "phn" | translate }}</th>
+              </tr>
+            </ng-template>
+
+            <ng-template pTemplate="body" let-rowIndex="rowIndex" let-value>
+              <tr>
+                <td>
+                  <span class="p-column-title">srno</span>
+                  <span>{{ rowIndex + 1 }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Name</span>
+                  <span>{{ value.firstname + " " + value.lastname }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Gender</span>
+                  <span>{{ value.gender }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">D.O.B</span>
+                  <span>{{ value.birthdate | date: "dd/MM/yyyy" }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Relationship</span>
+                  <span>{{ value.relationshipCode }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Benificiary Percentage</span>
+                  <span>{{ value.percentageOfDistribution }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Email</span>
+                  <span>{{ value.email }}</span>
+                </td>
+                <td>
+                  <span class="p-column-title">Phone</span>
+                  <span>{{ value.phone }}</span>
+                </td>
+              </tr>
+            </ng-template>
+          </p-table>
+        </div>
+      </div>
+    </div>
+  </div>
+</form>

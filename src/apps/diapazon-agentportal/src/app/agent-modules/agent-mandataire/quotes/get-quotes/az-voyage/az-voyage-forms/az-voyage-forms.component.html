@@ -1,0 +1,126 @@
+<div
+  id="vayage-subscription-forms"
+  style="background-color: transparent"
+  class="aPa-subscription-forms"
+  [formGroup]="quoteVoyageForms">
+  <div class="row m-0 flex-fill">
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-4"
+      appearance="fill"
+      formGroupName="vayageSubscriptionForms">
+      <mat-label for="departureDate"
+        >{{ "departure_date" | translate }}</mat-label
+      >
+      <input
+        id="departureDate"
+        matInput
+        (click)="departuredate.open()"
+        autocomplete="off"
+        [matDatepicker]="departuredate"
+        [min]="minDate"
+        formControlName="departureDate"
+        (ngModelChange)="onDepartureDatechange($event)" />
+      <mat-datepicker-toggle matSuffix [for]="departuredate">
+      </mat-datepicker-toggle>
+      <mat-datepicker #departuredate></mat-datepicker>
+      <mat-error *ngIf="departureDateErrors">
+        {{ departureDateErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-4"
+      appearance="fill"
+      formGroupName="vayageSubscriptionForms">
+      <mat-label for="returnDate">{{ "return_date" | translate }}</mat-label>
+      <input
+        id="returnDate"
+        matInput
+        (click)="returnDate.open()"
+        autocomplete="off"
+        [matDatepicker]="returnDate"
+        [min]="currentDepartureDate"
+        formControlName="returnDate" />
+      <mat-datepicker-toggle matSuffix [for]="returnDate">
+      </mat-datepicker-toggle>
+      <mat-datepicker id="returnDate" #returnDate></mat-datepicker>
+      <mat-error *ngIf="returnDateErrors">
+        {{ returnDateErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-4"
+      appearance="fill"
+      formGroupName="vayageSubscriptionForms">
+      <mat-label for="dateOfBirth">{{ "dob" | translate }}</mat-label>
+      <input
+        id="dateOfBirth"
+        matInput
+        (click)="dateofbirth.open()"
+        autocomplete="off"
+        [matDatepicker]="dateofbirth"
+        [max]="minDate"
+        formControlName="dateOfBirth" />
+      <mat-datepicker-toggle matSuffix [for]="dateofbirth">
+      </mat-datepicker-toggle>
+      <mat-datepicker id="dateofbirth" #dateofbirth></mat-datepicker>
+      <mat-error *ngIf="dateOfBirthErrors">
+        {{ dateOfBirthErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-6 col-lg-4"
+      appearance="fill"
+      formGroupName="vayageSubscriptionForms">
+      <mat-label for="travelDestination"
+        >{{ "travel_destination" | translate }}</mat-label
+      >
+      <input
+        type="text"
+        placeholder="Selectionnez"
+        aria-label="country"
+        matInput
+        formControlName="travelDestination"
+        [matAutocomplete]="travelDestinationField" />
+      <mat-autocomplete
+        autoActiveFirstOption
+        #travelDestinationField="matAutocomplete">
+        <mat-option
+          class="list-style"
+          [value]="country.name_fr"
+          *ngFor="
+            let country of filteredTravelDestinationOptions | async;
+            trackBy: vehiculeDetailsTrackBy
+          ">
+          <span> {{ country.name_fr }} </span>
+        </mat-option>
+      </mat-autocomplete>
+      <mat-error *ngIf="travelDestinationErrors">
+        {{ travelDestinationErrors | translate }}
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row my-3 gap-4 flex-fill justify-content-end">
+    <button
+      mat-stroked-button
+      color="primary"
+      id="previousbtnview"
+      matStepperPrevious
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      id="nextbtn"
+      [disabled]="vayageSubscriptionForms?.invalid || isSubmitedLoading"
+      [class.spinner]="isSubmitedLoading"
+      (click)="onSubmit()"
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1">
+      {{ "calculate" | translate }}
+    </button>
+  </div>
+</div>

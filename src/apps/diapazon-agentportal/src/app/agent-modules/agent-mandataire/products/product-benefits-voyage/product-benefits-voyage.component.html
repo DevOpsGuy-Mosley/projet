@@ -1,0 +1,101 @@
+<div class="benefits-vayage-container">
+  <div class="row m-0 flex-fill label2 mb-5">
+    <ul class="d-flex flex-column mb-3 gap-4">
+      <li>{{ "benefit_az_voyage_message1" | translate }}</li>
+      <li>{{ "benefit_az_voyage_message2" | translate }}</li>
+      <li>{{ "benefit_az_voyage_message3" | translate }}</li>
+      <li>{{ "benefit_az_voyage_message4" | translate }}</li>
+    </ul>
+  </div>
+  <div class="table-container">
+    <p-table class="table" [value]="data">
+      <ng-template pTemplate="header">
+        <tr class="head">
+          <th></th>
+          <th class="header-items">
+            {{ "benefit_az_voyage_table_header1" | translate }}
+            <div class="header-option">Espace Shengen</div>
+          </th>
+          <th class="header-items">
+            {{ "benefit_az_voyage_table_header1" | translate }}
+            <div class="header-option">Monde Entier</div>
+          </th>
+          <th class="header-items">
+            {{ "benefit_az_voyage_table_header2" | translate }}
+            <div class="header-option">Espace Shengen</div>
+          </th>
+          <th class="header-items">
+            {{ "benefit_az_voyage_table_header2" | translate }}
+            <div class="header-option">Monde Entier</div>
+          </th>
+        </tr>
+      </ng-template>
+      <ng-template pTemplate="body" let-data>
+        <tr class="data">
+          <td>{{ "one_to_fiveteen_days" | translate }}</td>
+          <td>{{ data.OneTofiveteenDays.espaceShengen1 }}</td>
+          <td>{{ data.OneTofiveteenDays.mondeEntier1 }}</td>
+          <td>{{ data.OneTofiveteenDays.espaceShengen2 }}</td>
+          <td>{{ data.OneTofiveteenDays.mondeEntier2 }}</td>
+        </tr>
+        <tr class="data">
+          <td>{{ "sixteen_to_thirty_one" | translate }}</td>
+          <td>{{ data.sixteenToThirtyOne.espaceShengen1 }}</td>
+          <td>{{ data.sixteenToThirtyOne.mondeEntier1 }}</td>
+          <td>{{ data.sixteenToThirtyOne.espaceShengen2 }}</td>
+          <td>{{ data.sixteenToThirtyOne.mondeEntier2 }}</td>
+        </tr>
+        <tr class="data">
+          <td>{{ "thirty_tow_to_sixTy_one" | translate }}</td>
+          <td>{{ data.thirtyTowToSixTyOne.espaceShengen1 }}</td>
+          <td>{{ data.thirtyTowToSixTyOne.mondeEntier1 }}</td>
+          <td>{{ data.thirtyTowToSixTyOne.espaceShengen2 }}</td>
+          <td>{{ data.thirtyTowToSixTyOne.mondeEntier2 }}</td>
+        </tr>
+        <tr class="data">
+          <td>{{ "sixty_tow_to_ninety_tow" | translate }}</td>
+          <td>{{ data.sixtyTowToNinetyTow.espaceShengen1 }}</td>
+          <td>{{ data.sixtyTowToNinetyTow.mondeEntier1 }}</td>
+          <td>{{ data.sixtyTowToNinetyTow.espaceShengen2 }}</td>
+          <td>{{ data.sixtyTowToNinetyTow.mondeEntier2 }}</td>
+        </tr>
+        <tr class="data">
+          <td>{{ "sixty_tow_to_ninety_tow" | translate }}</td>
+          <td>
+            {{ data.ninetyThreeToOneHundredAndTwentyThree.espaceShengen1 }}
+          </td>
+          <td>{{ data.ninetyThreeToOneHundredAndTwentyThree.mondeEntier1 }}</td>
+          <td>
+            {{ data.ninetyThreeToOneHundredAndTwentyThree.espaceShengen2 }}
+          </td>
+          <td>{{ data.ninetyThreeToOneHundredAndTwentyThree.mondeEntier2 }}</td>
+        </tr>
+        <tr class="data">
+          <td>
+            {{ "ninety_three_to_one_hundred_and_twenty_three" | translate }}
+          </td>
+          <td>{{ data.sixMonthsMultiEntry.espaceShengen1 }}</td>
+          <td>{{ data.sixMonthsMultiEntry.mondeEntier1 }}</td>
+          <td>{{ data.sixMonthsMultiEntry.espaceShengen2 }}</td>
+          <td>{{ data.sixMonthsMultiEntry.mondeEntier2 }}</td>
+        </tr>
+        <tr class="data">
+          <td>{{ "six_months_multi_entry" | translate }}</td>
+          <td>{{ data.oneYearMonthMultiEntry.espaceShengen1 }}</td>
+          <td>{{ data.oneYearMonthMultiEntry.mondeEntier1 }}</td>
+          <td>{{ data.oneYearMonthMultiEntry.espaceShengen2 }}</td>
+          <td>{{ data.oneYearMonthMultiEntry.mondeEntier2 }}</td>
+        </tr>
+        <!-- <tr class="data">
+          <td>
+            {{ "one_year_month_multi_entry" | translate }}
+          </td>
+          <td>{{ data.OneTofiveteenDays.espaceShengen1 }}</td>
+          <td>{{ data.OneTofiveteenDays.mondeEntier1 }}</td>
+          <td>{{ data.OneTofiveteenDays.espaceShengen2 }}</td>
+          <td>{{ data.OneTofiveteenDays.mondeEntier2 }}</td>
+        </tr> -->
+      </ng-template>
+    </p-table>
+  </div>
+</div>

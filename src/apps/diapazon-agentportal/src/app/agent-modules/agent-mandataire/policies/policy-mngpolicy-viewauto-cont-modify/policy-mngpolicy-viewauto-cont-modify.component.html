@@ -1,0 +1,173 @@
+<form
+  [formGroup]="fgContractModify"
+  (ngSubmit)="fgContractModify.valid && btnUpdate()">
+  <div style="margin-top: 15px"></div>
+
+  <div>
+    <h4>Modify Contract Details</h4>
+  </div>
+
+  <div style="margin-top: 15px"></div>
+
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-md-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.optionsub === false">
+      <mat-label>{{ "optn_subs" | translate }}</mat-label>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="ddnOption">
+        <mat-option class="list_style" value="TIERS SIMPLE"
+          >{{ "single_third_party" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="TIERS COMPLET"
+          >{{ "complete_third_party" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="TOUS RISQUES"
+          >{{ "all_risk" | translate }}</mat-option
+        >
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-error *ngIf="fgContractModify.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-md-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.optionsub === true">
+      <mat-label>{{ "optn_subs" | translate }}</mat-label>
+      <input matInput readonly formControlName="ddnOption" />
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-md-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.duratncontrt === false">
+      <mat-label>{{ "durn_o_cntrct" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="ddnDurationOfContract" />
+      <mat-error *ngIf="fgContractModify.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-md-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.duratncontrt === true">
+      <mat-label>{{ "durn_o_cntrct" | translate }}</mat-label>
+      <input matInput readonly formControlName="ddnDurationOfContract" />
+      <mat-error *ngIf="fgContractModify.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-md-4"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "efft_date" | translate }}</mat-label>
+      <input matInput readonly formControlName="txtEffectiveDate" />
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-md-6"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.guranteesub === false">
+      <mat-label>{{ "guarantee_change" | translate }}</mat-label>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        #guarantee
+        (ngModelChange)="guaranteeChangeSelection(guarantee.value)"
+        formControlName="ddnGuaranteeChange">
+        <mat-option class="list_style" value="Yes"
+          >{{ "yes" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="No"
+          >{{ "no" | translate }}</mat-option
+        >
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-error *ngIf="fgContractModify.invalid">
+        {{ "req_field" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-md-6"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.guranteesub === true">
+      <mat-label>{{ "guarantee_change" | translate }}</mat-label>
+      <input matInput readonly formControlName="ddnGuaranteeChange" />
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-md-6"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.guaranteechangeselection === 'Yes'">
+      <mat-label> {{ "guarantees" | translate }} </mat-label>
+      <!-- <input matInput class="color" [readonly]="this.guarantee" formControlName="txtGuarantees"> -->
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="ddnGuarantees">
+        <mat-option
+          class="list_style"
+          *ngFor="
+            let value of this.profilePolicyResp.nonLifeMotorPolicies
+              .mandatoryGuarantes
+          "
+          value="{{ value.garantie }}"
+          >{{ value.garantie }}</mat-option
+        >
+      </mat-select>
+      <mat-datepicker-toggle matSuffix>
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+    </mat-form-field>
+    <mat-form-field
+      class="col-md-6"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired"
+      *ngIf="this.guaranteechangeselection === 'No'">
+      <mat-label> {{ "guarantees" | translate }} </mat-label>
+      <input matInput class="color" readonly formControlName="ddnGuarantees" />
+    </mat-form-field>
+  </div>
+
+  <div class="row m-0 flex-fill justify-content-end">
+    <a mat-flat-button class="cancelbtn" type="button" (click)="btnCancel()"
+      >{{ "cancel" | translate }}</a
+    >
+    <button mat-flat-button class="confirmbtn" type="submit">
+      {{ "update" | translate }}
+    </button>
+  </div>
+</form>

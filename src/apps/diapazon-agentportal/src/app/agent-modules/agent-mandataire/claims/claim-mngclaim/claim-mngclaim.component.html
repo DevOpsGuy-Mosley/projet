@@ -1,0 +1,158 @@
+<p-toast position="top-center" key="tc"></p-toast>
+<form [formGroup]="myFormCustomerClaims">
+  <div class="row m-5 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-lg-3"
+      appearance="fill"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>Date</mat-label>
+      <input
+        matInput
+        (click)="pickerdob.open()"
+        (keydown)="(false)"
+        autocomplete="off"
+        [matDatepicker]="pickerdob"
+        formControlName="dateFormControl"
+        [max]="maxDate"
+        #txtDate
+        (dateChange)="onClickSearch()" />
+      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+        <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob></mat-datepicker>
+    </mat-form-field>
+    <div class="col-lg-3">
+      <mat-checkbox
+        class="show"
+        formControlName="searchFormControl"
+        #chkshowall
+        (change)="chkShowall(chkshowall.checked)">
+        {{ "shw_al" | translate }}
+      </mat-checkbox>
+    </div>
+  </div>
+</form>
+
+<div style="margin-top: 15px"></div>
+<div
+  class="row m-0"
+  style="
+    background-color: transparent;
+    padding-left: 2.5em;
+    padding-right: 1em;
+  ">
+  <div class="col-lg-12">
+    <p-table
+      [value]="this.claimDetails"
+      styleClass="p-datatable-customers"
+      [rows]="10"
+      [autoLayout]="true"
+      [paginator]="true"
+      sortField="requestID"
+      [sortOrder]="-1">
+      <ng-template pTemplate="header">
+        <tr class="head">
+          <th class="sr">{{ "srno" | translate }}</th>
+
+          <th pSortableColumn="requestID">
+            {{ "clm_id" | translate }}<p-sortIcon
+              field="requestID"></p-sortIcon>
+            <p-columnFilter
+              type="text"
+              field="requestID"
+              display="menu"></p-columnFilter>
+          </th>
+          <th pSortableColumn="firstname">
+            {{ "name" | translate }}<p-sortIcon field="firstname"></p-sortIcon>
+            <p-columnFilter
+              type="text"
+              field="firstname"
+              display="menu"></p-columnFilter>
+          </th>
+          <th pSortableColumn="birthdate">
+            {{ "clm_dt" | translate }}<p-sortIcon
+              field="birthdate"></p-sortIcon>
+            <p-columnFilter
+              type="text"
+              field="birthdate"
+              display="menu"></p-columnFilter>
+          </th>
+          <th pSortableColumn="birthdate">
+            {{ "pho_no" | translate }}<p-sortIcon
+              field="birthdate"></p-sortIcon>
+            <p-columnFilter
+              type="text"
+              field="birthdate"
+              display="menu"></p-columnFilter>
+          </th>
+          <th pSortableColumn="birthdate">
+            {{ "mail" | translate }}<p-sortIcon field="birthdate"></p-sortIcon>
+            <p-columnFilter
+              type="text"
+              field="birthdate"
+              display="menu"></p-columnFilter>
+          </th>
+          <th pSortableColumn="">
+            {{ "product" | translate }}<p-sortIcon field=""></p-sortIcon>
+            <p-columnFilter
+              type="text"
+              field=""
+              display="menu"></p-columnFilter>
+          </th>
+          <th pSortableColumn="">
+            {{ "clm_typ" | translate }}<p-sortIcon field=""></p-sortIcon>
+            <p-columnFilter
+              type="text"
+              field=""
+              display="menu"></p-columnFilter>
+          </th>
+
+          <th>{{ "status" | translate }}</th>
+        </tr>
+      </ng-template>
+
+      <ng-template pTemplate="body" let-rowIndex="rowIndex" let-claimDetails>
+        <tr class="content">
+          <td>
+            <span class="p-column-title">srno</span>
+            <span>{{ rowIndex + 1 }}</span>
+          </td>
+          <td>
+            <span class="p-column-title">{{ "clm_id" | translate }}</span>
+            <span>{{ claimDetails.requestID }}</span>
+          </td>
+          <td>
+            <span class="p-column-title">{{ "name" | translate }}</span>
+            <span>{{ claimDetails.customerName }}</span>
+          </td>
+          <td>
+            <span class="p-column-title">{{ "clm_dt" | translate }}</span>
+            <span>{{ claimDetails.requestDate | date: "dd-MM-yyyy" }}</span>
+          </td>
+          <td>
+            <span class="p-column-title">{{ "pho_no" | translate }}</span>
+            <span>{{ claimDetails.phoneNumber }}</span>
+          </td>
+          <td>
+            <span class="p-column-title">{{ "mail" | translate }}</span>
+            <span>{{ claimDetails.customerEmail }}</span>
+          </td>
+          <td>
+            <span class="p-column-title">{{ "pdt" | translate }}</span>
+            <span>{{ claimDetails.product }}</span>
+          </td>
+
+          <td>
+            <span class="p-column-title">{{ "clm_typ" | translate }}</span>
+            <span>{{ claimDetails.category }}</span>
+          </td>
+
+          <td>
+            <span class="p-column-title">{{ "status" | translate }}</span>
+            <span>{{ claimDetails.status }}</span>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>

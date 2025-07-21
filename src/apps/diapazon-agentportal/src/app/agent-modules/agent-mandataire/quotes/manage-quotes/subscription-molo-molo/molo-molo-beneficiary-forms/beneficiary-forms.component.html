@@ -1,0 +1,154 @@
+<div class="beneficiary-forms mt-5">
+  <form
+    id="quote-auto-forms"
+    [formGroup]="subscriptionMoloMoloForms"
+    class="row form-group-container g-4">
+    <div class="row m-0 flex-fill choose-beneficiary-form-group py-4">
+      <h5 class="title text-start mb-4 ps-4">
+        {{ "molo_molo_beneficiary_form_title" | translate }}
+      </h5>
+      <div
+        class="col-sm-12 col-md-12 col-lg-12 mat-chip-set-container molo-molo-mat-chip-set-container">
+        <mat-radio-group class="mat-radio-group" aria-label="Select an option">
+          <mat-chip-set
+            aria-label="Fish selection"
+            class="mat-chip-set-content mat-chip-inline-table row m-0 flex-fill">
+            <mat-chip
+              value="Yes"
+              (click)="onSelectedBeneficiaryType('LEGAL')"
+              class="mat-chip p-2 col-sm-12 col-md-12 col-lg-12">
+              <mat-radio-button value="1">
+                {{ "legal_owners" | translate }}
+              </mat-radio-button>
+            </mat-chip>
+
+            <mat-chip
+              value="No"
+              (click)="onSelectedBeneficiaryType('AUTRES')"
+              class="mat-chip p-2 col-sm-12 col-md-12 col-lg-12">
+              <mat-radio-button value="2">
+                {{ "other_to_specify" | translate }}
+              </mat-radio-button>
+            </mat-chip>
+          </mat-chip-set>
+        </mat-radio-group>
+      </div>
+    </div>
+    @if (isOtherToSpecify) { @if (!isEnabledToAddBeneficiary) {
+    <app-beneficiary-forms-content
+      [isEditBeneficiary]="isEditBeneficiary"
+      (submitEditBeneficiary)="onsubmitEditBeneficiary($event)"
+      [beneficiaryEditData]="beneficiaryEditData"
+      [totalPercentage]="totalPercentage"
+      (handleSubmitBeneficiaryForm)="
+            onSubmitbeneficiaryForms($event)
+          "></app-beneficiary-forms-content>
+    } @else {
+    <div class="enabled-to-add-beneficiary gap-4">
+      <div
+        class="col-sm-12 col-md-12 col-lg-12 gap-2 p-3 mt-3 d-flex flex-column form-group">
+        <button
+          mat-flat-button
+          color="primary"
+          class="add_beneficiary p-4"
+          (click)="onAddBeneficiary()">
+          <mat-icon>add</mat-icon>
+          {{ "add_beneficiary" | translate }}
+        </button>
+      </div>
+      <div class="col-sm-12 col-md-12 col-lg-12 table-container">
+        <p-table class="table" [columns]="colunms" [value]="beneficiaries">
+          <ng-template pTemplate="header" let-columns>
+            <tr>
+              @for (col of columns; track $index) {
+              <th
+                *ngIf="col.field === 'actions'"
+                style="width: 10rem"
+                id="{{ $index }}">
+                {{ col.header | translate }}
+              </th>
+              <th *ngIf="col.field !== 'actions'" id="{{ $index }}">
+                {{ col.header | translate }}
+              </th>
+              }
+            </tr>
+          </ng-template>
+
+          <ng-template
+            pTemplate="body"
+            let-rowData
+            let-indexs="rowIndex"
+            let-columns="columns">
+            <tr>
+              @for (col of columns; track $index) {
+              <td>
+                @if (col.field === "percentage") {
+                <span class="percentage-span" matTextSuffix>
+                  {{ rowData[col.field] }}%</span
+                >
+                } @if (col.field === "actions") {
+                <span class="d-flex gap-2 buttons-group">
+                  <button
+                    mat-flat-button
+                    class="btn-edit"
+                    (click)="editBeneficiary(rowData, indexs)">
+                    <img
+                      id="product-voyage-image"
+                      mat-card-image
+                      src="assets\images\edit-icon.svg"
+                      alt="upload"
+                      width="20" />
+                  </button>
+                  <button
+                    mat-flat-button
+                    class="btn-delete"
+                    (click)="deleteBeneficiary(rowData, indexs)">
+                    <img
+                      id="product-voyage-image"
+                      mat-card-image
+                      src="assets\images\delete-icon.svg"
+                      alt="delete"
+                      width="20" />
+                  </button>
+                </span>
+                } @else if (col.field !== "percentage") { {{ rowData[col.field]
+                }} }
+              </td>
+              }
+            </tr>
+          </ng-template>
+        </p-table>
+      </div>
+    </div>
+    } } @if (isEnabledToAddBeneficiary || !isOtherToSpecify) {
+    <div class="row m-0 flex-fill justify-content-start mt-4 button-group">
+      <div
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group button-content">
+        <button
+          mat-stroked-button
+          color="primary"
+          id="previousbtnview"
+          matStepperPrevious
+          class="p-4 order-last order-sm-last order-md-first order-lg-first">
+          {{ "previs" | translate }}
+        </button>
+      </div>
+      <div
+        class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group button-content">
+        <button
+          mat-flat-button
+          matStepperNext
+          [disabled]="isTotalPercentageValid()"
+          [ngClass]="{
+              btndisabled: isTotalPercentageValid(),
+            }"
+          color="primary"
+          class="new-btn-next p-4"
+          (click)="onGoToNext()">
+          {{ "next" | translate }}
+        </button>
+      </div>
+    </div>
+    }
+  </form>
+</div>

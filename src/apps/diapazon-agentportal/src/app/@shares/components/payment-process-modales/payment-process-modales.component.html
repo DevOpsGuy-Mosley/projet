@@ -1,0 +1,154 @@
+<div class="payment-process-container">
+  <div class="befor-start-payment" *ngIf="!isValidatPaymentInfosDisplayed()">
+    <div class="mb-2" *ngIf="isTimeRemaining()">
+      <span>{{ "time_remaining" | translate }} </span>
+      <span> {{ minutes }} </span>
+      <span> {{ "minutes_and" | translate }} </span>
+      <span> {{ seconds }} </span>
+      <span>{{ "seconds" | translate }}</span>
+    </div>
+
+    <div *ngIf="isOrange">
+      <app-payment-by-orange-process
+        [invalidOTP]="invalidOTP"
+        [isSubmited]="isStartOrangePayment"
+        (sendStartPayment)="onStartOrangePayment($event)"
+        (goBackEvent)="goBack()"></app-payment-by-orange-process>
+    </div>
+
+    <div *ngIf="isWave">
+      <app-payment-bywave-process
+        [waveScannerUrl]="waveScannerUrl"
+        (goBackEvent)="goBack()"></app-payment-bywave-process>
+    </div>
+
+    <div *ngIf="isMoov">
+      <app-payment-bymoov-process
+        (goBackEvent)="goBack()"></app-payment-bymoov-process>
+    </div>
+
+    <div *ngIf="isMtn">
+      <app-payment-by-mtn-process
+        (goBackEvent)="goBack()"></app-payment-by-mtn-process>
+    </div>
+  </div>
+
+  <div
+    class="after-start-payment"
+    *ngIf="isCheckPaymentStatusSucess || isPaymentFailed">
+    <div *ngIf="isPaymentFailed; else loading">
+      <app-paymentfailed
+        (goBackEvent)="goBack()"
+        (reTryEvent)="onPaymentReload()"></app-paymentfailed>
+    </div>
+  </div>
+
+  <ng-template #loading>
+    <div class="start-mobile-payment-succes" *ngIf="isStartMobilePaymentSucess">
+      <div
+        *ngIf="isPaymentInProgress()"
+        class="payment-in-progress p-3 d-flex justify-content-center align-items-center">
+        <p>{{ "payment_in_progress" | translate }}</p>
+      </div>
+      <div
+        *ngIf="isContractGeneratInProgress()"
+        class="payment-in-progress p-3 d-flex justify-content-center align-items-center">
+        <p>{{ "contrat_generation_in_progress" | translate }}</p>
+      </div>
+
+      <div *ngIf="isValeblePaymentStatus" class="contrat-generation">
+        <app-payment-contract-generation-view
+          [isContractGenerated]="isContractGenerated"
+          [isFileGenerationFailed]="isFileGenerationFailed"
+          [contractNumber]="
+            contractNumber
+          "></app-payment-contract-generation-view>
+
+        <app-payment-retrocommission-view
+          [startCommitionMobilePaymentResp]="startCommitionMobilePaymentResp"
+          [isRetrocommussionFailed]="isRetrocommussionFailed"
+          [isCheckChapChapPaymentStatusSucces]="
+            isCheckChapChapPaymentStatusSucces
+          "
+          [isCheckChapChapPaymentStatusTimeout]="
+            isCheckChapChapPaymentStatusTimeout
+          "
+          [isCheckChapChapPaymentStatusFailed]="
+            isCheckChapChapPaymentStatusFailed
+          ">
+        </app-payment-retrocommission-view>
+        @if (isRetrocommussionFailed || isFileGenerationFailed) {
+        <div class="my-2 d-flex flex-column justify-content-center">
+          <div class="generation-failed-second_infos gap-3 my-2">
+            <p>{{ "generation_faill_second_infos" | translate }}</p>
+          </div>
+
+          <div>
+            <p>{{ "generation_faill_first_comple_infos" | translate }}</p>
+          </div>
+        </div>
+        } @else if (isCheckChapChapPaymentStatusSucces || isContractGenerated) {
+        <div
+          class="my-2 d-flex flex-column justify-content-center success-processing-messages-container">
+          <div
+            class="d-flex justify-content-center text-center success-processing-messages gap-3 my-2">
+            {{ "success_processing_messages" | translate }}
+          </div>
+        </div>
+        }
+
+        <div class="mt-2 contact-infos">
+          <div
+            class="d-flex contact-infos-content align-items-center justify-content-start gap-3 p-3">
+            <img
+              src="assets\images\icons\globe-to-address.svg"
+              alt="globe-to-address"
+              class="img-fluid" />
+            <a
+              href="https://www.ci.Sanlamallianz.com"
+              target="_blank"
+              rel="noopener">
+              www.ci.Sanlamallianz.com
+            </a>
+          </div>
+          <div
+            class="d-flex contact-infos-content align-items-center justify-content-start gap-3 p-3">
+            <img
+              src="assets\images\icons\call-icon.svg"
+              alt="call-icon"
+              class="img-fluid" />
+
+            {{ contactAllianz[1] }}
+          </div>
+          <div
+            class="d-flex contact-infos-content align-items-center justify-content-start gap-3 p-3">
+            <img
+              src="assets\images\icons\email-icon.svg"
+              alt="email-icon"
+              class="img-fluid" />
+
+            <a>{{ emailAllianz }}</a>
+          </div>
+        </div>
+
+        <div
+          class="row button-content m-0 gap-5 justify-content-center orange-page-button-container">
+          <button
+            mat-flat-button
+            color="primary"
+            (click)="onGenerationSuccess()"
+            class="btn col-sm-12 col-md-6 col-lg-2"
+            style="margin-top: 5%">
+            {{ "close" | translate }}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div *ngIf="isTimeout" class="timeout-failed">
+      <app-paymentfailed
+        (goBackEvent)="goBack()"
+        (reTryEvent)="onPaymentReload()"></app-paymentfailed>
+    </div>
+  </ng-template>
+</div>

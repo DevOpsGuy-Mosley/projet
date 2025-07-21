@@ -1,0 +1,160 @@
+<div class="quote-auto-view mt-3">
+  <div
+    class="row m-0 flex-fill"
+    style="background-color: transparent"
+    *ngIf="this.isAutoCalculate">
+    <h5 class="header">{{ "formula" | translate }}</h5>
+  </div>
+
+  <div class="row m-0 flex-fill">
+    <mat-radio-group
+      *ngIf="this.isAutoCalculate"
+      [value]="formulasRadioButtonSelectedValue"
+      (change)="onFormularchecked($event)">
+      @for ( formulaValue of newAssistanceFormulas; track formulaValue.formula;
+      let idx = $index ) {
+      <mat-radio-button
+        class="radio-option col-md-2 mb-1"
+        [checked]="idx === 0"
+        [value]="formulaValue.formula">
+        {{ formulaValue.formula | translate }}
+
+        <mat-icon
+          *ngIf="formulaValue.formula.includes('SUPREME SANS')"
+          color="primary"
+          matTooltip="{{ 'formula_pack_suprme_info' | translate }}"
+          aria-label="Button that shows a red tooltip"
+          mat-mini-fab
+          aria-label="Example icon button with a menu icon"
+          >info
+        </mat-icon>
+        <mat-icon
+          *ngIf="formulaValue.formula.includes('SUPREME AVEC ')"
+          color="primary"
+          matTooltip="{{ 'formula_pack_suprme2_info' | translate }}"
+          aria-label="Button that shows a red tooltip"
+          mat-mini-fab
+          aria-label="Example icon button with a menu icon"
+          >info
+        </mat-icon>
+      </mat-radio-button>
+      } @empty {
+      <div>{{ "empty_assistance_formulas" | translate }}</div>
+      }
+    </mat-radio-group>
+
+    <mat-radio-group
+      *ngIf="!isAutoCalculate"
+      [value]="slctedSubscrptionRadioBtn"
+      (change)="onFormularchecked($event)">
+      <mat-radio-button
+        class="radio-option col-md-2 mb-1"
+        [checked]="true"
+        [value]="motorcyclequotation.formula">
+        {{ motorcyclequotation.formula | translate }}
+      </mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  <div style="margin-top: 15px"></div>
+
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <label class="label"> </label>
+  </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <label class="label2 ms-5">
+      {{ this.formateNumbeService.handleFormateCurrentNumber(totalAmount) }}
+    </label>
+  </div>
+  <div style="margin-top: 15px"></div>
+
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <h5 class="header">{{ "gurant_incld" | translate }}</h5>
+
+    <section class="section" *ngIf="isAutoCalculate">
+      @for ( newGaranties of newGarantiesAuto; track newGaranties.id; let idx =
+      $index ) {
+      <mat-checkbox
+        [checked]="newGaranties.obligatoire === 1"
+        class="mat-checkbox col-md-2"
+        [disabled]="newGaranties.obligatoire === 1"
+        >{{ newGaranties.garantie | translate }}
+      </mat-checkbox>
+      } @empty {
+      <div>{{ "empty_guarantee" | translate }}</div>
+      }
+    </section>
+
+    <div style="margin-top: 15px"></div>
+
+    <section class="section" *ngIf="!isAutoCalculate">
+      @for ( newGaranties of garantie2roues; track newGaranties.refs; let idx =
+      $index ) {
+      <mat-checkbox
+        [checked]="true"
+        class="mat-checkbox col-md-2"
+        [disabled]="true"
+        >{{ newGaranties.guarantee | translate }}
+      </mat-checkbox>
+      } @empty {
+      <div>{{ "empty_guarantee" | translate }}</div>
+      }
+    </section>
+
+    <div style="margin-top: 15px"></div>
+
+    <section class="section">
+      <mat-checkbox
+        class="mat-checkbox col-md-2"
+        (change)="chckSDAcesoChange($event)"
+        [checked]="TotalValuseSlected.totalSDAcesobligatoire"
+        [disabled]="this.TotalValuseSlected.totalSDAcesobligatoire"
+        *ngIf="this.TotalValuseSlected.totalSDAcesVisible"
+        >{{ "sd_acesoris" | translate }}</mat-checkbox
+      >
+    </section>
+  </div>
+  <div style="margin-top: 15px"></div>
+  <div
+    class="row m-0 flex-fill"
+    style="background-color: transparent"
+    *ngIf="this.isAutoCalculate">
+    <h5 class="header">{{ "assist_type" | translate }}</h5>
+    <mat-radio-group
+      class="mat-radio-group"
+      [value]="selectedAssitanceRadioButton"
+      (change)="onCheckedTypesAssistance($event)">
+      @for ( typesAssistance of newTypesAssistance; track typesAssistance.id;
+      let idx = $index ) {
+      <mat-radio-button
+        class="radio-option col-md-2"
+        [checked]="idx === typesAssistanceIndex"
+        [value]="typesAssistance">
+        {{ typesAssistance.assistance | translate }}
+      </mat-radio-button>
+      } @empty {
+      <div>{{ "empty_types_ssistance" | translate }}</div>
+      }
+    </mat-radio-group>
+  </div>
+  <div style="margin-top: 15px"></div>
+
+  <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
+    <button
+      mat-stroked-button
+      color="primary"
+      matStepperPrevious
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      type="submit"
+      [class.spinner]="isSubmitedLoading"
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      (click)="saveQuote()">
+      {{ "save" | translate }}
+    </button>
+  </div>
+</div>

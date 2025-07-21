@@ -1,0 +1,304 @@
+<form [formGroup]="quoteRetraiteForm" class="quote-retraite-form">
+  <div class="row m-0 flex-fill">
+    <mat-radio-group (change)="onChange($event)">
+      <mat-radio-button class="radio-option" value="1" checked="true">
+        {{ "defnd_contrbn" | translate }}
+      </mat-radio-button>
+      <mat-radio-button class="radio-option" value="2">
+        {{ "defnd_benft" | translate }}
+      </mat-radio-button>
+    </mat-radio-group>
+  </div>
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="retraiteSubscriptionForms">
+      <mat-label>{{ "gender" | translate }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="genderFormControl"
+        required>
+        <mat-option class="list_style" value="Female"
+          >{{ "female" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="Male"
+          >{{ "male" | translate }}</mat-option
+        >
+      </mat-select>
+
+      <mat-error
+        *ngIf="
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('genderFormControl')?.touched &&
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('genderFormControl')?.errors
+        ">
+        {{ "form_gender_warning" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="retraiteSubscriptionForms">
+      <mat-label>{{ "initial_savings_amount" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="initcontrbtnFormControl"
+        required />
+      <mat-error
+        *ngIf="
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('initcontrbtnFormControl')?.touched &&
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('initcontrbtnFormControl')?.errors
+        ">
+        {{ "form_initial_contributor_warning" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="retraiteSubscriptionForms">
+      <mat-label>{{ "dob" | translate }}</mat-label>
+      <input
+        matInput
+        (click)="pickerdob.open()"
+        autocomplete="off"
+        [matDatepicker]="pickerdob"
+        formControlName="dobFormControl"
+        required
+        [max]="validateDateOfBirthService.dateOfBirthMax()"
+        (ngModelChange)="dobinput($event)" />
+
+      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob></mat-datepicker>
+
+      <mat-error
+        *ngIf="
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('dobFormControl')?.touched &&
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('dobFormControl')?.errors
+        ">
+        {{ "birth_date_warning" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="retraiteSubscriptionForms"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "retmt_age" | translate }}</mat-label>
+      <input
+        style="background-color: rgb(241, 238, 238)"
+        matInput
+        type="number"
+        #retage
+        readonly
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="ageFormControl"
+        required
+        (input)="retagevalidation(retage.value)" />
+      <mat-error *ngIf="ageFormControlErrors">
+        {{ ageFormControlErrors | translate }} {{ minactage }} {{ "years" |
+        translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      *ngIf="quotationselection === '1'"
+      appearance="fill"
+      formGroupName="retraiteSubscriptionForms"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "exst_ret" | translate }}</mat-label>
+      <mat-select
+        class="list_style"
+        #exstpolcy
+        matNativeControl
+        formControlName="exstretFormControl"
+        (ngModelChange)="onPolicyChange(exstpolcy.value)">
+        <mat-option class="list_style" value="Yes"
+          >{{ "yes" | translate }}</mat-option
+        >
+        <mat-option class="list_style" value="No"
+          >{{ "no" | translate }}</mat-option
+        >
+      </mat-select>
+
+      <mat-error
+        *ngIf="
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('exstretFormControl')?.touched &&
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('exstretFormControl')?.errors
+        ">
+        {{ "req_field" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="retraiteSubscriptionForms"
+      *ngIf="this.contractselection === 'Yes' && quotationselection === '1'"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "curent_contbn" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="currentcontrbtnFormControl" />
+      <mat-error
+        *ngIf="
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('currentcontrbtnFormControl')?.touched &&
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('currentcontrbtnFormControl')?.errors
+        ">
+        {{ "req_field" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="retraiteSubscriptionForms"
+      *ngIf="this.contractselection === 'Yes' && quotationselection === '1'"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "nw_contbn" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="newcontrbtnFormControl" />
+      <mat-error
+        *ngIf="
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('newcontrbtnFormControl')?.touched &&
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('newcontrbtnFormControl')?.errors
+        ">
+        {{ "req_field" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="retraiteSubscriptionForms"
+      *ngIf="this.contractselection === 'No' && quotationselection === '1'"
+      [hideRequiredMarker]="hideRequired">
+      <mat-label>{{ "monthly_contbn" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="monthlycontrbtnFormControl"
+        required />
+      <mat-error
+        *ngIf="
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('monthlycontrbtnFormControl')?.touched &&
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('monthlycontrbtnFormControl')?.errors
+        ">
+        {{ "monthly_contbn_error" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="retraiteSubscriptionForms">
+      <mat-label>{{ "contbn_date" | translate }}</mat-label>
+      <input
+        matInput
+        (click)="pickerdob2.open()"
+        autocomplete="off"
+        [matDatepicker]="pickerdob2"
+        formControlName="contrbtndateFormControl"
+        required
+        [min]="currentDate" />
+      <mat-datepicker-toggle matSuffix [for]="pickerdob2">
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob2></mat-datepicker>
+
+      <mat-error
+        *ngIf="
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('contrbtndateFormControl')?.touched &&
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('contrbtndateFormControl')?.errors
+        ">
+        {{ "form_date_warning" | translate }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      *ngIf="quotationselection === '2'"
+      appearance="fill"
+      formGroupName="retraiteSubscriptionForms">
+      <mat-label>{{ "defnd_bnft" | translate }}</mat-label>
+      <input
+        matInput
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="defndbnftFormControl"
+        required />
+      <mat-error
+        *ngIf="
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('defndbnftFormControl')?.touched &&
+          quoteRetraiteForm
+            ?.get('retraiteSubscriptionForms')
+            ?.get('defndbnftFormControl')?.errors
+        ">
+        {{ "req_field" | translate }}
+      </mat-error>
+    </mat-form-field>
+  </div>
+
+  <div class="row gap-4 mt-4 m-0 flex-fill justify-content-end">
+    <button
+      mat-stroked-button
+      color="primary"
+      matStepperPrevious
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      [class.spinner]="isSubmitedLoading"
+      [disabled]="
+        quoteRetraiteForm?.get('retraiteSubscriptionForms')?.invalid ||
+        isSubmitedLoading
+      "
+      mat-flat-button
+      color="primary"
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      (click)="onSubmit()">
+      {{ "next" | translate }}
+    </button>
+  </div>
+</form>

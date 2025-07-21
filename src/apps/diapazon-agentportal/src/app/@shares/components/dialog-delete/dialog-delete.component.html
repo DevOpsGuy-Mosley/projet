@@ -1,0 +1,66 @@
+<div
+  class="dialog-delete p-4 d-flex flex-column container justify-content-center">
+  <div class="dialog-header justify-content-center gap-4">
+    <h2 class="dialog-title text-center mb-4">{{ data?.title | translate }}</h2>
+    <p class="dialog-subtitle text-center">
+      {{ "beneficiary_deletion_subtitle" | translate }}
+    </p>
+  </div>
+  <mat-dialog-content class="dialog-container">
+    <div class="beneficiary-info gap-4">
+      <div class="beneficiary-name mb-3">
+        <strong>
+          {{ data?.beneficiary?.firstnameBeneficiary }} {{
+          data?.beneficiary?.lastnameBeneficiary }}
+        </strong>
+      </div>
+      <div class="beneficiary-details gap-2 d-flex flex-column">
+        <div class="details-content">
+          <strong>{{ "dob" | translate }}:</strong>{{
+          data?.beneficiary?.birthdateBeneficiary }}<br />
+        </div>
+        <div class="details-content">
+          <strong>{{ "id_card_type" | translate }}:</strong>
+          {{ data?.beneficiary?.idCardTypeBeneficiary | translate }}<br />
+        </div>
+        <div class="details-content">
+          <strong>{{ "id_number" | translate }}:</strong>
+          {{ data?.beneficiary?.idNumberBeneficiary }}<br />
+        </div>
+        <div class="details-content">
+          <strong>{{ "ph_no" | translate }}:</strong>
+          {{ data?.beneficiary?.phoneBeneficiary }}
+        </div>
+        <div class="details-content">
+          <strong>{{ "relationship" | translate }}:</strong>
+          {{ data?.beneficiary?.relationship }}
+        </div>
+        <div class="details-content">
+          <strong>{{ "beneficiary_percentage" | translate }}:</strong>
+          {{ data?.beneficiary?.percentage }}%
+        </div>
+      </div>
+    </div>
+
+    <div class="warning-message mt-3">
+      <p><strong>Attention :</strong> {{ data?.message | translate }}</p>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end" class="dialog-actions row m-0 flex-fill">
+    <div class="col-sm-12 col-md-6 col-lg-6 btn-content">
+      <button
+        (click)="onCancel()"
+        class="btn btn-cancel col-lg-12"
+        onclick="closeDialog()">
+        Annuler
+      </button>
+    </div>
+
+    <div class="col-sm-12 col-md-6 col-lg-6 btn-content">
+      <button (click)="onDelete()" class="btn btn-delete col-lg-12">
+        Supprimer
+      </button>
+    </div>
+  </mat-dialog-actions>
+</div>

@@ -1,0 +1,191 @@
+<form
+  id="driver-info-forms"
+  [formGroup]="quoteAutoSteperForms"
+  class="driver-info-forms">
+  <div class="row m-0 flex-fill">
+    <mat-label class="label">{{ "r_u_usl_drvr" | translate }}</mat-label>
+    <div style="margin-top: 15px"></div>
+    <mat-radio-group (change)="ddUsualDriver($event)" class="mat-radio-group">
+      <mat-radio-button class="radio-option" [value]="true" [checked]="true">
+        {{ "yes" | translate }}
+      </mat-radio-button>
+      <mat-radio-button class="radio-option" [value]="false">
+        {{ "no" | translate }}
+      </mat-radio-button>
+    </mat-radio-group>
+  </div>
+
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="driverInfoForms">
+      <mat-label>{{ "ctgry" | translate }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="licenseCategory">
+        <mat-option class="list_style" value="A">A</mat-option>
+        <mat-option class="list_style" value="B">B</mat-option>
+        <mat-option class="list_style" value="ABCD">ABCD</mat-option>
+        <mat-option class="list_style" value="ABCDE">ABCDE</mat-option>
+        <mat-option class="list_style" value="BCD">BCD</mat-option>
+        <mat-option class="list_style" value="BCDE">BCDE</mat-option>
+        <mat-option class="list_style" value="E">E</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="driverInfoForms">
+      <mat-label>{{ "num" | translate }}</mat-label>
+      <input
+        matInput
+        type="text"
+        placeholder="{{ 'type_here' | translate }}"
+        formControlName="licenseNumber" />
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="driverInfoForms">
+      <mat-label>{{ "dt_obtning" | translate }}</mat-label>
+      <input
+        matInput
+        (click)="pickerdob.open()"
+        (keydown)="(false)"
+        autocomplete="off"
+        [matDatepicker]="pickerdob"
+        [max]="maxDate"
+        formControlName="dateObtained" />
+
+      <mat-datepicker-toggle matSuffix [for]="pickerdob">
+      </mat-datepicker-toggle>
+      <mat-datepicker #pickerdob></mat-datepicker>
+    </mat-form-field>
+
+    <mat-form-field
+      class="col-sm-12 col-md-4 col-lg-3"
+      appearance="fill"
+      formGroupName="driverInfoForms">
+      <mat-label>{{ "plc_obtning" | translate }}</mat-label>
+      <mat-select
+        class="list_style"
+        matNativeControl
+        formControlName="obtainedPlace">
+        <mat-option class="list_style" value="Abidjan">Abidjan</mat-option>
+        <mat-option class="list_style" value="Bouake">Bouake</mat-option>
+        <mat-option class="list_style" value="Yamoussoukro"
+          >Yamoussoukro</mat-option
+        >
+        <mat-option class="list_style" value="Korhogo">Korhogo</mat-option>
+        <mat-option class="list_style" value="Daloa">Daloa</mat-option>
+        <mat-option class="list_style" value="San Pedro">San Pedro</mat-option>
+        <mat-option class="list_style" value="Autre">Autre</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <div *ngIf="!usualdriver">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-label>{{ "usul_drvr_inf" | translate }}</mat-label>
+    </div>
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        formGroupName="driverInfoForms">
+        <mat-label>{{ "ttl" | translate }}</mat-label>
+        <mat-select
+          class="list_style"
+          matNativeControl
+          formControlName="ddnTitle">
+          <mat-option class="list_style" value="MISTER"
+            >{{ "mstr" | translate }}</mat-option
+          >
+          <mat-option class="list_style" value="MISSES"
+            >{{ "miss" | translate }}</mat-option
+          >
+          <mat-option class="list_style" value="MISS"
+            >{{ "ms" | translate }}</mat-option
+          >
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        formGroupName="driverInfoForms">
+        <mat-label>{{ "lst_nme" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="txtLastname" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        formGroupName="driverInfoForms">
+        <mat-label>{{ "fst_name" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="txtFirstname" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-sm-12 col-md-4 col-lg-3"
+        appearance="fill"
+        formGroupName="driverInfoForms">
+        <mat-label>Contact</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="txtContact" />
+      </mat-form-field>
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent"></div>
+  </div>
+
+  <div class="row m-0 flex-fill" style="background-color: transparent">
+    <mat-form-field class="col-sm-12 col-md-4 col-lg-3" appearance="fill">
+      <mat-label>{{ "upld_gry_crd" | translate }}</mat-label>
+      <mat-toolbar>
+        <input matInput [value]="this.filename" readonly name="File" multiple />
+        <img src="assets/images/upload.svg" alt="upload" />
+      </mat-toolbar>
+      <input
+        type="file"
+        accept=".jng, .jpeg, .jpg, .pdf"
+        #uploadControl
+        class="fileControlInput"
+        (change)="inpfileGreycard($event)" />
+    </mat-form-field>
+  </div>
+
+  <div class="row gap-4 m-0 flex-fill justify-content-end">
+    <button
+      mat-stroked-button
+      color="primary"
+      matStepperPrevious
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      {{ "previs" | translate }}
+    </button>
+    <button
+      mat-flat-button
+      color="primary"
+      matStepperNext
+      [disabled]="quoteAutoSteperForms?.get('driverInfoForms')?.invalid"
+      class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
+      (click)="handleUsualDriverSubmited()">
+      {{ "next" | translate }}
+    </button>
+  </div>
+</form>

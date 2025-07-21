@@ -1,0 +1,112 @@
+<div class="az-vayage-view">
+  <div class="az-voyage-content gap-4 container">
+    <h4 id="title">{{ "quote-getquote-voyage" | translate }}</h4>
+
+    <div class="row mb-4 dates-content">
+      <div class="col-md-3">
+        <span id="departure-date-title"
+          >{{ "departure_date" | translate }}:</span
+        >
+        <span class="ms-1" id="departure-date-value">
+          {{ quotesVoyageCalcQuoteRes?.dateDepart }}</span
+        >
+      </div>
+      <div class="col-md-3">
+        <span id="eturn-date-title">{{ "return_date" | translate }}:</span>
+        <span id="eturn-date-value" class="ms-1">
+          {{ quotesVoyageCalcQuoteRes?.dateArrive }}</span
+        >
+      </div>
+
+      <div class="col-md-3">
+        <span>{{ "expiration_date" | translate }}:</span>
+        <span class="ms-1">
+          {{ quotesVoyageCalcQuoteRes?.dateExpiration }}</span
+        >
+      </div>
+
+      <div class="col-md-3">
+        <span id="eturn-date-title">{{ "dob" | translate }}:</span>
+        <span id="eturn-date-value" class="ms-1">
+          {{ quotesVoyageCalcQuoteRes?.dateNaissance }}</span
+        >
+      </div>
+    </div>
+
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <span id="eturn-date-title">{{ "destination" | translate }}:</span>
+        <span id="eturn-date-value" class="ms-1">
+          {{ quotesVoyageCalcQuoteRes?.destination }}</span
+        >
+      </div>
+      <div class="col-md-3">
+        <span>{{ "totl_premium_pay" | translate }}:</span>
+        <span class="totl-premium-pay-count ms-1">
+          {{ formateNumbeService.handleFormateCurrentNumber(
+          quotesVoyageCalcQuoteRes?.primeTTC ) }}
+        </span>
+      </div>
+      <div class="col-md-3">
+        <span>{{ "validity_period" | translate }}:</span>
+        <span class="ms-1">
+          {{ quotesVoyageCalcQuoteRes?.periodeValidite }}</span
+        >
+      </div>
+    </div>
+
+    <div class="mb-4 garantie-incluses">
+      <h5 class="d-flex justify-content-start title">
+        {{ "gurant_incld" | translate }}
+      </h5>
+      <ul
+        *ngFor="
+          let garantiesIncluse of quotesVoyageCalcQuoteRes?.garantiesIncluses;
+          trackBy: trackByGarantie
+        ">
+        <li>{{ garantiesIncluse.garantie }}</li>
+      </ul>
+    </div>
+    <div class="guaranteesincluded-ceiling">
+      <h5 class="d-flex justify-content-sm-start title">
+        {{ "guaranteesincluded_maximum" | translate }}
+      </h5>
+      <div class="row mb-4">
+        <p class="col-md-3 guaranteesincluded-ceiling-count">
+          {{ quotesVoyageCalcQuoteRes?.plafondGarantiesEuro }}
+        </p>
+        <p class="col-md-3">
+          {{ quotesVoyageCalcQuoteRes?.plafondGarantiesCfa }}
+        </p>
+        <div class="col-md-3">
+          <span>{{ "expiration_date" | translate }}:</span>
+          <span class="ms-1">
+            {{ quotesVoyageCalcQuoteRes?.dateExpiration }}</span
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="row button-group gap-4 m-0 flex-fill justify-content-end">
+      <button
+        mat-stroked-button
+        color="primary"
+        id="previousbtnview"
+        matStepperPrevious
+        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-3 col-lg-1">
+        {{ "previs" | translate }}
+      </button>
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        id="savebtn"
+        [disabled]="quoteVoyageForms?.invalid || isSubmitedLoading"
+        [class.spinner]="isSubmitedLoading"
+        (click)="onSubmitVoyageSaveQuote()"
+        class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-3 col-lg-1">
+        {{ "save" | translate }}
+      </button>
+    </div>
+  </div>
+</div>

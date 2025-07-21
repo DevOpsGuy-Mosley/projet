@@ -1,0 +1,224 @@
+<form [formGroup]="FGviewAutoQuote" class="view-auto-quote-container">
+  <div class="bodystyle p-4">
+    <div class="row m-0 flex-fill mb-4">
+      <h2 class="header">{{ "quotation_customer_details" | translate }}</h2>
+    </div>
+
+    <div class="row m-0 flex-fill">
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">{{ "name" | translate }}</h5>
+
+        <div class="label-content m-0 flex-fill">
+          <span>{{ customerdetails?.firstName }} </span>
+          <span>{{ customerdetails?.lastName }}</span>
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">{{ "email" | translate }}</h5>
+
+        <div class="label-content m-0 flex-fill">
+          {{ customerdetails?.emailId }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">{{ "pho_no" | translate }}</h5>
+
+        <div class="label-content m-0 flex-fill">
+          {{ customerdetails?.phoneNumber }}
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="row m-0 flex-fill mb-5">
+      <h2 class="header">{{ "Simulation_details" | translate }}</h2>
+    </div>
+
+    <div class="row m-0 flex-fill">
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">{{ "prem_amt" | translate }}</h5>
+
+        <div class="label-amount-content m-0 flex-fill">
+          {{ formateNumbeService.handleFormateCurrentNumber(totalAmount) }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5 class="sub-title m-0 flex-fill">Profession</h5>
+
+        <div class="label-content m-0 flex-fill">
+          {{ autoQuoteDetails?.profession?.toLocaleLowerCase() | translate }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5
+          class="sub-title m-0 flex-fill"
+          style="background-color: transparent">
+          {{ "cotationNumber" | translate }}
+        </h5>
+
+        <div
+          class="label-content m-0 flex-fill"
+          style="background-color: transparent">
+          {{ autoQuoteDetails?.cotationNumber }}
+        </div>
+      </div>
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5
+          class="sub-title m-0 flex-fill"
+          style="background-color: transparent">
+          {{ "efft_date" | translate }}
+        </h5>
+        <div
+          class="label-content m-0 flex-fill"
+          style="background-color: transparent">
+          {{ autoQuoteDetails?.effectiveDate | date: "dd/MM/yyyy" }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5
+          class="sub-title m-0 flex-fill"
+          style="background-color: transparent">
+          {{ "periodcty" | translate }}
+        </h5>
+        <div
+          class="label-content m-0 flex-fill"
+          style="background-color: transparent">
+          {{ autoQuoteDetails?.periodicity?.toString() | translate }}
+        </div>
+      </div>
+
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <h5
+          class="sub-title m-0 flex-fill"
+          style="background-color: transparent">
+          {{ "first_use" | translate }}
+        </h5>
+        <div
+          class="label-content m-0 flex-fill"
+          style="background-color: transparent">
+          {{ autoQuoteDetails?.dmc }}
+        </div>
+      </div>
+
+      <div class="row m-0 flex-fill mt-3">
+        <div
+          class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+          <h5
+            class="sub-title m-0 flex-fill"
+            style="background-color: transparent">
+            {{ "no_seat" | translate }}
+          </h5>
+          <div
+            class="label-content m-0 flex-fill"
+            style="background-color: transparent">
+            {{ autoQuoteDetails?.numberSeats }}
+          </div>
+        </div>
+
+        <div
+          class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+          <h5
+            class="sub-title m-0 flex-fill"
+            style="background-color: transparent">
+            {{ "fuel_energie" | translate }}
+          </h5>
+          <div class="row m-0 flex-fill" style="background-color: transparent">
+            <label class="label-content">
+              {{ autoQuoteDetails?.energy }}
+            </label>
+          </div>
+        </div>
+
+        <div
+          class="col-xs-6 col-sm-4 col-md-2 mt-3 form-group justify-content-center">
+          <h5
+            class="sub-title m-0 flex-fill"
+            style="background-color: transparent">
+            {{ "tax" | translate }}
+          </h5>
+          <div class="row m-0 flex-fill" style="background-color: transparent">
+            <label class="label-content">
+              {{ autoQuoteDetails?.motorPower }}
+            </label>
+          </div>
+        </div>
+
+        <div
+          class="col-xs-6 col-sm-4 col-md-2 mt-3 form-group justify-content-center">
+          <h5
+            class="sub-title m-0 flex-fill"
+            style="background-color: transparent">
+            {{ "formula" | translate }}
+          </h5>
+          <div class="label-content m-0 flex-fill">
+            {{ viewAutoQuoteResp?.formule?.formula }}
+          </div>
+        </div>
+
+        <div
+          class="col-xs-6 col-sm-4 col-md-2 mt-3 form-group justify-content-center">
+          <h5
+            class="sub-title m-0 flex-fill"
+            style="background-color: transparent">
+            {{ "assist_type" | translate }}
+          </h5>
+          <div class="label-content m-0 flex-fill">
+            {{ getAssistanceType(viewAutoQuoteResp?.formule?.assistance) }}
+          </div>
+        </div>
+
+        <div
+          class="col-xs-6 col-sm-4 col-md-2 mt-3 form-group justify-content-center">
+          <h5
+            class="sub-title m-0 flex-fill"
+            style="background-color: transparent">
+            {{ "new_val" | translate }}
+          </h5>
+          <div class="label-amount-content m-0 flex-fill">
+            {{ formateNumbeService.handleFormateCurrentNumber(
+            autoQuoteDetails?.valeurNeuve ?? 0 ) }}
+          </div>
+        </div>
+
+        <div
+          class="col-xs-6 col-sm-4 col-md-2 mt-3 form-group justify-content-center">
+          <h5
+            class="sub-title m-0 flex-fill"
+            style="background-color: transparent">
+            {{ "markt_val" | translate }}
+          </h5>
+          <div class="label-amount-content m-0 flex-fill">
+            {{ formateNumbeService.handleFormateCurrentNumber(
+            autoQuoteDetails?.valeurVenale ?? 0 ) }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <hr class="my-5" />
+
+    <div class="row m-0">
+      <h2 class="header">{{ "gurant_incld" | translate }}</h2>
+      <div class="col-xs-6 col-sm-4 col-md-2 form-group justify-content-center">
+        <section class="section d-flex flex-row bd-highlight mb-3">
+          @for (garanty of garantiesAuto; track garanty.id; let idx = $index) {
+          <mat-checkbox
+            [checked]="!!garanty?.obligatoire"
+            class="mat-checkbox p-2 flex-fill bd-highlight"
+            [disabled]="!!garanty.obligatoire"
+            >{{ garanty.garantie | translate }}
+          </mat-checkbox>
+          } @empty {
+          <div>{{ "empty_guarantee" | translate }}</div>
+          }
+        </section>
+      </div>
+    </div>
+  </div>
+</form>

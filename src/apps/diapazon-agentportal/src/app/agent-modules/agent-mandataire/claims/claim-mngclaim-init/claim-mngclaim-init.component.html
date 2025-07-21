@@ -1,0 +1,176 @@
+<div style="margin-top: 15px"></div>
+<div class="row m-0 flex-fill">
+  <button class="justify-content-end claiminfobtn" mat-flat-button>
+    {{ "claim_info" | translate }}
+  </button>
+</div>
+
+<div style="margin-top: 15px"></div>
+<div class="row m-0 flex-fill" style="background-color: transparent">
+  <h5 class="header">{{ "claim_form" | translate }}</h5>
+</div>
+
+<div style="margin-left: 2em">
+  <form [formGroup]="myFormManageClaimInit">
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field class="col-md-3" appearance="fill">
+        <mat-label>{{ "lst_name" | translate }}</mat-label>
+        <input class="color" matInput formControlName="lastnameFormControl" />
+      </mat-form-field>
+
+      <mat-form-field class="col-md-3" appearance="fill">
+        <mat-label>{{ "fst_name" | translate }}</mat-label>
+        <input class="color" matInput formControlName="firstnameFormControl" />
+      </mat-form-field>
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "sel_claim_type" | translate }}</mat-label>
+        <!-- <mat-error *ngIf="myFormEtudesSubscription.invalid">
+            {{'req_field' | translate}}
+        </mat-error> -->
+
+        <mat-datepicker #dropdown></mat-datepicker>
+        <mat-select
+          class="list_style"
+          #claimtype
+          matNativeControl
+          (ngModelChange)="onClaimTypeChange(claimtype.value)"
+          [ngModel]="ngSelect"
+          formControlName="claimtypeFormControl">
+          <mat-option class="list_style" value="Total redemption"
+            >{{ "tot_redemp" | translate }}</mat-option
+          >
+          <mat-option class="list_style" value="Partial Buyback"
+            >{{ "part_buyback" | translate }}</mat-option
+          >
+        </mat-select>
+        <mat-datepicker-toggle matSuffix>
+          <mat-icon matDatepickerToggleIcon>keyboard_arrow_down</mat-icon>
+        </mat-datepicker-toggle>
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.claimtypeselection === 'Partial Buyback'">
+        <mat-label>{{ "agency" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="reasonFormControl" />
+        <!-- <mat-error *ngIf="myFormEtudesSubscription.invalid">
+            {{'req_field' | translate}}
+        </mat-error> -->
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.claimtypeselection === 'Partial Buyback'">
+        <mat-label>{{ "bank_acc_num" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="reasonFormControl" />
+        <!-- <mat-error *ngIf="myFormEtudesSubscription.invalid">
+            {{'req_field' | translate}}
+        </mat-error> -->
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired"
+        *ngIf="this.claimtypeselection === 'Partial Buyback'">
+        <mat-label>{{ "amt_part_redemp" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="reasonFormControl" />
+        <!-- <mat-error *ngIf="myFormEtudesSubscription.invalid">
+            {{'req_field' | translate}}
+        </mat-error> -->
+      </mat-form-field>
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        [hideRequiredMarker]="hideRequired">
+        <mat-label>{{ "reason_clm" | translate }}</mat-label>
+        <input
+          matInput
+          type="text"
+          placeholder="{{ 'type_here' | translate }}"
+          formControlName="reasonFormControl" />
+        <!-- <mat-error *ngIf="myFormEtudesSubscription.invalid">
+            {{'req_field' | translate}}
+        </mat-error> -->
+      </mat-form-field>
+    </div>
+
+    <div class="row m-0 flex-fill" style="background-color: transparent">
+      <mat-form-field class="col-lg-3" appearance="fill">
+        <mat-label>{{ "ident_doc" | translate }}</mat-label>
+        <mat-toolbar>
+          <input matInput [value]="this.filename1" readonly name="File" />
+          <img src="assets/images/upload.svg" />
+        </mat-toolbar>
+        <input
+          type="file"
+          #uploadControl
+          id="fileControlInput"
+          (change)="onChangeIDDoc($event)" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        *ngIf="this.claimtypeselection === 'Total redemption'">
+        <mat-label>{{ "mem_form" | translate }}</mat-label>
+        <mat-toolbar>
+          <input matInput [value]="this.filename2" readonly name="File" />
+          <img src="assets/images/upload.svg" />
+        </mat-toolbar>
+        <input
+          type="file"
+          #uploadControl
+          id="fileControlInput"
+          (change)="onChangeMemLoss($event)" />
+      </mat-form-field>
+
+      <mat-form-field
+        class="col-lg-3"
+        appearance="fill"
+        *ngIf="this.claimtypeselection === 'Total redemption'">
+        <mat-label>{{ "clos_cert" | translate }}</mat-label>
+        <mat-toolbar>
+          <input matInput [value]="this.filename3" readonly name="File" />
+          <img src="assets/images/upload.svg" />
+        </mat-toolbar>
+        <input
+          type="file"
+          #uploadControl
+          id="fileControlInput"
+          (change)="onChangeAccClos($event)" />
+      </mat-form-field>
+    </div>
+
+    <div class="row m-0 flex-fill justify-content-end">
+      <button mat-flat-button class="submitclaimbtn">
+        {{ "submit_claim" | translate }}
+      </button>
+    </div>
+  </form>
+</div>

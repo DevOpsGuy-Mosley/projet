@@ -19973,18 +19973,11 @@
     },
     {
       "ref": "@angular/animations@17.3.12",
-      "dependsOn": [
-        "@angular/core@17.3.12",
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["@angular/core@17.3.12", "tslib@2.8.1"]
     },
     {
       "ref": "@angular/core@17.3.12",
-      "dependsOn": [
-        "rxjs@7.8.1",
-        "tslib@2.8.1",
-        "zone.js@0.14.10"
-      ]
+      "dependsOn": ["rxjs@7.8.1", "tslib@2.8.1", "zone.js@0.14.10"]
     },
     {
       "ref": "tslib@2.8.1"
@@ -20001,26 +19994,18 @@
     },
     {
       "ref": "@angular/common@17.3.12",
-      "dependsOn": [
-        "@angular/core@17.3.12",
-        "rxjs@7.8.1",
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["@angular/core@17.3.12", "rxjs@7.8.1", "tslib@2.8.1"]
     },
     {
       "ref": "parse5@7.2.1",
-      "dependsOn": [
-        "entities@4.5.0"
-      ]
+      "dependsOn": ["entities@4.5.0"]
     },
     {
       "ref": "entities@4.5.0"
     },
     {
       "ref": "rxjs@7.8.1",
-      "dependsOn": [
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["tslib@2.8.1"]
     },
     {
       "ref": "@angular/cli@17.3.11",
@@ -20047,10 +20032,7 @@
     },
     {
       "ref": "@angular-devkit/architect@0.1703.11",
-      "dependsOn": [
-        "@angular-devkit/core@17.3.11",
-        "rxjs@7.8.1"
-      ]
+      "dependsOn": ["@angular-devkit/core@17.3.11", "rxjs@7.8.1"]
     },
     {
       "ref": "@angular-devkit/core@17.3.11",
@@ -20075,9 +20057,7 @@
     },
     {
       "ref": "ajv-formats@2.1.1",
-      "dependsOn": [
-        "ajv@8.17.1"
-      ]
+      "dependsOn": ["ajv@8.17.1"]
     },
     {
       "ref": "ajv@8.17.1",
@@ -20102,9 +20082,7 @@
     },
     {
       "ref": "uri-js@4.4.1",
-      "dependsOn": [
-        "uri-js@4.4.1|punycode@2.3.1"
-      ]
+      "dependsOn": ["uri-js@4.4.1|punycode@2.3.1"]
     },
     {
       "ref": "uri-js@4.4.1|punycode@2.3.1"
@@ -20123,10 +20101,7 @@
     },
     {
       "ref": "anymatch@3.1.3",
-      "dependsOn": [
-        "normalize-path@3.0.0",
-        "anymatch@3.1.3|picomatch@2.3.1"
-      ]
+      "dependsOn": ["normalize-path@3.0.0", "anymatch@3.1.3|picomatch@2.3.1"]
     },
     {
       "ref": "anymatch@3.1.3|picomatch@2.3.1"
@@ -20136,42 +20111,30 @@
     },
     {
       "ref": "braces@3.0.3",
-      "dependsOn": [
-        "fill-range@7.1.1"
-      ]
+      "dependsOn": ["fill-range@7.1.1"]
     },
     {
       "ref": "fill-range@7.1.1",
-      "dependsOn": [
-        "to-regex-range@5.0.1"
-      ]
+      "dependsOn": ["to-regex-range@5.0.1"]
     },
     {
       "ref": "to-regex-range@5.0.1",
-      "dependsOn": [
-        "is-number@7.0.0"
-      ]
+      "dependsOn": ["is-number@7.0.0"]
     },
     {
       "ref": "is-number@7.0.0"
     },
     {
       "ref": "glob-parent@5.1.2",
-      "dependsOn": [
-        "is-glob@4.0.3"
-      ]
+      "dependsOn": ["is-glob@4.0.3"]
     },
     {
       "ref": "is-glob@4.0.3",
-      "dependsOn": [
-        "is-extglob@2.1.1"
-      ]
+      "dependsOn": ["is-extglob@2.1.1"]
     },
     {
       "ref": "is-binary-path@2.1.0",
-      "dependsOn": [
-        "binary-extensions@2.3.0"
-      ]
+      "dependsOn": ["binary-extensions@2.3.0"]
     },
     {
       "ref": "binary-extensions@2.3.0"
@@ -20181,9 +20144,7 @@
     },
     {
       "ref": "readdirp@3.6.0",
-      "dependsOn": [
-        "readdirp@3.6.0|picomatch@2.3.1"
-      ]
+      "dependsOn": ["readdirp@3.6.0|picomatch@2.3.1"]
     },
     {
       "ref": "readdirp@3.6.0|picomatch@2.3.1"
@@ -20209,9 +20170,7 @@
     },
     {
       "ref": "magic-string@0.30.8",
-      "dependsOn": [
-        "@jridgewell/sourcemap-codec@1.5.0"
-      ]
+      "dependsOn": ["@jridgewell/sourcemap-codec@1.5.0"]
     },
     {
       "ref": "@jridgewell/sourcemap-codec@1.5.0"
@@ -20272,9 +20231,7 @@
     },
     {
       "ref": "@ljharb/through@2.3.13",
-      "dependsOn": [
-        "call-bind@1.0.8"
-      ]
+      "dependsOn": ["call-bind@1.0.8"]
     },
     {
       "ref": "call-bind@1.0.8",
@@ -20287,10 +20244,7 @@
     },
     {
       "ref": "call-bind-apply-helpers@1.0.1",
-      "dependsOn": [
-        "es-errors@1.3.0",
-        "function-bind@1.1.2"
-      ]
+      "dependsOn": ["es-errors@1.3.0", "function-bind@1.1.2"]
     },
     {
       "ref": "es-errors@1.3.0"
@@ -20318,16 +20272,11 @@
     },
     {
       "ref": "es-object-atoms@1.0.0",
-      "dependsOn": [
-        "es-errors@1.3.0"
-      ]
+      "dependsOn": ["es-errors@1.3.0"]
     },
     {
       "ref": "get-proto@1.0.1",
-      "dependsOn": [
-        "dunder-proto@1.0.1",
-        "es-object-atoms@1.0.0"
-      ]
+      "dependsOn": ["dunder-proto@1.0.1", "es-object-atoms@1.0.0"]
     },
     {
       "ref": "dunder-proto@1.0.1",
@@ -20345,9 +20294,7 @@
     },
     {
       "ref": "hasown@2.0.2",
-      "dependsOn": [
-        "function-bind@1.1.2"
-      ]
+      "dependsOn": ["function-bind@1.1.2"]
     },
     {
       "ref": "math-intrinsics@1.1.0"
@@ -20365,32 +20312,22 @@
     },
     {
       "ref": "define-data-property@1.1.4",
-      "dependsOn": [
-        "es-define-property@1.0.1",
-        "es-errors@1.3.0",
-        "gopd@1.2.0"
-      ]
+      "dependsOn": ["es-define-property@1.0.1", "es-errors@1.3.0", "gopd@1.2.0"]
     },
     {
       "ref": "has-property-descriptors@1.0.2",
-      "dependsOn": [
-        "es-define-property@1.0.1"
-      ]
+      "dependsOn": ["es-define-property@1.0.1"]
     },
     {
       "ref": "ansi-escapes@4.3.2",
-      "dependsOn": [
-        "type-fest@0.21.3"
-      ]
+      "dependsOn": ["type-fest@0.21.3"]
     },
     {
       "ref": "type-fest@0.21.3"
     },
     {
       "ref": "cli-cursor@3.1.0",
-      "dependsOn": [
-        "restore-cursor@3.1.0"
-      ]
+      "dependsOn": ["restore-cursor@3.1.0"]
     },
     {
       "ref": "restore-cursor@3.1.0",
@@ -20401,9 +20338,7 @@
     },
     {
       "ref": "restore-cursor@3.1.0|onetime@5.1.2",
-      "dependsOn": [
-        "restore-cursor@3.1.0|mimic-fn@2.1.0"
-      ]
+      "dependsOn": ["restore-cursor@3.1.0|mimic-fn@2.1.0"]
     },
     {
       "ref": "restore-cursor@3.1.0|mimic-fn@2.1.0"
@@ -20424,18 +20359,14 @@
     },
     {
       "ref": "external-editor@3.1.0|tmp@0.0.33",
-      "dependsOn": [
-        "os-tmpdir@1.0.2"
-      ]
+      "dependsOn": ["os-tmpdir@1.0.2"]
     },
     {
       "ref": "chardet@0.7.0"
     },
     {
       "ref": "iconv-lite@0.4.24",
-      "dependsOn": [
-        "safer-buffer@2.1.2"
-      ]
+      "dependsOn": ["safer-buffer@2.1.2"]
     },
     {
       "ref": "safer-buffer@2.1.2"
@@ -20445,9 +20376,7 @@
     },
     {
       "ref": "figures@3.2.0",
-      "dependsOn": [
-        "figures@3.2.0|escape-string-regexp@1.0.5"
-      ]
+      "dependsOn": ["figures@3.2.0|escape-string-regexp@1.0.5"]
     },
     {
       "ref": "figures@3.2.0|escape-string-regexp@1.0.5"
@@ -20477,9 +20406,7 @@
     },
     {
       "ref": "strip-ansi@6.0.1",
-      "dependsOn": [
-        "ansi-regex@5.0.1"
-      ]
+      "dependsOn": ["ansi-regex@5.0.1"]
     },
     {
       "ref": "ansi-regex@5.0.1"
@@ -20494,15 +20421,11 @@
     },
     {
       "ref": "ansi-styles@4.3.0",
-      "dependsOn": [
-        "color-convert@2.0.1"
-      ]
+      "dependsOn": ["color-convert@2.0.1"]
     },
     {
       "ref": "color-convert@2.0.1",
-      "dependsOn": [
-        "color-name@1.1.4"
-      ]
+      "dependsOn": ["color-name@1.1.4"]
     },
     {
       "ref": "color-name@1.1.4"
@@ -20518,9 +20441,7 @@
     },
     {
       "ref": "hosted-git-info@7.0.2",
-      "dependsOn": [
-        "hosted-git-info@7.0.2|lru-cache@10.4.3"
-      ]
+      "dependsOn": ["hosted-git-info@7.0.2|lru-cache@10.4.3"]
     },
     {
       "ref": "hosted-git-info@7.0.2|lru-cache@10.4.3"
@@ -20530,15 +20451,11 @@
     },
     {
       "ref": "semver@7.6.0",
-      "dependsOn": [
-        "semver@7.6.0|lru-cache@6.0.0"
-      ]
+      "dependsOn": ["semver@7.6.0|lru-cache@6.0.0"]
     },
     {
       "ref": "semver@7.6.0|lru-cache@6.0.0",
-      "dependsOn": [
-        "semver@7.6.0|yallist@4.0.0"
-      ]
+      "dependsOn": ["semver@7.6.0|yallist@4.0.0"]
     },
     {
       "ref": "semver@7.6.0|yallist@4.0.0"
@@ -20557,20 +20474,14 @@
     },
     {
       "ref": "npm-install-checks@6.3.0",
-      "dependsOn": [
-        "semver@7.6.0"
-      ]
+      "dependsOn": ["semver@7.6.0"]
     },
     {
       "ref": "npm-normalize-package-bin@3.0.1"
     },
     {
       "ref": "open@8.4.2",
-      "dependsOn": [
-        "define-lazy-prop@2.0.0",
-        "is-docker@2.2.1",
-        "is-wsl@2.2.0"
-      ]
+      "dependsOn": ["define-lazy-prop@2.0.0", "is-docker@2.2.1", "is-wsl@2.2.0"]
     },
     {
       "ref": "define-lazy-prop@2.0.0"
@@ -20580,24 +20491,15 @@
     },
     {
       "ref": "is-wsl@2.2.0",
-      "dependsOn": [
-        "is-docker@2.2.1"
-      ]
+      "dependsOn": ["is-docker@2.2.1"]
     },
     {
       "ref": "bl@4.1.0",
-      "dependsOn": [
-        "buffer@5.7.1",
-        "inherits@2.0.4",
-        "readable-stream@3.6.2"
-      ]
+      "dependsOn": ["buffer@5.7.1", "inherits@2.0.4", "readable-stream@3.6.2"]
     },
     {
       "ref": "buffer@5.7.1",
-      "dependsOn": [
-        "base64-js@1.5.1",
-        "ieee754@1.2.1"
-      ]
+      "dependsOn": ["base64-js@1.5.1", "ieee754@1.2.1"]
     },
     {
       "ref": "base64-js@1.5.1"
@@ -20618,9 +20520,7 @@
     },
     {
       "ref": "string_decoder@1.3.0",
-      "dependsOn": [
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["safe-buffer@5.2.1"]
     },
     {
       "ref": "safe-buffer@5.2.1"
@@ -20630,16 +20530,11 @@
     },
     {
       "ref": "chalk@4.1.2",
-      "dependsOn": [
-        "ansi-styles@4.3.0",
-        "supports-color@7.2.0"
-      ]
+      "dependsOn": ["ansi-styles@4.3.0", "supports-color@7.2.0"]
     },
     {
       "ref": "supports-color@7.2.0",
-      "dependsOn": [
-        "has-flag@4.0.0"
-      ]
+      "dependsOn": ["has-flag@4.0.0"]
     },
     {
       "ref": "has-flag@4.0.0"
@@ -20655,22 +20550,15 @@
     },
     {
       "ref": "log-symbols@4.1.0",
-      "dependsOn": [
-        "chalk@4.1.2",
-        "is-unicode-supported@0.1.0"
-      ]
+      "dependsOn": ["chalk@4.1.2", "is-unicode-supported@0.1.0"]
     },
     {
       "ref": "wcwidth@1.0.1",
-      "dependsOn": [
-        "defaults@1.0.4"
-      ]
+      "dependsOn": ["defaults@1.0.4"]
     },
     {
       "ref": "defaults@1.0.4",
-      "dependsOn": [
-        "clone@1.0.4"
-      ]
+      "dependsOn": ["clone@1.0.4"]
     },
     {
       "ref": "clone@1.0.4"
@@ -20723,24 +20611,18 @@
     },
     {
       "ref": "@npmcli/git@5.0.8|which@4.0.0",
-      "dependsOn": [
-        "@npmcli/git@5.0.8|isexe@3.1.1"
-      ]
+      "dependsOn": ["@npmcli/git@5.0.8|isexe@3.1.1"]
     },
     {
       "ref": "@npmcli/git@5.0.8|isexe@3.1.1"
     },
     {
       "ref": "@npmcli/promise-spawn@7.0.2",
-      "dependsOn": [
-        "@npmcli/promise-spawn@7.0.2|which@4.0.0"
-      ]
+      "dependsOn": ["@npmcli/promise-spawn@7.0.2|which@4.0.0"]
     },
     {
       "ref": "@npmcli/promise-spawn@7.0.2|which@4.0.0",
-      "dependsOn": [
-        "@npmcli/promise-spawn@7.0.2|isexe@3.1.1"
-      ]
+      "dependsOn": ["@npmcli/promise-spawn@7.0.2|isexe@3.1.1"]
     },
     {
       "ref": "@npmcli/promise-spawn@7.0.2|isexe@3.1.1"
@@ -20750,23 +20632,15 @@
     },
     {
       "ref": "promise-retry@2.0.1",
-      "dependsOn": [
-        "err-code@2.0.3",
-        "retry@0.12.0"
-      ]
+      "dependsOn": ["err-code@2.0.3", "retry@0.12.0"]
     },
     {
       "ref": "@npmcli/installed-package-contents@2.1.0",
-      "dependsOn": [
-        "npm-bundled@3.0.1",
-        "npm-normalize-package-bin@3.0.1"
-      ]
+      "dependsOn": ["npm-bundled@3.0.1", "npm-normalize-package-bin@3.0.1"]
     },
     {
       "ref": "npm-bundled@3.0.1",
-      "dependsOn": [
-        "npm-normalize-package-bin@3.0.1"
-      ]
+      "dependsOn": ["npm-normalize-package-bin@3.0.1"]
     },
     {
       "ref": "@npmcli/run-script@7.0.4",
@@ -20780,9 +20654,7 @@
     },
     {
       "ref": "@npmcli/run-script@7.0.4|which@4.0.0",
-      "dependsOn": [
-        "@npmcli/run-script@7.0.4|isexe@3.1.1"
-      ]
+      "dependsOn": ["@npmcli/run-script@7.0.4|isexe@3.1.1"]
     },
     {
       "ref": "@npmcli/run-script@7.0.4|isexe@3.1.1"
@@ -20818,23 +20690,15 @@
     },
     {
       "ref": "foreground-child@3.3.0",
-      "dependsOn": [
-        "cross-spawn@7.0.6",
-        "signal-exit@4.1.0"
-      ]
+      "dependsOn": ["cross-spawn@7.0.6", "signal-exit@4.1.0"]
     },
     {
       "ref": "jackspeak@3.4.3",
-      "dependsOn": [
-        "@isaacs/cliui@8.0.2",
-        "@pkgjs/parseargs@0.11.0"
-      ]
+      "dependsOn": ["@isaacs/cliui@8.0.2", "@pkgjs/parseargs@0.11.0"]
     },
     {
       "ref": "minimatch@9.0.5",
-      "dependsOn": [
-        "brace-expansion@2.0.1"
-      ]
+      "dependsOn": ["brace-expansion@2.0.1"]
     },
     {
       "ref": "minipass@7.1.2"
@@ -20844,10 +20708,7 @@
     },
     {
       "ref": "path-scurry@1.11.1",
-      "dependsOn": [
-        "path-scurry@1.11.1|lru-cache@10.4.3",
-        "minipass@7.1.2"
-      ]
+      "dependsOn": ["path-scurry@1.11.1|lru-cache@10.4.3", "minipass@7.1.2"]
     },
     {
       "ref": "path-scurry@1.11.1|lru-cache@10.4.3"
@@ -20894,9 +20755,7 @@
     },
     {
       "ref": "node-gyp@10.3.1|which@4.0.0",
-      "dependsOn": [
-        "node-gyp@10.3.1|isexe@3.1.1"
-      ]
+      "dependsOn": ["node-gyp@10.3.1|isexe@3.1.1"]
     },
     {
       "ref": "node-gyp@10.3.1|isexe@3.1.1"
@@ -20932,9 +20791,7 @@
     },
     {
       "ref": "nopt@7.2.1",
-      "dependsOn": [
-        "abbrev@2.0.0"
-      ]
+      "dependsOn": ["abbrev@2.0.0"]
     },
     {
       "ref": "abbrev@2.0.0"
@@ -20952,15 +20809,11 @@
     },
     {
       "ref": "tar@6.2.1|fs-minipass@2.1.0",
-      "dependsOn": [
-        "tar@6.2.1|fs-minipass@2.1.0|minipass@3.3.6"
-      ]
+      "dependsOn": ["tar@6.2.1|fs-minipass@2.1.0|minipass@3.3.6"]
     },
     {
       "ref": "tar@6.2.1|fs-minipass@2.1.0|minipass@3.3.6",
-      "dependsOn": [
-        "tar@6.2.1|yallist@4.0.0"
-      ]
+      "dependsOn": ["tar@6.2.1|yallist@4.0.0"]
     },
     {
       "ref": "tar@6.2.1|yallist@4.0.0"
@@ -21004,41 +20857,29 @@
     },
     {
       "ref": "@npmcli/fs@3.1.1",
-      "dependsOn": [
-        "semver@7.6.0"
-      ]
+      "dependsOn": ["semver@7.6.0"]
     },
     {
       "ref": "fs-minipass@3.0.3",
-      "dependsOn": [
-        "minipass@7.1.2"
-      ]
+      "dependsOn": ["minipass@7.1.2"]
     },
     {
       "ref": "cross-spawn@7.0.6",
-      "dependsOn": [
-        "path-key@3.1.1",
-        "shebang-command@2.0.0",
-        "which@2.0.2"
-      ]
+      "dependsOn": ["path-key@3.1.1", "shebang-command@2.0.0", "which@2.0.2"]
     },
     {
       "ref": "path-key@3.1.1"
     },
     {
       "ref": "shebang-command@2.0.0",
-      "dependsOn": [
-        "shebang-regex@3.0.0"
-      ]
+      "dependsOn": ["shebang-regex@3.0.0"]
     },
     {
       "ref": "shebang-regex@3.0.0"
     },
     {
       "ref": "which@2.0.2",
-      "dependsOn": [
-        "isexe@2.0.0"
-      ]
+      "dependsOn": ["isexe@2.0.0"]
     },
     {
       "ref": "isexe@2.0.0"
@@ -21070,9 +20911,7 @@
     },
     {
       "ref": "@isaacs/cliui@8.0.2|strip-ansi@7.1.0",
-      "dependsOn": [
-        "@isaacs/cliui@8.0.2|ansi-regex@6.1.0"
-      ]
+      "dependsOn": ["@isaacs/cliui@8.0.2|ansi-regex@6.1.0"]
     },
     {
       "ref": "@isaacs/cliui@8.0.2|ansi-regex@6.1.0"
@@ -21104,9 +20943,7 @@
     },
     {
       "ref": "BomRef.orne5r6ujeg.5gjj8c5pcd8",
-      "dependsOn": [
-        "ansi-regex@5.0.1"
-      ]
+      "dependsOn": ["ansi-regex@5.0.1"]
     },
     {
       "ref": "wrap-ansi@7.0.0",
@@ -21121,61 +20958,44 @@
     },
     {
       "ref": "brace-expansion@2.0.1",
-      "dependsOn": [
-        "balanced-match@1.0.2"
-      ]
+      "dependsOn": ["balanced-match@1.0.2"]
     },
     {
       "ref": "balanced-match@1.0.2"
     },
     {
       "ref": "minipass-collect@2.0.1",
-      "dependsOn": [
-        "minipass@7.1.2"
-      ]
+      "dependsOn": ["minipass@7.1.2"]
     },
     {
       "ref": "minipass-flush@1.0.5",
-      "dependsOn": [
-        "minipass-flush@1.0.5|minipass@3.3.6"
-      ]
+      "dependsOn": ["minipass-flush@1.0.5|minipass@3.3.6"]
     },
     {
       "ref": "minipass-flush@1.0.5|minipass@3.3.6",
-      "dependsOn": [
-        "minipass-flush@1.0.5|yallist@4.0.0"
-      ]
+      "dependsOn": ["minipass-flush@1.0.5|yallist@4.0.0"]
     },
     {
       "ref": "minipass-flush@1.0.5|yallist@4.0.0"
     },
     {
       "ref": "minipass-pipeline@1.2.4",
-      "dependsOn": [
-        "minipass-pipeline@1.2.4|minipass@3.3.6"
-      ]
+      "dependsOn": ["minipass-pipeline@1.2.4|minipass@3.3.6"]
     },
     {
       "ref": "minipass-pipeline@1.2.4|minipass@3.3.6",
-      "dependsOn": [
-        "minipass-pipeline@1.2.4|yallist@4.0.0"
-      ]
+      "dependsOn": ["minipass-pipeline@1.2.4|yallist@4.0.0"]
     },
     {
       "ref": "minipass-pipeline@1.2.4|yallist@4.0.0"
     },
     {
       "ref": "p-map@4.0.0",
-      "dependsOn": [
-        "aggregate-error@3.1.0"
-      ]
+      "dependsOn": ["aggregate-error@3.1.0"]
     },
     {
       "ref": "aggregate-error@3.1.0",
-      "dependsOn": [
-        "clean-stack@2.2.0",
-        "indent-string@4.0.0"
-      ]
+      "dependsOn": ["clean-stack@2.2.0", "indent-string@4.0.0"]
     },
     {
       "ref": "clean-stack@2.2.0"
@@ -21185,36 +21005,26 @@
     },
     {
       "ref": "ssri@10.0.6",
-      "dependsOn": [
-        "minipass@7.1.2"
-      ]
+      "dependsOn": ["minipass@7.1.2"]
     },
     {
       "ref": "unique-filename@3.0.0",
-      "dependsOn": [
-        "unique-slug@4.0.0"
-      ]
+      "dependsOn": ["unique-slug@4.0.0"]
     },
     {
       "ref": "unique-slug@4.0.0",
-      "dependsOn": [
-        "imurmurhash@0.1.4"
-      ]
+      "dependsOn": ["imurmurhash@0.1.4"]
     },
     {
       "ref": "imurmurhash@0.1.4"
     },
     {
       "ref": "npm-packlist@8.0.2",
-      "dependsOn": [
-        "ignore-walk@6.0.5"
-      ]
+      "dependsOn": ["ignore-walk@6.0.5"]
     },
     {
       "ref": "ignore-walk@6.0.5",
-      "dependsOn": [
-        "minimatch@9.0.5"
-      ]
+      "dependsOn": ["minimatch@9.0.5"]
     },
     {
       "ref": "npm-registry-fetch@16.2.1",
@@ -21253,45 +21063,27 @@
     },
     {
       "ref": "http-proxy-agent@7.0.2",
-      "dependsOn": [
-        "agent-base@7.1.3",
-        "debug@4.4.0"
-      ]
+      "dependsOn": ["agent-base@7.1.3", "debug@4.4.0"]
     },
     {
       "ref": "debug@4.4.0",
-      "dependsOn": [
-        "ms@2.1.3"
-      ]
+      "dependsOn": ["ms@2.1.3"]
     },
     {
       "ref": "https-proxy-agent@7.0.4",
-      "dependsOn": [
-        "agent-base@7.1.3",
-        "debug@4.4.0"
-      ]
+      "dependsOn": ["agent-base@7.1.3", "debug@4.4.0"]
     },
     {
       "ref": "socks-proxy-agent@8.0.5",
-      "dependsOn": [
-        "agent-base@7.1.3",
-        "debug@4.4.0",
-        "socks@2.8.3"
-      ]
+      "dependsOn": ["agent-base@7.1.3", "debug@4.4.0", "socks@2.8.3"]
     },
     {
       "ref": "socks@2.8.3",
-      "dependsOn": [
-        "ip-address@9.0.5",
-        "smart-buffer@4.2.0"
-      ]
+      "dependsOn": ["ip-address@9.0.5", "smart-buffer@4.2.0"]
     },
     {
       "ref": "ip-address@9.0.5",
-      "dependsOn": [
-        "jsbn@1.1.0",
-        "ip-address@9.0.5|sprintf-js@1.1.3"
-      ]
+      "dependsOn": ["jsbn@1.1.0", "ip-address@9.0.5|sprintf-js@1.1.3"]
     },
     {
       "ref": "ip-address@9.0.5|sprintf-js@1.1.3"
@@ -21322,27 +21114,19 @@
     },
     {
       "ref": "encoding@0.1.13",
-      "dependsOn": [
-        "encoding@0.1.13|iconv-lite@0.6.3"
-      ]
+      "dependsOn": ["encoding@0.1.13|iconv-lite@0.6.3"]
     },
     {
       "ref": "encoding@0.1.13|iconv-lite@0.6.3",
-      "dependsOn": [
-        "safer-buffer@2.1.2"
-      ]
+      "dependsOn": ["safer-buffer@2.1.2"]
     },
     {
       "ref": "minipass-sized@1.0.3",
-      "dependsOn": [
-        "minipass-sized@1.0.3|minipass@3.3.6"
-      ]
+      "dependsOn": ["minipass-sized@1.0.3|minipass@3.3.6"]
     },
     {
       "ref": "minipass-sized@1.0.3|minipass@3.3.6",
-      "dependsOn": [
-        "minipass-sized@1.0.3|yallist@4.0.0"
-      ]
+      "dependsOn": ["minipass-sized@1.0.3|yallist@4.0.0"]
     },
     {
       "ref": "minipass-sized@1.0.3|yallist@4.0.0"
@@ -21356,9 +21140,7 @@
     },
     {
       "ref": "minizlib@2.1.2|minipass@3.3.6",
-      "dependsOn": [
-        "minizlib@2.1.2|yallist@4.0.0"
-      ]
+      "dependsOn": ["minizlib@2.1.2|yallist@4.0.0"]
     },
     {
       "ref": "minizlib@2.1.2|yallist@4.0.0"
@@ -21372,9 +21154,7 @@
     },
     {
       "ref": "minipass-json-stream@1.0.2|minipass@3.3.6",
-      "dependsOn": [
-        "minipass-json-stream@1.0.2|yallist@4.0.0"
-      ]
+      "dependsOn": ["minipass-json-stream@1.0.2|yallist@4.0.0"]
     },
     {
       "ref": "minipass-json-stream@1.0.2|yallist@4.0.0"
@@ -21417,24 +21197,15 @@
     },
     {
       "ref": "validate-npm-package-license@3.0.4",
-      "dependsOn": [
-        "spdx-correct@3.2.0",
-        "spdx-expression-parse@3.0.1"
-      ]
+      "dependsOn": ["spdx-correct@3.2.0", "spdx-expression-parse@3.0.1"]
     },
     {
       "ref": "spdx-correct@3.2.0",
-      "dependsOn": [
-        "spdx-expression-parse@3.0.1",
-        "spdx-license-ids@3.0.20"
-      ]
+      "dependsOn": ["spdx-expression-parse@3.0.1", "spdx-license-ids@3.0.20"]
     },
     {
       "ref": "spdx-expression-parse@3.0.1",
-      "dependsOn": [
-        "spdx-exceptions@2.5.0",
-        "spdx-license-ids@3.0.20"
-      ]
+      "dependsOn": ["spdx-exceptions@2.5.0", "spdx-license-ids@3.0.20"]
     },
     {
       "ref": "spdx-license-ids@3.0.20"
@@ -21455,9 +21226,7 @@
     },
     {
       "ref": "@sigstore/bundle@2.3.2",
-      "dependsOn": [
-        "@sigstore/protobuf-specs@0.3.2"
-      ]
+      "dependsOn": ["@sigstore/protobuf-specs@0.3.2"]
     },
     {
       "ref": "@sigstore/protobuf-specs@0.3.2"
@@ -21481,10 +21250,7 @@
     },
     {
       "ref": "@sigstore/tuf@2.3.4",
-      "dependsOn": [
-        "@sigstore/protobuf-specs@0.3.2",
-        "tuf-js@2.2.1"
-      ]
+      "dependsOn": ["@sigstore/protobuf-specs@0.3.2", "tuf-js@2.2.1"]
     },
     {
       "ref": "tuf-js@2.2.1",
@@ -21496,10 +21262,7 @@
     },
     {
       "ref": "@tufjs/models@2.0.1",
-      "dependsOn": [
-        "@tufjs/canonical-json@2.0.0",
-        "minimatch@9.0.5"
-      ]
+      "dependsOn": ["@tufjs/canonical-json@2.0.0", "minimatch@9.0.5"]
     },
     {
       "ref": "@tufjs/canonical-json@2.0.0"
@@ -21528,9 +21291,7 @@
     },
     {
       "ref": "is-core-module@2.16.1",
-      "dependsOn": [
-        "hasown@2.0.2"
-      ]
+      "dependsOn": ["hasown@2.0.2"]
     },
     {
       "ref": "path-parse@1.0.7"
@@ -21586,10 +21347,7 @@
     },
     {
       "ref": "@angular/compiler@17.3.12",
-      "dependsOn": [
-        "@angular/core@17.3.12",
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["@angular/core@17.3.12", "tslib@2.8.1"]
     },
     {
       "ref": "zone.js@0.14.10"
@@ -21675,22 +21433,15 @@
     },
     {
       "ref": "@material/animation@15.0.0-canary.bc9ae6c9c.0",
-      "dependsOn": [
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["tslib@2.8.1"]
     },
     {
       "ref": "@material/auto-init@15.0.0-canary.bc9ae6c9c.0",
-      "dependsOn": [
-        "@material/base@15.0.0-canary.bc9ae6c9c.0",
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["@material/base@15.0.0-canary.bc9ae6c9c.0", "tslib@2.8.1"]
     },
     {
       "ref": "@material/base@15.0.0-canary.bc9ae6c9c.0",
-      "dependsOn": [
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["tslib@2.8.1"]
     },
     {
       "ref": "@material/banner@15.0.0-canary.bc9ae6c9c.0",
@@ -21748,9 +21499,7 @@
     },
     {
       "ref": "@material/feature-targeting@15.0.0-canary.bc9ae6c9c.0",
-      "dependsOn": [
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["tslib@2.8.1"]
     },
     {
       "ref": "@material/ripple@15.0.0-canary.bc9ae6c9c.0",
@@ -21766,10 +21515,7 @@
     },
     {
       "ref": "@material/rtl@15.0.0-canary.bc9ae6c9c.0",
-      "dependsOn": [
-        "@material/theme@15.0.0-canary.bc9ae6c9c.0",
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["@material/theme@15.0.0-canary.bc9ae6c9c.0", "tslib@2.8.1"]
     },
     {
       "ref": "@material/shape@15.0.0-canary.bc9ae6c9c.0",
@@ -21789,9 +21535,7 @@
     },
     {
       "ref": "@material/tokens@15.0.0-canary.bc9ae6c9c.0",
-      "dependsOn": [
-        "@material/elevation@15.0.0-canary.bc9ae6c9c.0"
-      ]
+      "dependsOn": ["@material/elevation@15.0.0-canary.bc9ae6c9c.0"]
     },
     {
       "ref": "@material/typography@15.0.0-canary.bc9ae6c9c.0",
@@ -21803,9 +21547,7 @@
     },
     {
       "ref": "@material/density@15.0.0-canary.bc9ae6c9c.0",
-      "dependsOn": [
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["tslib@2.8.1"]
     },
     {
       "ref": "@material/focus-ring@15.0.0-canary.bc9ae6c9c.0",
@@ -21895,9 +21637,7 @@
     },
     {
       "ref": "@material/progress-indicator@15.0.0-canary.bc9ae6c9c.0",
-      "dependsOn": [
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["tslib@2.8.1"]
     },
     {
       "ref": "@material/data-table@15.0.0-canary.bc9ae6c9c.0",
@@ -22101,9 +21841,7 @@
     },
     {
       "ref": "@material/layout-grid@15.0.0-canary.bc9ae6c9c.0",
-      "dependsOn": [
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["tslib@2.8.1"]
     },
     {
       "ref": "@material/line-ripple@15.0.0-canary.bc9ae6c9c.0",
@@ -22350,11 +22088,7 @@
     },
     {
       "ref": "@ngx-translate/core@14.0.0",
-      "dependsOn": [
-        "@angular/core@17.3.12",
-        "rxjs@7.8.1",
-        "tslib@2.8.1"
-      ]
+      "dependsOn": ["@angular/core@17.3.12", "rxjs@7.8.1", "tslib@2.8.1"]
     },
     {
       "ref": "@ngx-translate/http-loader@7.0.0",
@@ -22370,27 +22104,21 @@
     },
     {
       "ref": "@types/jasminewd2@2.0.13",
-      "dependsOn": [
-        "@types/jasmine@3.10.18"
-      ]
+      "dependsOn": ["@types/jasmine@3.10.18"]
     },
     {
       "ref": "@types/jasmine@3.10.18"
     },
     {
       "ref": "bindings@1.5.0",
-      "dependsOn": [
-        "file-uri-to-path@1.0.0"
-      ]
+      "dependsOn": ["file-uri-to-path@1.0.0"]
     },
     {
       "ref": "file-uri-to-path@1.0.0"
     },
     {
       "ref": "bootstrap@5.3.3",
-      "dependsOn": [
-        "@popperjs/core@2.11.8"
-      ]
+      "dependsOn": ["@popperjs/core@2.11.8"]
     },
     {
       "ref": "@popperjs/core@2.11.8"
@@ -22400,9 +22128,7 @@
     },
     {
       "ref": "check-package-lock@1.11.0",
-      "dependsOn": [
-        "commander@12.1.0"
-      ]
+      "dependsOn": ["commander@12.1.0"]
     },
     {
       "ref": "commander@12.1.0"
@@ -22464,10 +22190,7 @@
     },
     {
       "ref": "snyk@1.1295.0",
-      "dependsOn": [
-        "@sentry/node@7.120.2",
-        "global-agent@3.0.0"
-      ]
+      "dependsOn": ["@sentry/node@7.120.2", "global-agent@3.0.0"]
     },
     {
       "ref": "@sentry/node@7.120.2",
@@ -22489,19 +22212,14 @@
     },
     {
       "ref": "@sentry/core@7.120.2",
-      "dependsOn": [
-        "@sentry/types@7.120.2",
-        "@sentry/utils@7.120.2"
-      ]
+      "dependsOn": ["@sentry/types@7.120.2", "@sentry/utils@7.120.2"]
     },
     {
       "ref": "@sentry/types@7.120.2"
     },
     {
       "ref": "@sentry/utils@7.120.2",
-      "dependsOn": [
-        "@sentry/types@7.120.2"
-      ]
+      "dependsOn": ["@sentry/types@7.120.2"]
     },
     {
       "ref": "@sentry/integrations@7.120.2",
@@ -22514,15 +22232,11 @@
     },
     {
       "ref": "localforage@1.10.0",
-      "dependsOn": [
-        "lie@3.1.1"
-      ]
+      "dependsOn": ["lie@3.1.1"]
     },
     {
       "ref": "lie@3.1.1",
-      "dependsOn": [
-        "immediate@3.0.6"
-      ]
+      "dependsOn": ["immediate@3.0.6"]
     },
     {
       "ref": "immediate@3.0.6"
@@ -22546,9 +22260,7 @@
     },
     {
       "ref": "matcher@3.0.0",
-      "dependsOn": [
-        "escape-string-regexp@4.0.0"
-      ]
+      "dependsOn": ["escape-string-regexp@4.0.0"]
     },
     {
       "ref": "escape-string-regexp@4.0.0"
@@ -22572,10 +22284,7 @@
     },
     {
       "ref": "globalthis@1.0.4",
-      "dependsOn": [
-        "define-properties@1.2.1",
-        "gopd@1.2.0"
-      ]
+      "dependsOn": ["define-properties@1.2.1", "gopd@1.2.0"]
     },
     {
       "ref": "define-properties@1.2.1",
@@ -22596,9 +22305,7 @@
     },
     {
       "ref": "serialize-error@7.0.1",
-      "dependsOn": [
-        "serialize-error@7.0.1|type-fest@0.13.1"
-      ]
+      "dependsOn": ["serialize-error@7.0.1|type-fest@0.13.1"]
     },
     {
       "ref": "serialize-error@7.0.1|type-fest@0.13.1"

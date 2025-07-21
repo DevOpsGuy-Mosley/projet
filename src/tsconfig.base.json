@@ -1,0 +1,61 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": ".",
+    "outDir": "./dist/out-tsc",
+    "forceConsistentCasingInFileNames": true,
+    "strictPropertyInitialization": false,
+    "strict": true,
+    "noImplicitOverride": true,
+    "noPropertyAccessFromIndexSignature": false,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "allowUnreachableCode": true,
+    "sourceMap": true,
+    "declaration": false,
+    "downlevelIteration": true,
+    "experimentalDecorators": true,
+    "strictNullChecks": false,
+    "moduleResolution": "node",
+    "importHelpers": true,
+    "target": "ES2022",
+    "module": "es2020",
+    "lib": ["es2020", "dom"],
+    "types": ["node"],
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "paths": {
+      "&agent-mandataire": ["src/app/agent-modules/agent-mandataire/*"],
+      "&app/*": ["src/app/*"],
+      "&env/*": ["src/environments/*"],
+      "&guards": ["src/app/@core/guards/*"],
+      "&services": ["src/app/@core/services/*"],
+      "&utils/*": ["src/app/@core/utils/*"]
+    },
+    "emitDecoratorMetadata": true,
+    "mapRoot": "./",
+    "typeRoots": ["node_modules/@types"],
+    "rootDir": "."
+  },
+  "angularCompilerOptions": {
+    "enableI18nLegacyMessageIdFormat": false,
+    "strictInjectionParameters": true,
+    "strictInputAccessModifiers": true,
+    "strictTemplates": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "../../node_modules/interactjs/index.d.ts",
+    "./**/*",
+    "src/**/*.ts",
+    "node_modules/@types"
+  ],
+  "atom": {
+    "rewriteTsconfig": false
+  },
+  "exclude": ["node_modules", "tmp"]
+}

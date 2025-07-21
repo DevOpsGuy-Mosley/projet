@@ -109793,19 +109793,11 @@
     },
     {
       "ref": "@angular/common@13.0.3",
-      "dependsOn": [
-        "@angular/core@13.0.3",
-        "rxjs@7.4.0",
-        "tslib@2.7.0"
-      ]
+      "dependsOn": ["@angular/core@13.0.3", "rxjs@7.4.0", "tslib@2.7.0"]
     },
     {
       "ref": "@angular/core@13.0.3",
-      "dependsOn": [
-        "rxjs@7.4.0",
-        "tslib@2.7.0",
-        "zone.js@0.11.8"
-      ]
+      "dependsOn": ["rxjs@7.4.0", "tslib@2.7.0", "zone.js@0.11.8"]
     },
     {
       "ref": "signature_pad@4.0.10"
@@ -109979,26 +109971,18 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack-dev-server@3.11.0|glob-parent@3.1.0|is-glob@3.1.0",
-      "dependsOn": [
-        "is-extglob@2.1.1"
-      ]
+      "dependsOn": ["is-extglob@2.1.1"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack-dev-server@3.11.0|schema-utils@1.0.0",
-      "dependsOn": [
-        "ajv-errors@1.0.1",
-        "ajv-keywords@3.5.2",
-        "ajv@6.12.4"
-      ]
+      "dependsOn": ["ajv-errors@1.0.1", "ajv-keywords@3.5.2", "ajv@6.12.4"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack-dev-server@3.11.0|semver@6.3.1"
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack-dev-server@3.11.0|supports-color@6.1.0",
-      "dependsOn": [
-        "has-flag@3.0.0"
-      ]
+      "dependsOn": ["has-flag@3.0.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack-dev-server@3.11.0|yargs@13.3.2",
@@ -110080,10 +110064,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack-dev-server@3.11.0|yargs-parser@13.1.2",
-      "dependsOn": [
-        "camelcase@5.3.1",
-        "decamelize@1.2.0"
-      ]
+      "dependsOn": ["camelcase@5.3.1", "decamelize@1.2.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1",
@@ -110123,9 +110104,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1|json5@1.0.2",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1|memory-fs@0.4.1",
@@ -110136,17 +110115,11 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1|mkdirp@0.5.6",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1|schema-utils@1.0.0",
-      "dependsOn": [
-        "ajv-errors@1.0.1",
-        "ajv-keywords@3.5.2",
-        "ajv@6.12.4"
-      ]
+      "dependsOn": ["ajv-errors@1.0.1", "ajv-keywords@3.5.2", "ajv@6.12.4"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1|terser-webpack-plugin@1.4.6",
@@ -110197,15 +110170,11 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1|rimraf@2.7.1",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|glob@7.1.6"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|glob@7.1.6"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1|ssri@6.0.2",
-      "dependsOn": [
-        "figgy-pudding@3.5.2"
-      ]
+      "dependsOn": ["figgy-pudding@3.5.2"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1|y18n@4.0.3"
@@ -110230,9 +110199,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1|pkg-dir@3.0.0",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|find-up@3.0.0"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|find-up@3.0.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1|is-wsl@1.1.0"
@@ -110276,15 +110243,11 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|@angular/compiler@10.2.5",
-      "dependsOn": [
-        "tslib@2.7.0"
-      ]
+      "dependsOn": ["tslib@2.7.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|convert-source-map@1.7.0",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|safe-buffer@5.1.2"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|safe-buffer@5.1.2"
@@ -110302,9 +110265,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|jsonfile@4.0.0",
-      "dependsOn": [
-        "graceful-fs@4.2.11"
-      ]
+      "dependsOn": ["graceful-fs@4.2.11"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|universalify@0.1.2"
@@ -110366,9 +110327,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|color-convert@2.0.1",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|color-name@1.1.4"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|color-name@1.1.4"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|color-name@1.1.4"
@@ -110581,9 +110540,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|postcss@7.0.32|supports-color@6.1.0",
-      "dependsOn": [
-        "has-flag@3.0.0"
-      ]
+      "dependsOn": ["has-flag@3.0.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|babel-loader@8.1.0",
@@ -110617,9 +110574,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|babel-loader@8.1.0|pkg-dir@3.0.0",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|find-up@3.0.0"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|find-up@3.0.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|babel-loader@8.1.0|loader-utils@1.4.2",
@@ -110631,24 +110586,18 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|babel-loader@8.1.0|json5@1.0.2",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|babel-loader@8.1.0|mkdirp@0.5.6",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|pify@4.0.1"
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|find-up@3.0.0",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|locate-path@3.0.0"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|locate-path@3.0.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|big.js@5.2.2"
@@ -110688,18 +110637,14 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|lru-cache@6.0.0",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|yallist@4.0.0"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|yallist@4.0.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|yallist@4.0.0"
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|circular-dependency-plugin@5.2.0",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|webpack@4.44.1"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|webpack@4.44.1"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|copy-webpack-plugin@6.0.3",
@@ -110720,11 +110665,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|find-cache-dir@3.3.1",
-      "dependsOn": [
-        "commondir@1.0.1",
-        "make-dir@3.1.0",
-        "pkg-dir@4.2.0"
-      ]
+      "dependsOn": ["commondir@1.0.1", "make-dir@3.1.0", "pkg-dir@4.2.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|loader-utils@2.0.0",
@@ -110736,9 +110677,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|serialize-javascript@4.0.0",
-      "dependsOn": [
-        "randombytes@2.1.0"
-      ]
+      "dependsOn": ["randombytes@2.1.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|core-js@3.6.4"
@@ -110766,15 +110705,11 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|icss-utils@4.1.1",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|postcss@7.0.32"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|postcss@7.0.32"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|postcss-modules-extract-imports@2.0.0",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|postcss@7.0.32"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|postcss@7.0.32"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|postcss-modules-local-by-default@3.0.3",
@@ -110892,17 +110827,11 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|mini-css-extract-plugin@0.10.0|json5@1.0.2",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|mini-css-extract-plugin@0.10.0|schema-utils@1.0.0",
-      "dependsOn": [
-        "ajv-errors@1.0.1",
-        "ajv-keywords@3.5.2",
-        "ajv@6.12.4"
-      ]
+      "dependsOn": ["ajv-errors@1.0.1", "ajv-keywords@3.5.2", "ajv@6.12.4"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|normalize-url@1.9.1",
@@ -110915,10 +110844,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|open@7.2.0",
-      "dependsOn": [
-        "is-docker@2.2.1",
-        "is-wsl@2.2.0"
-      ]
+      "dependsOn": ["is-docker@2.2.1", "is-wsl@2.2.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|parse5@6.0.1"
@@ -110954,17 +110880,11 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|postcss-loader@3.0.0|json5@1.0.2",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|postcss-loader@3.0.0|schema-utils@1.0.0",
-      "dependsOn": [
-        "ajv-errors@1.0.1",
-        "ajv-keywords@3.5.2",
-        "ajv@6.12.4"
-      ]
+      "dependsOn": ["ajv-errors@1.0.1", "ajv-keywords@3.5.2", "ajv@6.12.4"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|resolve-url-loader@3.1.2",
@@ -110994,9 +110914,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|resolve-url-loader@3.1.2|json5@1.0.2",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|resolve-url-loader@3.1.2|postcss@7.0.21",
@@ -111011,9 +110929,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|resolve-url-loader@3.1.2|supports-color@6.1.0",
-      "dependsOn": [
-        "has-flag@3.0.0"
-      ]
+      "dependsOn": ["has-flag@3.0.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|adjust-sourcemap-loader@3.0.0",
@@ -111036,9 +110952,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|sass@1.26.10",
-      "dependsOn": [
-        "chokidar@3.6.0"
-      ]
+      "dependsOn": ["chokidar@3.6.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|source-map-loader@1.0.2",
@@ -111056,9 +110970,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|iconv-lite@0.6.3",
-      "dependsOn": [
-        "safer-buffer@2.1.2"
-      ]
+      "dependsOn": ["safer-buffer@2.1.2"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|source-map-support@0.5.19",
@@ -111096,9 +111008,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|stylus-loader@3.0.2|json5@1.0.2",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|stylus@0.54.8",
@@ -111115,9 +111025,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|stylus@0.54.8|debug@3.1.0",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|ms@2.0.0"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|ms@2.0.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|stylus@0.54.8|semver@6.3.1"
@@ -111180,9 +111088,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|webpack-dev-middleware@3.7.2|mkdirp@0.5.6",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|readable-stream@2.3.8",
@@ -111201,9 +111107,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|string_decoder@1.1.1",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|safe-buffer@5.1.2"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|anymatch@2.0.0",
@@ -111214,9 +111118,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|anymatch@2.0.0|normalize-path@2.1.1",
-      "dependsOn": [
-        "remove-trailing-separator@1.1.0"
-      ]
+      "dependsOn": ["remove-trailing-separator@1.1.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|micromatch@3.1.10",
@@ -111283,9 +111185,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|is-number@3.0.0|kind-of@3.2.2",
-      "dependsOn": [
-        "is-buffer@1.1.6"
-      ]
+      "dependsOn": ["is-buffer@1.1.6"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|to-regex-range@2.1.1",
@@ -111341,15 +111241,11 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|del@4.1.1|rimraf@2.7.1",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|glob@7.1.6"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|glob@7.1.6"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|array-union@1.0.2",
-      "dependsOn": [
-        "array-uniq@1.0.3"
-      ]
+      "dependsOn": ["array-uniq@1.0.3"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|html-entities@1.4.0"
@@ -111416,24 +111312,18 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|which@1.3.1",
-      "dependsOn": [
-        "isexe@2.0.0"
-      ]
+      "dependsOn": ["isexe@2.0.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|get-stream@4.1.0",
-      "dependsOn": [
-        "pump@3.0.2"
-      ]
+      "dependsOn": ["pump@3.0.2"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|is-stream@1.1.0"
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|npm-run-path@2.0.2",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|path-key@2.0.1"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|path-key@2.0.1"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|signal-exit@3.0.7"
@@ -111449,9 +111339,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|p-retry@3.0.1",
-      "dependsOn": [
-        "retry@0.12.0"
-      ]
+      "dependsOn": ["retry@0.12.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|sockjs@0.3.20",
@@ -111469,27 +111357,21 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|websocket-driver@0.6.5",
-      "dependsOn": [
-        "websocket-extensions@0.1.4"
-      ]
+      "dependsOn": ["websocket-extensions@0.1.4"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|uuid@3.4.0"
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|strip-ansi@3.0.1",
-      "dependsOn": [
-        "@angular-builders/custom-webpack@10.0.1|ansi-regex@2.1.1"
-      ]
+      "dependsOn": ["@angular-builders/custom-webpack@10.0.1|ansi-regex@2.1.1"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|ansi-regex@2.1.1"
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|ws@6.2.3",
-      "dependsOn": [
-        "async-limiter@1.0.1"
-      ]
+      "dependsOn": ["async-limiter@1.0.1"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|locate-path@3.0.0",
@@ -111506,9 +111388,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|p-locate@3.0.0|p-limit@2.3.0",
-      "dependsOn": [
-        "p-try@2.2.0"
-      ]
+      "dependsOn": ["p-try@2.2.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|path-exists@3.0.0"
@@ -111574,15 +111454,11 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|@webassemblyjs/ieee754@1.9.0",
-      "dependsOn": [
-        "@xtuc/ieee754@1.2.0"
-      ]
+      "dependsOn": ["@xtuc/ieee754@1.2.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|@webassemblyjs/leb128@1.9.0",
-      "dependsOn": [
-        "@xtuc/long@4.2.2"
-      ]
+      "dependsOn": ["@xtuc/long@4.2.2"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|@webassemblyjs/utf8@1.9.0"
@@ -111623,10 +111499,7 @@
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|eslint-scope@4.0.3",
-      "dependsOn": [
-        "esrecurse@4.3.0",
-        "estraverse@4.3.0"
-      ]
+      "dependsOn": ["esrecurse@4.3.0", "estraverse@4.3.0"]
     },
     {
       "ref": "@angular-builders/custom-webpack@10.0.1|loader-runner@2.4.0"
@@ -111661,9 +111534,7 @@
     },
     {
       "ref": "@angular-devkit/architect@0.1002.4|rxjs@6.6.2",
-      "dependsOn": [
-        "@angular-devkit/architect@0.1002.4|tslib@1.14.1"
-      ]
+      "dependsOn": ["@angular-devkit/architect@0.1002.4|tslib@1.14.1"]
     },
     {
       "ref": "@angular-devkit/architect@0.1002.4|tslib@1.14.1"
@@ -111680,9 +111551,7 @@
     },
     {
       "ref": "@angular-devkit/core@10.2.4|rxjs@6.6.2",
-      "dependsOn": [
-        "@angular-devkit/core@10.2.4|tslib@1.14.1"
-      ]
+      "dependsOn": ["@angular-devkit/core@10.2.4|tslib@1.14.1"]
     },
     {
       "ref": "@angular-devkit/core@10.2.4|tslib@1.14.1"
@@ -111756,9 +111625,7 @@
     },
     {
       "ref": "magic-string@0.25.7",
-      "dependsOn": [
-        "sourcemap-codec@1.4.8"
-      ]
+      "dependsOn": ["sourcemap-codec@1.4.8"]
     },
     {
       "ref": "minimist@1.2.7"
@@ -111794,10 +111661,7 @@
     },
     {
       "ref": "@babel/code-frame@7.24.7",
-      "dependsOn": [
-        "@babel/highlight@7.24.7",
-        "picocolors@1.1.0"
-      ]
+      "dependsOn": ["@babel/highlight@7.24.7", "picocolors@1.1.0"]
     },
     {
       "ref": "@babel/helper-module-transforms@7.25.2",
@@ -111826,9 +111690,7 @@
     },
     {
       "ref": "@babel/parser@7.25.6",
-      "dependsOn": [
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/traverse@7.25.6",
@@ -111869,9 +111731,7 @@
     },
     {
       "ref": "debug@4.3.3",
-      "dependsOn": [
-        "ms@2.1.2"
-      ]
+      "dependsOn": ["ms@2.1.2"]
     },
     {
       "ref": "gensync@1.0.0-beta.2"
@@ -111892,10 +111752,7 @@
     },
     {
       "ref": "@babel/helper-module-imports@7.24.7",
-      "dependsOn": [
-        "@babel/traverse@7.25.6",
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/traverse@7.25.6", "@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/helper-plugin-utils@7.24.8"
@@ -112027,94 +111884,55 @@
     },
     {
       "ref": "@babel/plugin-syntax-async-generators@7.8.4",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-class-properties@7.12.13",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-dynamic-import@7.8.3",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-export-namespace-from@7.8.3",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-json-strings@7.8.3",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-logical-assignment-operators@7.10.4",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-nullish-coalescing-operator@7.8.3",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-numeric-separator@7.10.4",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-object-rest-spread@7.8.3",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-optional-catch-binding@7.8.3",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-optional-chaining@7.8.3",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-syntax-top-level-await@7.14.5",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-arrow-functions@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-async-to-generator@7.14.5",
@@ -112127,17 +111945,11 @@
     },
     {
       "ref": "@babel/plugin-transform-block-scoped-functions@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-block-scoping@7.25.0",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-classes@7.25.4",
@@ -112153,9 +111965,7 @@
     },
     {
       "ref": "@babel/plugin-transform-classes@7.25.4|@babel/helper-annotate-as-pure@7.24.7",
-      "dependsOn": [
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/plugin-transform-computed-properties@7.24.7",
@@ -112175,10 +111985,7 @@
     },
     {
       "ref": "@babel/plugin-transform-destructuring@7.24.8",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-dotall-regex@7.24.7",
@@ -112190,10 +111997,7 @@
     },
     {
       "ref": "@babel/plugin-transform-duplicate-keys@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-exponentiation-operator@7.24.7",
@@ -112222,17 +112026,11 @@
     },
     {
       "ref": "@babel/plugin-transform-literals@7.25.2",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-member-expression-literals@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-modules-amd@7.24.7",
@@ -112279,10 +112077,7 @@
     },
     {
       "ref": "@babel/plugin-transform-new-target@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-object-super@7.24.7",
@@ -112294,17 +112089,11 @@
     },
     {
       "ref": "@babel/plugin-transform-parameters@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-property-literals@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-regenerator@7.24.7",
@@ -112316,17 +112105,11 @@
     },
     {
       "ref": "@babel/plugin-transform-reserved-words@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-shorthand-properties@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-spread@7.24.7",
@@ -112338,31 +112121,19 @@
     },
     {
       "ref": "@babel/plugin-transform-sticky-regex@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-template-literals@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-typeof-symbol@7.24.8",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-unicode-escapes@7.24.7",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-transform-unicode-regex@7.24.7",
@@ -112394,30 +112165,22 @@
     },
     {
       "ref": "core-js-compat@3.38.1",
-      "dependsOn": [
-        "browserslist@4.23.3"
-      ]
+      "dependsOn": ["browserslist@4.23.3"]
     },
     {
       "ref": "invariant@2.2.4",
-      "dependsOn": [
-        "loose-envify@1.4.0"
-      ]
+      "dependsOn": ["loose-envify@1.4.0"]
     },
     {
       "ref": "loose-envify@1.4.0",
-      "dependsOn": [
-        "js-tokens@4.0.0"
-      ]
+      "dependsOn": ["js-tokens@4.0.0"]
     },
     {
       "ref": "js-tokens@4.0.0"
     },
     {
       "ref": "levenary@1.1.1",
-      "dependsOn": [
-        "leven@3.1.0"
-      ]
+      "dependsOn": ["leven@3.1.0"]
     },
     {
       "ref": "leven@3.1.0"
@@ -112492,9 +112255,7 @@
     },
     {
       "ref": "merge-source-map@1.1.0",
-      "dependsOn": [
-        "merge-source-map@1.1.0|source-map@0.6.1"
-      ]
+      "dependsOn": ["merge-source-map@1.1.0|source-map@0.6.1"]
     },
     {
       "ref": "merge-source-map@1.1.0|source-map@0.6.1"
@@ -112509,10 +112270,7 @@
     },
     {
       "ref": "memory-fs@0.5.0",
-      "dependsOn": [
-        "errno@0.1.8",
-        "memory-fs@0.5.0|readable-stream@2.3.8"
-      ]
+      "dependsOn": ["errno@0.1.8", "memory-fs@0.5.0|readable-stream@2.3.8"]
     },
     {
       "ref": "memory-fs@0.5.0|readable-stream@2.3.8",
@@ -112534,15 +112292,11 @@
     },
     {
       "ref": "memory-fs@0.5.0|string_decoder@1.1.1",
-      "dependsOn": [
-        "memory-fs@0.5.0|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["memory-fs@0.5.0|safe-buffer@5.1.2"]
     },
     {
       "ref": "errno@0.1.8",
-      "dependsOn": [
-        "prr@1.0.1"
-      ]
+      "dependsOn": ["prr@1.0.1"]
     },
     {
       "ref": "core-util-is@1.0.3"
@@ -112573,46 +112327,33 @@
     },
     {
       "ref": "@npmcli/move-file@1.1.2",
-      "dependsOn": [
-        "mkdirp@1.0.4",
-        "rimraf@3.0.2"
-      ]
+      "dependsOn": ["mkdirp@1.0.4", "rimraf@3.0.2"]
     },
     {
       "ref": "chownr@2.0.0"
     },
     {
       "ref": "fs-minipass@2.1.0",
-      "dependsOn": [
-        "minipass@3.3.6"
-      ]
+      "dependsOn": ["minipass@3.3.6"]
     },
     {
       "ref": "infer-owner@1.0.4"
     },
     {
       "ref": "minipass-collect@1.0.2",
-      "dependsOn": [
-        "minipass@3.3.6"
-      ]
+      "dependsOn": ["minipass@3.3.6"]
     },
     {
       "ref": "minipass-flush@1.0.5",
-      "dependsOn": [
-        "minipass@3.3.6"
-      ]
+      "dependsOn": ["minipass@3.3.6"]
     },
     {
       "ref": "minipass-pipeline@1.2.4",
-      "dependsOn": [
-        "minipass@3.3.6"
-      ]
+      "dependsOn": ["minipass@3.3.6"]
     },
     {
       "ref": "minipass@3.3.6",
-      "dependsOn": [
-        "minipass@3.3.6|yallist@4.0.0"
-      ]
+      "dependsOn": ["minipass@3.3.6|yallist@4.0.0"]
     },
     {
       "ref": "minipass@3.3.6|yallist@4.0.0"
@@ -112622,24 +112363,18 @@
     },
     {
       "ref": "p-map@4.0.0",
-      "dependsOn": [
-        "aggregate-error@3.1.0"
-      ]
+      "dependsOn": ["aggregate-error@3.1.0"]
     },
     {
       "ref": "promise-inflight@1.0.1"
     },
     {
       "ref": "rimraf@3.0.2",
-      "dependsOn": [
-        "glob@7.2.0"
-      ]
+      "dependsOn": ["glob@7.2.0"]
     },
     {
       "ref": "ssri@8.0.1",
-      "dependsOn": [
-        "minipass@3.3.6"
-      ]
+      "dependsOn": ["minipass@3.3.6"]
     },
     {
       "ref": "tar@6.2.1",
@@ -112660,9 +112395,7 @@
     },
     {
       "ref": "unique-filename@1.1.1",
-      "dependsOn": [
-        "unique-slug@2.0.2"
-      ]
+      "dependsOn": ["unique-slug@2.0.2"]
     },
     {
       "ref": "fast-glob@3.3.2",
@@ -112676,9 +112409,7 @@
     },
     {
       "ref": "glob-parent@5.1.2",
-      "dependsOn": [
-        "is-glob@4.0.3"
-      ]
+      "dependsOn": ["is-glob@4.0.3"]
     },
     {
       "ref": "globby@11.1.0",
@@ -112696,25 +112427,18 @@
     },
     {
       "ref": "p-limit@3.1.0",
-      "dependsOn": [
-        "yocto-queue@0.1.0"
-      ]
+      "dependsOn": ["yocto-queue@0.1.0"]
     },
     {
       "ref": "randombytes@2.1.0",
-      "dependsOn": [
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["safe-buffer@5.2.1"]
     },
     {
       "ref": "cssesc@3.0.0"
     },
     {
       "ref": "postcss-selector-parser@6.1.2",
-      "dependsOn": [
-        "cssesc@3.0.0",
-        "util-deprecate@1.0.2"
-      ]
+      "dependsOn": ["cssesc@3.0.0", "util-deprecate@1.0.2"]
     },
     {
       "ref": "cssnano@4.1.10",
@@ -112736,20 +112460,14 @@
     },
     {
       "ref": "cssnano@4.1.10|import-fresh@2.0.0",
-      "dependsOn": [
-        "caller-path@2.0.0",
-        "cssnano@4.1.10|resolve-from@3.0.0"
-      ]
+      "dependsOn": ["caller-path@2.0.0", "cssnano@4.1.10|resolve-from@3.0.0"]
     },
     {
       "ref": "cssnano@4.1.10|resolve-from@3.0.0"
     },
     {
       "ref": "cssnano@4.1.10|parse-json@4.0.0",
-      "dependsOn": [
-        "error-ex@1.3.2",
-        "json-parse-better-errors@1.0.2"
-      ]
+      "dependsOn": ["error-ex@1.3.2", "json-parse-better-errors@1.0.2"]
     },
     {
       "ref": "cssnano@4.1.10|postcss@7.0.39",
@@ -112766,15 +112484,11 @@
     },
     {
       "ref": "caller-path@2.0.0",
-      "dependsOn": [
-        "caller-callsite@2.0.0"
-      ]
+      "dependsOn": ["caller-callsite@2.0.0"]
     },
     {
       "ref": "caller-callsite@2.0.0",
-      "dependsOn": [
-        "caller-callsite@2.0.0|callsites@2.0.0"
-      ]
+      "dependsOn": ["caller-callsite@2.0.0|callsites@2.0.0"]
     },
     {
       "ref": "caller-callsite@2.0.0|callsites@2.0.0"
@@ -112784,16 +112498,11 @@
     },
     {
       "ref": "js-yaml@3.14.1",
-      "dependsOn": [
-        "argparse@1.0.10",
-        "esprima@4.0.1"
-      ]
+      "dependsOn": ["argparse@1.0.10", "esprima@4.0.1"]
     },
     {
       "ref": "error-ex@1.3.2",
-      "dependsOn": [
-        "is-arrayish@0.2.1"
-      ]
+      "dependsOn": ["is-arrayish@0.2.1"]
     },
     {
       "ref": "json-parse-better-errors@1.0.2"
@@ -112871,9 +112580,7 @@
     },
     {
       "ref": "cssnano-util-raw-cache@4.0.1",
-      "dependsOn": [
-        "cssnano-util-raw-cache@4.0.1|postcss@7.0.39"
-      ]
+      "dependsOn": ["cssnano-util-raw-cache@4.0.1|postcss@7.0.39"]
     },
     {
       "ref": "cssnano-util-raw-cache@4.0.1|postcss@7.0.39",
@@ -112937,32 +112644,22 @@
     },
     {
       "ref": "color@3.2.1",
-      "dependsOn": [
-        "color-convert@1.9.3",
-        "color-string@1.9.1"
-      ]
+      "dependsOn": ["color-convert@1.9.3", "color-string@1.9.1"]
     },
     {
       "ref": "color-convert@1.9.3",
-      "dependsOn": [
-        "color-name@1.1.3"
-      ]
+      "dependsOn": ["color-name@1.1.3"]
     },
     {
       "ref": "color-string@1.9.1",
-      "dependsOn": [
-        "color-name@1.1.3",
-        "simple-swizzle@0.2.2"
-      ]
+      "dependsOn": ["color-name@1.1.3", "simple-swizzle@0.2.2"]
     },
     {
       "ref": "color-name@1.1.3"
     },
     {
       "ref": "simple-swizzle@0.2.2",
-      "dependsOn": [
-        "simple-swizzle@0.2.2|is-arrayish@0.3.2"
-      ]
+      "dependsOn": ["simple-swizzle@0.2.2|is-arrayish@0.3.2"]
     },
     {
       "ref": "simple-swizzle@0.2.2|is-arrayish@0.3.2"
@@ -112995,9 +112692,7 @@
     },
     {
       "ref": "postcss-discard-comments@4.0.2",
-      "dependsOn": [
-        "postcss-discard-comments@4.0.2|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-discard-comments@4.0.2|postcss@7.0.39"]
     },
     {
       "ref": "postcss-discard-comments@4.0.2|postcss@7.0.39",
@@ -113014,9 +112709,7 @@
     },
     {
       "ref": "postcss-discard-duplicates@4.0.2",
-      "dependsOn": [
-        "postcss-discard-duplicates@4.0.2|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-discard-duplicates@4.0.2|postcss@7.0.39"]
     },
     {
       "ref": "postcss-discard-duplicates@4.0.2|postcss@7.0.39",
@@ -113033,9 +112726,7 @@
     },
     {
       "ref": "postcss-discard-empty@4.0.1",
-      "dependsOn": [
-        "postcss-discard-empty@4.0.1|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-discard-empty@4.0.1|postcss@7.0.39"]
     },
     {
       "ref": "postcss-discard-empty@4.0.1|postcss@7.0.39",
@@ -113052,9 +112743,7 @@
     },
     {
       "ref": "postcss-discard-overridden@4.0.1",
-      "dependsOn": [
-        "postcss-discard-overridden@4.0.1|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-discard-overridden@4.0.1|postcss@7.0.39"]
     },
     {
       "ref": "postcss-discard-overridden@4.0.1|postcss@7.0.39",
@@ -113107,11 +112796,7 @@
     },
     {
       "ref": "stylehacks@4.0.3|postcss-selector-parser@3.1.2",
-      "dependsOn": [
-        "dot-prop@5.3.0",
-        "indexes-of@1.0.1",
-        "uniq@1.0.1"
-      ]
+      "dependsOn": ["dot-prop@5.3.0", "indexes-of@1.0.1", "uniq@1.0.1"]
     },
     {
       "ref": "stylehacks@4.0.3|postcss@7.0.39",
@@ -113128,9 +112813,7 @@
     },
     {
       "ref": "dot-prop@5.3.0",
-      "dependsOn": [
-        "is-obj@2.0.0"
-      ]
+      "dependsOn": ["is-obj@2.0.0"]
     },
     {
       "ref": "indexes-of@1.0.1"
@@ -113151,11 +112834,7 @@
     },
     {
       "ref": "postcss-merge-rules@4.0.3|postcss-selector-parser@3.1.2",
-      "dependsOn": [
-        "dot-prop@5.3.0",
-        "indexes-of@1.0.1",
-        "uniq@1.0.1"
-      ]
+      "dependsOn": ["dot-prop@5.3.0", "indexes-of@1.0.1", "uniq@1.0.1"]
     },
     {
       "ref": "postcss-merge-rules@4.0.3|postcss@7.0.39",
@@ -113312,11 +112991,7 @@
     },
     {
       "ref": "postcss-minify-selectors@4.0.2|postcss-selector-parser@3.1.2",
-      "dependsOn": [
-        "dot-prop@5.3.0",
-        "indexes-of@1.0.1",
-        "uniq@1.0.1"
-      ]
+      "dependsOn": ["dot-prop@5.3.0", "indexes-of@1.0.1", "uniq@1.0.1"]
     },
     {
       "ref": "postcss-minify-selectors@4.0.2|postcss@7.0.39",
@@ -113333,9 +113008,7 @@
     },
     {
       "ref": "postcss-normalize-charset@4.0.1",
-      "dependsOn": [
-        "postcss-normalize-charset@4.0.1|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-normalize-charset@4.0.1|postcss@7.0.39"]
     },
     {
       "ref": "postcss-normalize-charset@4.0.1|postcss@7.0.39",
@@ -113690,22 +113363,15 @@
     },
     {
       "ref": "svgo@1.3.2|dom-serializer@0.2.2",
-      "dependsOn": [
-        "domelementtype@2.3.0",
-        "entities@2.2.0"
-      ]
+      "dependsOn": ["domelementtype@2.3.0", "entities@2.2.0"]
     },
     {
       "ref": "svgo@1.3.2|nth-check@1.0.2",
-      "dependsOn": [
-        "boolbase@1.0.0"
-      ]
+      "dependsOn": ["boolbase@1.0.0"]
     },
     {
       "ref": "svgo@1.3.2|mkdirp@0.5.6",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "svgo@1.3.2|sax@1.2.4"
@@ -113720,11 +113386,7 @@
     },
     {
       "ref": "coa@2.0.2",
-      "dependsOn": [
-        "@types/q@1.5.8",
-        "chalk@2.4.2",
-        "q@1.5.1"
-      ]
+      "dependsOn": ["@types/q@1.5.8", "chalk@2.4.2", "q@1.5.1"]
     },
     {
       "ref": "@types/q@1.5.8"
@@ -113759,16 +113421,11 @@
     },
     {
       "ref": "csso@4.2.0",
-      "dependsOn": [
-        "csso@4.2.0|css-tree@1.1.3"
-      ]
+      "dependsOn": ["csso@4.2.0|css-tree@1.1.3"]
     },
     {
       "ref": "csso@4.2.0|css-tree@1.1.3",
-      "dependsOn": [
-        "csso@4.2.0|mdn-data@2.0.14",
-        "csso@4.2.0|source-map@0.6.1"
-      ]
+      "dependsOn": ["csso@4.2.0|mdn-data@2.0.14", "csso@4.2.0|source-map@0.6.1"]
     },
     {
       "ref": "csso@4.2.0|mdn-data@2.0.14"
@@ -113804,9 +113461,7 @@
     },
     {
       "ref": "es-object-atoms@1.0.0",
-      "dependsOn": [
-        "es-errors@1.3.0"
-      ]
+      "dependsOn": ["es-errors@1.3.0"]
     },
     {
       "ref": "stable@0.1.8"
@@ -113909,15 +113564,11 @@
     },
     {
       "ref": "is-string@1.0.7",
-      "dependsOn": [
-        "has-tostringtag@1.0.2"
-      ]
+      "dependsOn": ["has-tostringtag@1.0.2"]
     },
     {
       "ref": "gopd@1.0.1",
-      "dependsOn": [
-        "get-intrinsic@1.2.4"
-      ]
+      "dependsOn": ["get-intrinsic@1.2.4"]
     },
     {
       "ref": "safe-array-concat@1.1.2",
@@ -114018,47 +113669,33 @@
     },
     {
       "ref": "make-dir@3.1.0",
-      "dependsOn": [
-        "make-dir@3.1.0|semver@6.3.1"
-      ]
+      "dependsOn": ["make-dir@3.1.0|semver@6.3.1"]
     },
     {
       "ref": "make-dir@3.1.0|semver@6.3.1"
     },
     {
       "ref": "pkg-dir@4.2.0",
-      "dependsOn": [
-        "find-up@4.1.0"
-      ]
+      "dependsOn": ["find-up@4.1.0"]
     },
     {
       "ref": "find-up@4.1.0",
-      "dependsOn": [
-        "locate-path@5.0.0",
-        "path-exists@4.0.0"
-      ]
+      "dependsOn": ["locate-path@5.0.0", "path-exists@4.0.0"]
     },
     {
       "ref": "fs.realpath@1.0.0"
     },
     {
       "ref": "inflight@1.0.6",
-      "dependsOn": [
-        "once@1.4.0",
-        "wrappy@1.0.2"
-      ]
+      "dependsOn": ["once@1.4.0", "wrappy@1.0.2"]
     },
     {
       "ref": "minimatch@3.0.4",
-      "dependsOn": [
-        "brace-expansion@1.1.11"
-      ]
+      "dependsOn": ["brace-expansion@1.1.11"]
     },
     {
       "ref": "once@1.4.0",
-      "dependsOn": [
-        "wrappy@1.0.2"
-      ]
+      "dependsOn": ["wrappy@1.0.2"]
     },
     {
       "ref": "path-is-absolute@1.0.1"
@@ -114071,15 +113708,11 @@
     },
     {
       "ref": "karma-source-map-support@1.4.0",
-      "dependsOn": [
-        "source-map-support@0.5.20"
-      ]
+      "dependsOn": ["source-map-support@0.5.20"]
     },
     {
       "ref": "copy-anything@2.0.6",
-      "dependsOn": [
-        "is-what@3.14.1"
-      ]
+      "dependsOn": ["is-what@3.14.1"]
     },
     {
       "ref": "image-size@0.5.5"
@@ -114109,28 +113742,21 @@
     },
     {
       "ref": "query-string@4.3.4",
-      "dependsOn": [
-        "object-assign@4.1.1",
-        "strict-uri-encode@1.1.0"
-      ]
+      "dependsOn": ["object-assign@4.1.1", "strict-uri-encode@1.1.0"]
     },
     {
       "ref": "strict-uri-encode@1.1.0"
     },
     {
       "ref": "sort-keys@1.1.2",
-      "dependsOn": [
-        "is-plain-obj@1.1.0"
-      ]
+      "dependsOn": ["is-plain-obj@1.1.0"]
     },
     {
       "ref": "is-plain-obj@1.1.0"
     },
     {
       "ref": "ajv-errors@1.0.1",
-      "dependsOn": [
-        "ajv@6.12.4"
-      ]
+      "dependsOn": ["ajv@6.12.4"]
     },
     {
       "ref": "ajv@6.12.4",
@@ -114143,42 +113769,32 @@
     },
     {
       "ref": "ajv-keywords@3.5.2",
-      "dependsOn": [
-        "ajv@6.12.4"
-      ]
+      "dependsOn": ["ajv@6.12.4"]
     },
     {
       "ref": "is-docker@2.2.1"
     },
     {
       "ref": "is-wsl@2.2.0",
-      "dependsOn": [
-        "is-docker@2.2.1"
-      ]
+      "dependsOn": ["is-docker@2.2.1"]
     },
     {
       "ref": "parse5-htmlparser2-tree-adapter@6.0.1",
-      "dependsOn": [
-        "parse5-htmlparser2-tree-adapter@6.0.1|parse5@6.0.1"
-      ]
+      "dependsOn": ["parse5-htmlparser2-tree-adapter@6.0.1|parse5@6.0.1"]
     },
     {
       "ref": "parse5-htmlparser2-tree-adapter@6.0.1|parse5@6.0.1"
     },
     {
       "ref": "pnp-webpack-plugin@1.6.4",
-      "dependsOn": [
-        "ts-pnp@1.2.0"
-      ]
+      "dependsOn": ["ts-pnp@1.2.0"]
     },
     {
       "ref": "ts-pnp@1.2.0"
     },
     {
       "ref": "read-cache@1.0.0",
-      "dependsOn": [
-        "pify@2.3.0"
-      ]
+      "dependsOn": ["pify@2.3.0"]
     },
     {
       "ref": "postcss-load-config@2.1.2",
@@ -114208,22 +113824,15 @@
     },
     {
       "ref": "postcss-load-config@2.1.2|parse-json@4.0.0",
-      "dependsOn": [
-        "error-ex@1.3.2",
-        "json-parse-better-errors@1.0.2"
-      ]
+      "dependsOn": ["error-ex@1.3.2", "json-parse-better-errors@1.0.2"]
     },
     {
       "ref": "import-cwd@2.1.0",
-      "dependsOn": [
-        "import-from@2.1.0"
-      ]
+      "dependsOn": ["import-from@2.1.0"]
     },
     {
       "ref": "import-from@2.1.0",
-      "dependsOn": [
-        "import-from@2.1.0|resolve-from@3.0.0"
-      ]
+      "dependsOn": ["import-from@2.1.0|resolve-from@3.0.0"]
     },
     {
       "ref": "import-from@2.1.0|resolve-from@3.0.0"
@@ -114258,27 +113867,18 @@
     },
     {
       "ref": "compose-function@3.0.3",
-      "dependsOn": [
-        "arity-n@1.0.4"
-      ]
+      "dependsOn": ["arity-n@1.0.4"]
     },
     {
       "ref": "arity-n@1.0.4"
     },
     {
       "ref": "es6-iterator@2.0.3",
-      "dependsOn": [
-        "d@1.0.2",
-        "es5-ext@0.10.64",
-        "es6-symbol@3.1.4"
-      ]
+      "dependsOn": ["d@1.0.2", "es5-ext@0.10.64", "es6-symbol@3.1.4"]
     },
     {
       "ref": "d@1.0.2",
-      "dependsOn": [
-        "es5-ext@0.10.64",
-        "type@2.7.3"
-      ]
+      "dependsOn": ["es5-ext@0.10.64", "type@2.7.3"]
     },
     {
       "ref": "es5-ext@0.10.64",
@@ -114294,10 +113894,7 @@
     },
     {
       "ref": "es6-symbol@3.1.4",
-      "dependsOn": [
-        "d@1.0.2",
-        "ext@1.7.0"
-      ]
+      "dependsOn": ["d@1.0.2", "ext@1.7.0"]
     },
     {
       "ref": "esniff@2.0.1",
@@ -114310,19 +113907,14 @@
     },
     {
       "ref": "event-emitter@0.3.5",
-      "dependsOn": [
-        "d@1.0.2",
-        "es5-ext@0.10.64"
-      ]
+      "dependsOn": ["d@1.0.2", "es5-ext@0.10.64"]
     },
     {
       "ref": "next-tick@1.1.0"
     },
     {
       "ref": "ext@1.7.0",
-      "dependsOn": [
-        "type@2.7.3"
-      ]
+      "dependsOn": ["type@2.7.3"]
     },
     {
       "ref": "rework-visit@1.0.0"
@@ -114370,11 +113962,7 @@
     },
     {
       "ref": "data-urls@2.0.0",
-      "dependsOn": [
-        "abab@2.0.6",
-        "whatwg-mimetype@2.3.0",
-        "whatwg-url@8.7.0"
-      ]
+      "dependsOn": ["abab@2.0.6", "whatwg-mimetype@2.3.0", "whatwg-url@8.7.0"]
     },
     {
       "ref": "abab@2.0.6"
@@ -114384,17 +113972,11 @@
     },
     {
       "ref": "whatwg-url@8.7.0",
-      "dependsOn": [
-        "lodash@4.17.21",
-        "tr46@2.1.0",
-        "webidl-conversions@6.1.0"
-      ]
+      "dependsOn": ["lodash@4.17.21", "tr46@2.1.0", "webidl-conversions@6.1.0"]
     },
     {
       "ref": "tr46@2.1.0",
-      "dependsOn": [
-        "tr46@2.1.0|punycode@2.3.1"
-      ]
+      "dependsOn": ["tr46@2.1.0|punycode@2.3.1"]
     },
     {
       "ref": "tr46@2.1.0|punycode@2.3.1"
@@ -114435,9 +114017,7 @@
     },
     {
       "ref": "css-parse@2.0.0",
-      "dependsOn": [
-        "css-parse@2.0.0|css@2.2.4"
-      ]
+      "dependsOn": ["css-parse@2.0.0|css@2.2.4"]
     },
     {
       "ref": "css-parse@2.0.0|css@2.2.4",
@@ -114546,28 +114126,19 @@
     },
     {
       "ref": "snapdragon-node@2.1.1|define-property@1.0.0",
-      "dependsOn": [
-        "is-descriptor@1.0.3"
-      ]
+      "dependsOn": ["is-descriptor@1.0.3"]
     },
     {
       "ref": "is-descriptor@1.0.3",
-      "dependsOn": [
-        "is-accessor-descriptor@1.0.1",
-        "is-data-descriptor@1.0.1"
-      ]
+      "dependsOn": ["is-accessor-descriptor@1.0.1", "is-data-descriptor@1.0.1"]
     },
     {
       "ref": "snapdragon-util@3.0.1",
-      "dependsOn": [
-        "snapdragon-util@3.0.1|kind-of@3.2.2"
-      ]
+      "dependsOn": ["snapdragon-util@3.0.1|kind-of@3.2.2"]
     },
     {
       "ref": "snapdragon-util@3.0.1|kind-of@3.2.2",
-      "dependsOn": [
-        "is-buffer@1.1.6"
-      ]
+      "dependsOn": ["is-buffer@1.1.6"]
     },
     {
       "ref": "snapdragon@0.8.2",
@@ -114584,31 +114155,22 @@
     },
     {
       "ref": "snapdragon@0.8.2|debug@2.6.9",
-      "dependsOn": [
-        "snapdragon@0.8.2|ms@2.0.0"
-      ]
+      "dependsOn": ["snapdragon@0.8.2|ms@2.0.0"]
     },
     {
       "ref": "snapdragon@0.8.2|ms@2.0.0"
     },
     {
       "ref": "snapdragon@0.8.2|define-property@0.2.5",
-      "dependsOn": [
-        "snapdragon@0.8.2|is-descriptor@0.1.7"
-      ]
+      "dependsOn": ["snapdragon@0.8.2|is-descriptor@0.1.7"]
     },
     {
       "ref": "snapdragon@0.8.2|is-descriptor@0.1.7",
-      "dependsOn": [
-        "is-accessor-descriptor@1.0.1",
-        "is-data-descriptor@1.0.1"
-      ]
+      "dependsOn": ["is-accessor-descriptor@1.0.1", "is-data-descriptor@1.0.1"]
     },
     {
       "ref": "snapdragon@0.8.2|extend-shallow@2.0.1",
-      "dependsOn": [
-        "snapdragon@0.8.2|is-extendable@0.1.1"
-      ]
+      "dependsOn": ["snapdragon@0.8.2|is-extendable@0.1.1"]
     },
     {
       "ref": "snapdragon@0.8.2|is-extendable@0.1.1"
@@ -114628,16 +114190,11 @@
     },
     {
       "ref": "split-string@3.1.0",
-      "dependsOn": [
-        "extend-shallow@3.0.2"
-      ]
+      "dependsOn": ["extend-shallow@3.0.2"]
     },
     {
       "ref": "extend-shallow@3.0.2",
-      "dependsOn": [
-        "assign-symbols@1.0.0",
-        "is-extendable@1.0.1"
-      ]
+      "dependsOn": ["assign-symbols@1.0.0", "is-extendable@1.0.1"]
     },
     {
       "ref": "to-regex@3.0.2",
@@ -114656,9 +114213,7 @@
     },
     {
       "ref": "is-glob@4.0.3",
-      "dependsOn": [
-        "is-extglob@2.1.1"
-      ]
+      "dependsOn": ["is-extglob@2.1.1"]
     },
     {
       "ref": "upath@1.2.0"
@@ -114680,9 +114235,7 @@
     },
     {
       "ref": "compression@1.7.4|debug@2.6.9",
-      "dependsOn": [
-        "compression@1.7.4|ms@2.0.0"
-      ]
+      "dependsOn": ["compression@1.7.4|ms@2.0.0"]
     },
     {
       "ref": "compression@1.7.4|ms@2.0.0"
@@ -114695,10 +114248,7 @@
     },
     {
       "ref": "@types/glob@7.2.0",
-      "dependsOn": [
-        "@types/minimatch@5.1.2",
-        "@types/node@12.20.55"
-      ]
+      "dependsOn": ["@types/minimatch@5.1.2", "@types/node@12.20.55"]
     },
     {
       "ref": "@types/minimatch@5.1.2"
@@ -114708,9 +114258,7 @@
     },
     {
       "ref": "pinkie-promise@2.0.1",
-      "dependsOn": [
-        "pinkie@2.0.4"
-      ]
+      "dependsOn": ["pinkie@2.0.4"]
     },
     {
       "ref": "pinkie@2.0.4"
@@ -114720,15 +114268,11 @@
     },
     {
       "ref": "is-path-in-cwd@2.1.0",
-      "dependsOn": [
-        "is-path-in-cwd@2.1.0|is-path-inside@2.1.0"
-      ]
+      "dependsOn": ["is-path-in-cwd@2.1.0|is-path-inside@2.1.0"]
     },
     {
       "ref": "is-path-in-cwd@2.1.0|is-path-inside@2.1.0",
-      "dependsOn": [
-        "path-is-inside@1.0.2"
-      ]
+      "dependsOn": ["path-is-inside@1.0.2"]
     },
     {
       "ref": "path-is-inside@1.0.2"
@@ -114777,9 +114321,7 @@
     },
     {
       "ref": "express@4.21.0|debug@2.6.9",
-      "dependsOn": [
-        "express@4.21.0|ms@2.0.0"
-      ]
+      "dependsOn": ["express@4.21.0|ms@2.0.0"]
     },
     {
       "ref": "express@4.21.0|ms@2.0.0"
@@ -114812,22 +114354,15 @@
     },
     {
       "ref": "import-local@2.0.0",
-      "dependsOn": [
-        "import-local@2.0.0|pkg-dir@3.0.0",
-        "resolve-cwd@2.0.0"
-      ]
+      "dependsOn": ["import-local@2.0.0|pkg-dir@3.0.0", "resolve-cwd@2.0.0"]
     },
     {
       "ref": "import-local@2.0.0|pkg-dir@3.0.0",
-      "dependsOn": [
-        "import-local@2.0.0|find-up@3.0.0"
-      ]
+      "dependsOn": ["import-local@2.0.0|find-up@3.0.0"]
     },
     {
       "ref": "import-local@2.0.0|find-up@3.0.0",
-      "dependsOn": [
-        "import-local@2.0.0|locate-path@3.0.0"
-      ]
+      "dependsOn": ["import-local@2.0.0|locate-path@3.0.0"]
     },
     {
       "ref": "import-local@2.0.0|locate-path@3.0.0",
@@ -114838,15 +114373,11 @@
     },
     {
       "ref": "import-local@2.0.0|p-locate@3.0.0",
-      "dependsOn": [
-        "import-local@2.0.0|p-limit@2.3.0"
-      ]
+      "dependsOn": ["import-local@2.0.0|p-limit@2.3.0"]
     },
     {
       "ref": "import-local@2.0.0|p-limit@2.3.0",
-      "dependsOn": [
-        "p-try@2.2.0"
-      ]
+      "dependsOn": ["p-try@2.2.0"]
     },
     {
       "ref": "import-local@2.0.0|path-exists@3.0.0"
@@ -114856,9 +114387,7 @@
     },
     {
       "ref": "resolve-cwd@2.0.0",
-      "dependsOn": [
-        "resolve-cwd@2.0.0|resolve-from@3.0.0"
-      ]
+      "dependsOn": ["resolve-cwd@2.0.0|resolve-from@3.0.0"]
     },
     {
       "ref": "resolve-cwd@2.0.0|resolve-from@3.0.0"
@@ -114871,10 +114400,7 @@
     },
     {
       "ref": "pump@3.0.2",
-      "dependsOn": [
-        "end-of-stream@1.4.4",
-        "once@1.4.0"
-      ]
+      "dependsOn": ["end-of-stream@1.4.4", "once@1.4.0"]
     },
     {
       "ref": "p-finally@1.0.0"
@@ -114893,9 +114419,7 @@
     },
     {
       "ref": "opn@5.5.0",
-      "dependsOn": [
-        "opn@5.5.0|is-wsl@1.1.0"
-      ]
+      "dependsOn": ["opn@5.5.0|is-wsl@1.1.0"]
     },
     {
       "ref": "opn@5.5.0|is-wsl@1.1.0"
@@ -114913,27 +114437,19 @@
     },
     {
       "ref": "portfinder@1.0.32|async@2.6.4",
-      "dependsOn": [
-        "lodash@4.17.21"
-      ]
+      "dependsOn": ["lodash@4.17.21"]
     },
     {
       "ref": "portfinder@1.0.32|debug@3.2.7",
-      "dependsOn": [
-        "ms@2.1.2"
-      ]
+      "dependsOn": ["ms@2.1.2"]
     },
     {
       "ref": "portfinder@1.0.32|mkdirp@0.5.6",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "selfsigned@1.10.14",
-      "dependsOn": [
-        "node-forge@0.10.0"
-      ]
+      "dependsOn": ["node-forge@0.10.0"]
     },
     {
       "ref": "serve-index@1.9.1",
@@ -114949,9 +114465,7 @@
     },
     {
       "ref": "serve-index@1.9.1|debug@2.6.9",
-      "dependsOn": [
-        "serve-index@1.9.1|ms@2.0.0"
-      ]
+      "dependsOn": ["serve-index@1.9.1|ms@2.0.0"]
     },
     {
       "ref": "serve-index@1.9.1|ms@2.0.0"
@@ -114987,9 +114501,7 @@
     },
     {
       "ref": "sockjs-client@1.4.0|debug@3.2.7",
-      "dependsOn": [
-        "ms@2.1.2"
-      ]
+      "dependsOn": ["ms@2.1.2"]
     },
     {
       "ref": "ms@2.1.2"
@@ -114999,19 +114511,14 @@
     },
     {
       "ref": "faye-websocket@0.11.4",
-      "dependsOn": [
-        "websocket-driver@0.7.4"
-      ]
+      "dependsOn": ["websocket-driver@0.7.4"]
     },
     {
       "ref": "json3@3.3.3"
     },
     {
       "ref": "url-parse@1.5.10",
-      "dependsOn": [
-        "querystringify@2.2.0",
-        "requires-port@1.0.0"
-      ]
+      "dependsOn": ["querystringify@2.2.0", "requires-port@1.0.0"]
     },
     {
       "ref": "querystringify@2.2.0"
@@ -115034,10 +114541,7 @@
     },
     {
       "ref": "url@0.11.4",
-      "dependsOn": [
-        "punycode@1.4.1",
-        "qs@6.13.0"
-      ]
+      "dependsOn": ["punycode@1.4.1", "qs@6.13.0"]
     },
     {
       "ref": "async-limiter@1.0.1"
@@ -115056,9 +114560,7 @@
     },
     {
       "ref": "webpack-merge@4.2.2",
-      "dependsOn": [
-        "lodash@4.17.21"
-      ]
+      "dependsOn": ["lodash@4.17.21"]
     },
     {
       "ref": "@webassemblyjs/helper-module-context@1.9.0",
@@ -115144,9 +114646,7 @@
     },
     {
       "ref": "esrecurse@4.3.0",
-      "dependsOn": [
-        "esrecurse@4.3.0|estraverse@5.3.0"
-      ]
+      "dependsOn": ["esrecurse@4.3.0|estraverse@5.3.0"]
     },
     {
       "ref": "esrecurse@4.3.0|estraverse@5.3.0"
@@ -115159,43 +114659,30 @@
     },
     {
       "ref": "define-property@2.0.2",
-      "dependsOn": [
-        "is-descriptor@1.0.3",
-        "isobject@3.0.1"
-      ]
+      "dependsOn": ["is-descriptor@1.0.3", "isobject@3.0.1"]
     },
     {
       "ref": "is-accessor-descriptor@1.0.1",
-      "dependsOn": [
-        "hasown@2.0.2"
-      ]
+      "dependsOn": ["hasown@2.0.2"]
     },
     {
       "ref": "hasown@2.0.2",
-      "dependsOn": [
-        "function-bind@1.1.2"
-      ]
+      "dependsOn": ["function-bind@1.1.2"]
     },
     {
       "ref": "is-data-descriptor@1.0.1",
-      "dependsOn": [
-        "hasown@2.0.2"
-      ]
+      "dependsOn": ["hasown@2.0.2"]
     },
     {
       "ref": "assign-symbols@1.0.0"
     },
     {
       "ref": "is-extendable@1.0.1",
-      "dependsOn": [
-        "is-plain-object@2.0.4"
-      ]
+      "dependsOn": ["is-plain-object@2.0.4"]
     },
     {
       "ref": "is-plain-object@2.0.4",
-      "dependsOn": [
-        "isobject@3.0.1"
-      ]
+      "dependsOn": ["isobject@3.0.1"]
     },
     {
       "ref": "extglob@2.0.4",
@@ -115212,15 +114699,11 @@
     },
     {
       "ref": "extglob@2.0.4|define-property@1.0.0",
-      "dependsOn": [
-        "is-descriptor@1.0.3"
-      ]
+      "dependsOn": ["is-descriptor@1.0.3"]
     },
     {
       "ref": "extglob@2.0.4|extend-shallow@2.0.1",
-      "dependsOn": [
-        "extglob@2.0.4|is-extendable@0.1.1"
-      ]
+      "dependsOn": ["extglob@2.0.4|is-extendable@0.1.1"]
     },
     {
       "ref": "extglob@2.0.4|is-extendable@0.1.1"
@@ -115239,31 +114722,22 @@
     },
     {
       "ref": "expand-brackets@2.1.4|debug@2.6.9",
-      "dependsOn": [
-        "expand-brackets@2.1.4|ms@2.0.0"
-      ]
+      "dependsOn": ["expand-brackets@2.1.4|ms@2.0.0"]
     },
     {
       "ref": "expand-brackets@2.1.4|ms@2.0.0"
     },
     {
       "ref": "expand-brackets@2.1.4|define-property@0.2.5",
-      "dependsOn": [
-        "expand-brackets@2.1.4|is-descriptor@0.1.7"
-      ]
+      "dependsOn": ["expand-brackets@2.1.4|is-descriptor@0.1.7"]
     },
     {
       "ref": "expand-brackets@2.1.4|is-descriptor@0.1.7",
-      "dependsOn": [
-        "is-accessor-descriptor@1.0.1",
-        "is-data-descriptor@1.0.1"
-      ]
+      "dependsOn": ["is-accessor-descriptor@1.0.1", "is-data-descriptor@1.0.1"]
     },
     {
       "ref": "expand-brackets@2.1.4|extend-shallow@2.0.1",
-      "dependsOn": [
-        "expand-brackets@2.1.4|is-extendable@0.1.1"
-      ]
+      "dependsOn": ["expand-brackets@2.1.4|is-extendable@0.1.1"]
     },
     {
       "ref": "expand-brackets@2.1.4|is-extendable@0.1.1"
@@ -115273,16 +114747,11 @@
     },
     {
       "ref": "regex-not@1.0.2",
-      "dependsOn": [
-        "extend-shallow@3.0.2",
-        "safe-regex@1.1.0"
-      ]
+      "dependsOn": ["extend-shallow@3.0.2", "safe-regex@1.1.0"]
     },
     {
       "ref": "fragment-cache@0.2.1",
-      "dependsOn": [
-        "map-cache@0.2.2"
-      ]
+      "dependsOn": ["map-cache@0.2.2"]
     },
     {
       "ref": "map-cache@0.2.2"
@@ -115311,15 +114780,11 @@
     },
     {
       "ref": "object.pick@1.3.0",
-      "dependsOn": [
-        "isobject@3.0.1"
-      ]
+      "dependsOn": ["isobject@3.0.1"]
     },
     {
       "ref": "safe-regex@1.1.0",
-      "dependsOn": [
-        "ret@0.1.15"
-      ]
+      "dependsOn": ["ret@0.1.15"]
     },
     {
       "ref": "ret@0.1.15"
@@ -115338,9 +114803,7 @@
     },
     {
       "ref": "base@0.11.2|define-property@1.0.0",
-      "dependsOn": [
-        "is-descriptor@1.0.3"
-      ]
+      "dependsOn": ["is-descriptor@1.0.3"]
     },
     {
       "ref": "cache-base@1.0.1",
@@ -115358,22 +114821,15 @@
     },
     {
       "ref": "collection-visit@1.0.0",
-      "dependsOn": [
-        "map-visit@1.0.0",
-        "object-visit@1.0.1"
-      ]
+      "dependsOn": ["map-visit@1.0.0", "object-visit@1.0.1"]
     },
     {
       "ref": "map-visit@1.0.0",
-      "dependsOn": [
-        "object-visit@1.0.1"
-      ]
+      "dependsOn": ["object-visit@1.0.1"]
     },
     {
       "ref": "object-visit@1.0.1",
-      "dependsOn": [
-        "isobject@3.0.1"
-      ]
+      "dependsOn": ["isobject@3.0.1"]
     },
     {
       "ref": "component-emitter@1.3.1"
@@ -115383,11 +114839,7 @@
     },
     {
       "ref": "has-value@1.0.0",
-      "dependsOn": [
-        "get-value@2.0.6",
-        "has-values@1.0.0",
-        "isobject@3.0.1"
-      ]
+      "dependsOn": ["get-value@2.0.6", "has-values@1.0.0", "isobject@3.0.1"]
     },
     {
       "ref": "has-values@1.0.0",
@@ -115398,21 +114850,15 @@
     },
     {
       "ref": "has-values@1.0.0|is-number@3.0.0",
-      "dependsOn": [
-        "has-values@1.0.0|is-number@3.0.0|kind-of@3.2.2"
-      ]
+      "dependsOn": ["has-values@1.0.0|is-number@3.0.0|kind-of@3.2.2"]
     },
     {
       "ref": "has-values@1.0.0|is-number@3.0.0|kind-of@3.2.2",
-      "dependsOn": [
-        "is-buffer@1.1.6"
-      ]
+      "dependsOn": ["is-buffer@1.1.6"]
     },
     {
       "ref": "has-values@1.0.0|kind-of@4.0.0",
-      "dependsOn": [
-        "is-buffer@1.1.6"
-      ]
+      "dependsOn": ["is-buffer@1.1.6"]
     },
     {
       "ref": "set-value@2.0.1",
@@ -115425,24 +114871,18 @@
     },
     {
       "ref": "set-value@2.0.1|extend-shallow@2.0.1",
-      "dependsOn": [
-        "set-value@2.0.1|is-extendable@0.1.1"
-      ]
+      "dependsOn": ["set-value@2.0.1|is-extendable@0.1.1"]
     },
     {
       "ref": "set-value@2.0.1|is-extendable@0.1.1"
     },
     {
       "ref": "to-object-path@0.3.0",
-      "dependsOn": [
-        "to-object-path@0.3.0|kind-of@3.2.2"
-      ]
+      "dependsOn": ["to-object-path@0.3.0|kind-of@3.2.2"]
     },
     {
       "ref": "to-object-path@0.3.0|kind-of@3.2.2",
-      "dependsOn": [
-        "is-buffer@1.1.6"
-      ]
+      "dependsOn": ["is-buffer@1.1.6"]
     },
     {
       "ref": "union-value@1.0.1",
@@ -115461,10 +114901,7 @@
     },
     {
       "ref": "unset-value@1.0.0",
-      "dependsOn": [
-        "unset-value@1.0.0|has-value@0.3.1",
-        "isobject@3.0.1"
-      ]
+      "dependsOn": ["unset-value@1.0.0|has-value@0.3.1", "isobject@3.0.1"]
     },
     {
       "ref": "unset-value@1.0.0|has-value@0.3.1",
@@ -115476,9 +114913,7 @@
     },
     {
       "ref": "unset-value@1.0.0|has-value@0.3.1|isobject@2.1.0",
-      "dependsOn": [
-        "unset-value@1.0.0|isarray@1.0.0"
-      ]
+      "dependsOn": ["unset-value@1.0.0|isarray@1.0.0"]
     },
     {
       "ref": "unset-value@1.0.0|has-values@0.1.4"
@@ -115497,16 +114932,11 @@
     },
     {
       "ref": "class-utils@0.3.6|define-property@0.2.5",
-      "dependsOn": [
-        "class-utils@0.3.6|is-descriptor@0.1.7"
-      ]
+      "dependsOn": ["class-utils@0.3.6|is-descriptor@0.1.7"]
     },
     {
       "ref": "class-utils@0.3.6|is-descriptor@0.1.7",
-      "dependsOn": [
-        "is-accessor-descriptor@1.0.1",
-        "is-data-descriptor@1.0.1"
-      ]
+      "dependsOn": ["is-accessor-descriptor@1.0.1", "is-data-descriptor@1.0.1"]
     },
     {
       "ref": "static-extend@0.1.2",
@@ -115517,16 +114947,11 @@
     },
     {
       "ref": "static-extend@0.1.2|define-property@0.2.5",
-      "dependsOn": [
-        "static-extend@0.1.2|is-descriptor@0.1.7"
-      ]
+      "dependsOn": ["static-extend@0.1.2|is-descriptor@0.1.7"]
     },
     {
       "ref": "static-extend@0.1.2|is-descriptor@0.1.7",
-      "dependsOn": [
-        "is-accessor-descriptor@1.0.1",
-        "is-data-descriptor@1.0.1"
-      ]
+      "dependsOn": ["is-accessor-descriptor@1.0.1", "is-data-descriptor@1.0.1"]
     },
     {
       "ref": "object-copy@0.1.0",
@@ -115538,32 +114963,22 @@
     },
     {
       "ref": "object-copy@0.1.0|define-property@0.2.5",
-      "dependsOn": [
-        "object-copy@0.1.0|is-descriptor@0.1.7"
-      ]
+      "dependsOn": ["object-copy@0.1.0|is-descriptor@0.1.7"]
     },
     {
       "ref": "object-copy@0.1.0|is-descriptor@0.1.7",
-      "dependsOn": [
-        "is-accessor-descriptor@1.0.1",
-        "is-data-descriptor@1.0.1"
-      ]
+      "dependsOn": ["is-accessor-descriptor@1.0.1", "is-data-descriptor@1.0.1"]
     },
     {
       "ref": "object-copy@0.1.0|kind-of@3.2.2",
-      "dependsOn": [
-        "is-buffer@1.1.6"
-      ]
+      "dependsOn": ["is-buffer@1.1.6"]
     },
     {
       "ref": "copy-descriptor@0.1.1"
     },
     {
       "ref": "mixin-deep@1.3.2",
-      "dependsOn": [
-        "for-in@1.0.2",
-        "is-extendable@1.0.1"
-      ]
+      "dependsOn": ["for-in@1.0.2", "is-extendable@1.0.1"]
     },
     {
       "ref": "for-in@1.0.2"
@@ -115630,22 +115045,15 @@
     },
     {
       "ref": "node-libs-browser@2.2.1|string_decoder@1.1.1",
-      "dependsOn": [
-        "node-libs-browser@2.2.1|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["node-libs-browser@2.2.1|safe-buffer@5.1.2"]
     },
     {
       "ref": "assert@1.5.1",
-      "dependsOn": [
-        "object.assign@4.1.5",
-        "assert@1.5.1|util@0.10.4"
-      ]
+      "dependsOn": ["object.assign@4.1.5", "assert@1.5.1|util@0.10.4"]
     },
     {
       "ref": "assert@1.5.1|util@0.10.4",
-      "dependsOn": [
-        "assert@1.5.1|inherits@2.0.3"
-      ]
+      "dependsOn": ["assert@1.5.1|inherits@2.0.3"]
     },
     {
       "ref": "assert@1.5.1|inherits@2.0.3"
@@ -115661,9 +115069,7 @@
     },
     {
       "ref": "browserify-zlib@0.2.0",
-      "dependsOn": [
-        "pako@1.0.11"
-      ]
+      "dependsOn": ["pako@1.0.11"]
     },
     {
       "ref": "pako@1.0.11"
@@ -115720,10 +115126,7 @@
     },
     {
       "ref": "cipher-base@1.0.4",
-      "dependsOn": [
-        "inherits@2.0.4",
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["inherits@2.0.4", "safe-buffer@5.2.1"]
     },
     {
       "ref": "create-hash@1.2.0",
@@ -115737,10 +115140,7 @@
     },
     {
       "ref": "evp_bytestokey@1.0.3",
-      "dependsOn": [
-        "md5.js@1.3.5",
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["md5.js@1.3.5", "safe-buffer@5.2.1"]
     },
     {
       "ref": "safe-buffer@5.2.1"
@@ -115756,21 +115156,14 @@
     },
     {
       "ref": "des.js@1.1.0",
-      "dependsOn": [
-        "inherits@2.0.4",
-        "minimalistic-assert@1.0.1"
-      ]
+      "dependsOn": ["inherits@2.0.4", "minimalistic-assert@1.0.1"]
     },
     {
       "ref": "minimalistic-assert@1.0.1"
     },
     {
       "ref": "md5.js@1.3.5",
-      "dependsOn": [
-        "hash-base@3.0.4",
-        "inherits@2.0.4",
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["hash-base@3.0.4", "inherits@2.0.4", "safe-buffer@5.2.1"]
     },
     {
       "ref": "browserify-sign@4.2.3",
@@ -115819,10 +115212,7 @@
     },
     {
       "ref": "browserify-rsa@4.1.0",
-      "dependsOn": [
-        "bn.js@5.2.1",
-        "randombytes@2.1.0"
-      ]
+      "dependsOn": ["bn.js@5.2.1", "randombytes@2.1.0"]
     },
     {
       "ref": "create-hmac@1.1.7",
@@ -115855,10 +115245,7 @@
     },
     {
       "ref": "hash.js@1.1.7",
-      "dependsOn": [
-        "inherits@2.0.4",
-        "minimalistic-assert@1.0.1"
-      ]
+      "dependsOn": ["inherits@2.0.4", "minimalistic-assert@1.0.1"]
     },
     {
       "ref": "hmac-drbg@1.0.1",
@@ -115873,10 +115260,7 @@
     },
     {
       "ref": "hash-base@3.0.4",
-      "dependsOn": [
-        "inherits@2.0.4",
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["inherits@2.0.4", "safe-buffer@5.2.1"]
     },
     {
       "ref": "parse-asn1@5.1.7",
@@ -115912,27 +115296,18 @@
     },
     {
       "ref": "create-ecdh@4.0.4",
-      "dependsOn": [
-        "create-ecdh@4.0.4|bn.js@4.12.0",
-        "elliptic@6.5.7"
-      ]
+      "dependsOn": ["create-ecdh@4.0.4|bn.js@4.12.0", "elliptic@6.5.7"]
     },
     {
       "ref": "create-ecdh@4.0.4|bn.js@4.12.0"
     },
     {
       "ref": "ripemd160@2.0.2",
-      "dependsOn": [
-        "hash-base@3.0.4",
-        "inherits@2.0.4"
-      ]
+      "dependsOn": ["hash-base@3.0.4", "inherits@2.0.4"]
     },
     {
       "ref": "sha.js@2.4.11",
-      "dependsOn": [
-        "inherits@2.0.4",
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["inherits@2.0.4", "safe-buffer@5.2.1"]
     },
     {
       "ref": "diffie-hellman@5.0.3",
@@ -115947,10 +115322,7 @@
     },
     {
       "ref": "miller-rabin@4.0.1",
-      "dependsOn": [
-        "miller-rabin@4.0.1|bn.js@4.12.0",
-        "brorand@1.1.0"
-      ]
+      "dependsOn": ["miller-rabin@4.0.1|bn.js@4.12.0", "brorand@1.1.0"]
     },
     {
       "ref": "miller-rabin@4.0.1|bn.js@4.12.0"
@@ -115971,10 +115343,7 @@
     },
     {
       "ref": "randomfill@1.0.4",
-      "dependsOn": [
-        "randombytes@2.1.0",
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["randombytes@2.1.0", "safe-buffer@5.2.1"]
     },
     {
       "ref": "domain-browser@1.2.0"
@@ -116027,9 +115396,7 @@
     },
     {
       "ref": "stream-browserify@2.0.2|string_decoder@1.1.1",
-      "dependsOn": [
-        "stream-browserify@2.0.2|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["stream-browserify@2.0.2|safe-buffer@5.1.2"]
     },
     {
       "ref": "stream-http@2.8.3",
@@ -116061,9 +115428,7 @@
     },
     {
       "ref": "stream-http@2.8.3|string_decoder@1.1.1",
-      "dependsOn": [
-        "stream-http@2.8.3|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["stream-http@2.8.3|safe-buffer@5.1.2"]
     },
     {
       "ref": "builtin-status-codes@3.0.0"
@@ -116076,9 +115441,7 @@
     },
     {
       "ref": "timers-browserify@2.0.12",
-      "dependsOn": [
-        "setimmediate@1.0.5"
-      ]
+      "dependsOn": ["setimmediate@1.0.5"]
     },
     {
       "ref": "setimmediate@1.0.5"
@@ -116088,9 +115451,7 @@
     },
     {
       "ref": "util@0.11.1",
-      "dependsOn": [
-        "util@0.11.1|inherits@2.0.3"
-      ]
+      "dependsOn": ["util@0.11.1|inherits@2.0.3"]
     },
     {
       "ref": "util@0.11.1|inherits@2.0.3"
@@ -116148,16 +115509,11 @@
     },
     {
       "ref": "mississippi@3.0.0|string_decoder@1.1.1",
-      "dependsOn": [
-        "mississippi@3.0.0|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["mississippi@3.0.0|safe-buffer@5.1.2"]
     },
     {
       "ref": "mississippi@3.0.0|through2@2.0.5",
-      "dependsOn": [
-        "mississippi@3.0.0|readable-stream@2.3.8",
-        "xtend@4.0.2"
-      ]
+      "dependsOn": ["mississippi@3.0.0|readable-stream@2.3.8", "xtend@4.0.2"]
     },
     {
       "ref": "typedarray@0.0.6"
@@ -116191,15 +115547,11 @@
     },
     {
       "ref": "duplexify@3.7.1|string_decoder@1.1.1",
-      "dependsOn": [
-        "duplexify@3.7.1|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["duplexify@3.7.1|safe-buffer@5.1.2"]
     },
     {
       "ref": "end-of-stream@1.4.4",
-      "dependsOn": [
-        "once@1.4.0"
-      ]
+      "dependsOn": ["once@1.4.0"]
     },
     {
       "ref": "stream-shift@1.0.3"
@@ -116231,16 +115583,11 @@
     },
     {
       "ref": "flush-write-stream@1.1.1|string_decoder@1.1.1",
-      "dependsOn": [
-        "flush-write-stream@1.1.1|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["flush-write-stream@1.1.1|safe-buffer@5.1.2"]
     },
     {
       "ref": "from2@2.3.0",
-      "dependsOn": [
-        "inherits@2.0.4",
-        "from2@2.3.0|readable-stream@2.3.8"
-      ]
+      "dependsOn": ["inherits@2.0.4", "from2@2.3.0|readable-stream@2.3.8"]
     },
     {
       "ref": "from2@2.3.0|readable-stream@2.3.8",
@@ -116262,9 +115609,7 @@
     },
     {
       "ref": "from2@2.3.0|string_decoder@1.1.1",
-      "dependsOn": [
-        "from2@2.3.0|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["from2@2.3.0|safe-buffer@5.1.2"]
     },
     {
       "ref": "parallel-transform@1.2.0",
@@ -116294,9 +115639,7 @@
     },
     {
       "ref": "parallel-transform@1.2.0|string_decoder@1.1.1",
-      "dependsOn": [
-        "parallel-transform@1.2.0|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["parallel-transform@1.2.0|safe-buffer@5.1.2"]
     },
     {
       "ref": "cyclist@1.0.2"
@@ -116311,17 +115654,11 @@
     },
     {
       "ref": "pumpify@1.5.1|pump@2.0.1",
-      "dependsOn": [
-        "end-of-stream@1.4.4",
-        "once@1.4.0"
-      ]
+      "dependsOn": ["end-of-stream@1.4.4", "once@1.4.0"]
     },
     {
       "ref": "stream-each@1.2.3",
-      "dependsOn": [
-        "end-of-stream@1.4.4",
-        "stream-shift@1.0.3"
-      ]
+      "dependsOn": ["end-of-stream@1.4.4", "stream-shift@1.0.3"]
     },
     {
       "ref": "move-concurrently@1.0.1",
@@ -116339,15 +115676,11 @@
     },
     {
       "ref": "move-concurrently@1.0.1|mkdirp@0.5.6",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "move-concurrently@1.0.1|rimraf@2.7.1",
-      "dependsOn": [
-        "glob@7.2.0"
-      ]
+      "dependsOn": ["glob@7.2.0"]
     },
     {
       "ref": "copy-concurrently@1.0.5",
@@ -116365,15 +115698,11 @@
     },
     {
       "ref": "copy-concurrently@1.0.5|mkdirp@0.5.6",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "copy-concurrently@1.0.5|rimraf@2.7.1",
-      "dependsOn": [
-        "glob@7.2.0"
-      ]
+      "dependsOn": ["glob@7.2.0"]
     },
     {
       "ref": "fs-write-stream-atomic@1.0.10",
@@ -116404,9 +115733,7 @@
     },
     {
       "ref": "fs-write-stream-atomic@1.0.10|string_decoder@1.1.1",
-      "dependsOn": [
-        "fs-write-stream-atomic@1.0.10|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["fs-write-stream-atomic@1.0.10|safe-buffer@5.1.2"]
     },
     {
       "ref": "iferr@0.1.5"
@@ -116424,9 +115751,7 @@
     },
     {
       "ref": "run-queue@1.0.3",
-      "dependsOn": [
-        "run-queue@1.0.3|aproba@1.2.0"
-      ]
+      "dependsOn": ["run-queue@1.0.3|aproba@1.2.0"]
     },
     {
       "ref": "run-queue@1.0.3|aproba@1.2.0"
@@ -116436,15 +115761,11 @@
     },
     {
       "ref": "worker-farm@1.7.0",
-      "dependsOn": [
-        "errno@0.1.8"
-      ]
+      "dependsOn": ["errno@0.1.8"]
     },
     {
       "ref": "watchpack-chokidar2@2.0.1",
-      "dependsOn": [
-        "watchpack-chokidar2@2.0.1|chokidar@2.1.8"
-      ]
+      "dependsOn": ["watchpack-chokidar2@2.0.1|chokidar@2.1.8"]
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|chokidar@2.1.8",
@@ -116471,9 +115792,7 @@
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|anymatch@2.0.0|normalize-path@2.1.1",
-      "dependsOn": [
-        "remove-trailing-separator@1.1.0"
-      ]
+      "dependsOn": ["remove-trailing-separator@1.1.0"]
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|micromatch@3.1.10",
@@ -116510,9 +115829,7 @@
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|braces@2.3.2|extend-shallow@2.0.1",
-      "dependsOn": [
-        "watchpack-chokidar2@2.0.1|is-extendable@0.1.1"
-      ]
+      "dependsOn": ["watchpack-chokidar2@2.0.1|is-extendable@0.1.1"]
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|is-extendable@0.1.1"
@@ -116528,21 +115845,15 @@
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|fill-range@4.0.0|extend-shallow@2.0.1",
-      "dependsOn": [
-        "watchpack-chokidar2@2.0.1|is-extendable@0.1.1"
-      ]
+      "dependsOn": ["watchpack-chokidar2@2.0.1|is-extendable@0.1.1"]
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|is-number@3.0.0",
-      "dependsOn": [
-        "watchpack-chokidar2@2.0.1|is-number@3.0.0|kind-of@3.2.2"
-      ]
+      "dependsOn": ["watchpack-chokidar2@2.0.1|is-number@3.0.0|kind-of@3.2.2"]
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|is-number@3.0.0|kind-of@3.2.2",
-      "dependsOn": [
-        "is-buffer@1.1.6"
-      ]
+      "dependsOn": ["is-buffer@1.1.6"]
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|to-regex-range@2.1.1",
@@ -116560,15 +115871,11 @@
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|glob-parent@3.1.0|is-glob@3.1.0",
-      "dependsOn": [
-        "is-extglob@2.1.1"
-      ]
+      "dependsOn": ["is-extglob@2.1.1"]
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|is-binary-path@1.0.1",
-      "dependsOn": [
-        "watchpack-chokidar2@2.0.1|binary-extensions@1.13.1"
-      ]
+      "dependsOn": ["watchpack-chokidar2@2.0.1|binary-extensions@1.13.1"]
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|binary-extensions@1.13.1"
@@ -116601,16 +115908,11 @@
     },
     {
       "ref": "watchpack-chokidar2@2.0.1|string_decoder@1.1.1",
-      "dependsOn": [
-        "watchpack-chokidar2@2.0.1|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["watchpack-chokidar2@2.0.1|safe-buffer@5.1.2"]
     },
     {
       "ref": "worker-plugin@5.0.0",
-      "dependsOn": [
-        "worker-plugin@5.0.0|loader-utils@1.4.2",
-        "webpack@5.94.0"
-      ]
+      "dependsOn": ["worker-plugin@5.0.0|loader-utils@1.4.2", "webpack@5.94.0"]
     },
     {
       "ref": "worker-plugin@5.0.0|loader-utils@1.4.2",
@@ -116625,9 +115927,7 @@
     },
     {
       "ref": "worker-plugin@5.0.0|json5@1.0.2",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "fast-json-stable-stringify@2.1.0"
@@ -116829,10 +116129,7 @@
     },
     {
       "ref": "@angular-devkit/build-angular@13.0.4|webpack-merge@5.8.0",
-      "dependsOn": [
-        "clone-deep@4.0.1",
-        "wildcard@2.0.1"
-      ]
+      "dependsOn": ["clone-deep@4.0.1", "wildcard@2.0.1"]
     },
     {
       "ref": "@angular-devkit/build-angular@13.0.4|@types/estree@0.0.50"
@@ -116898,15 +116195,11 @@
     },
     {
       "ref": "@angular-devkit/build-angular@13.0.4|@webassemblyjs/ieee754@1.11.1",
-      "dependsOn": [
-        "@xtuc/ieee754@1.2.0"
-      ]
+      "dependsOn": ["@xtuc/ieee754@1.2.0"]
     },
     {
       "ref": "@angular-devkit/build-angular@13.0.4|@webassemblyjs/leb128@1.11.1",
-      "dependsOn": [
-        "@xtuc/long@4.2.2"
-      ]
+      "dependsOn": ["@xtuc/long@4.2.2"]
     },
     {
       "ref": "@angular-devkit/build-angular@13.0.4|@webassemblyjs/utf8@1.11.1"
@@ -116943,10 +116236,7 @@
     },
     {
       "ref": "@ampproject/remapping@1.0.1",
-      "dependsOn": [
-        "@jridgewell/resolve-uri@1.0.0",
-        "sourcemap-codec@1.4.8"
-      ]
+      "dependsOn": ["@jridgewell/resolve-uri@1.0.0", "sourcemap-codec@1.4.8"]
     },
     {
       "ref": "@jridgewell/resolve-uri@1.0.0"
@@ -116993,18 +116283,14 @@
     },
     {
       "ref": "@angular-devkit/build-webpack@0.1300.4|rxjs@6.6.7",
-      "dependsOn": [
-        "@angular-devkit/build-webpack@0.1300.4|tslib@1.14.1"
-      ]
+      "dependsOn": ["@angular-devkit/build-webpack@0.1300.4|tslib@1.14.1"]
     },
     {
       "ref": "@angular-devkit/build-webpack@0.1300.4|tslib@1.14.1"
     },
     {
       "ref": "ajv-formats@2.1.1",
-      "dependsOn": [
-        "ajv-formats@2.1.1|ajv@8.17.1"
-      ]
+      "dependsOn": ["ajv-formats@2.1.1|ajv@8.17.1"]
     },
     {
       "ref": "ajv-formats@2.1.1|ajv@8.17.1",
@@ -117026,9 +116312,7 @@
     },
     {
       "ref": "uri-js@4.4.1",
-      "dependsOn": [
-        "uri-js@4.4.1|punycode@2.3.1"
-      ]
+      "dependsOn": ["uri-js@4.4.1|punycode@2.3.1"]
     },
     {
       "ref": "uri-js@4.4.1|punycode@2.3.1"
@@ -117083,9 +116367,7 @@
     },
     {
       "ref": "webpack-dev-server@4.4.0|strip-ansi@7.1.0",
-      "dependsOn": [
-        "webpack-dev-server@4.4.0|ansi-regex@6.1.0"
-      ]
+      "dependsOn": ["webpack-dev-server@4.4.0|ansi-regex@6.1.0"]
     },
     {
       "ref": "webpack-dev-server@4.4.0|ansi-regex@6.1.0"
@@ -117142,19 +116424,14 @@
     },
     {
       "ref": "lru-cache@5.1.1",
-      "dependsOn": [
-        "yallist@3.1.1"
-      ]
+      "dependsOn": ["yallist@3.1.1"]
     },
     {
       "ref": "yallist@3.1.1"
     },
     {
       "ref": "@babel/helper-simple-access@7.24.7",
-      "dependsOn": [
-        "@babel/traverse@7.25.6",
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/traverse@7.25.6", "@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/template@7.15.4",
@@ -117199,9 +116476,7 @@
     },
     {
       "ref": "@babel/helper-annotate-as-pure@7.15.4",
-      "dependsOn": [
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/helper-remap-async-to-generator@7.25.0",
@@ -117214,9 +116489,7 @@
     },
     {
       "ref": "@babel/helper-remap-async-to-generator@7.25.0|@babel/helper-annotate-as-pure@7.24.7",
-      "dependsOn": [
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/helper-wrap-function@7.25.0",
@@ -117389,10 +116662,7 @@
     },
     {
       "ref": "@babel/helper-skip-transparent-expression-wrappers@7.24.7",
-      "dependsOn": [
-        "@babel/traverse@7.25.6",
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/traverse@7.25.6", "@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/plugin-transform-optional-chaining@7.24.8",
@@ -117418,25 +116688,18 @@
     },
     {
       "ref": "@babel/helper-create-class-features-plugin@7.25.4|@babel/helper-annotate-as-pure@7.24.7",
-      "dependsOn": [
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/helper-create-class-features-plugin@7.25.4|semver@6.3.1"
     },
     {
       "ref": "@babel/helper-member-expression-to-functions@7.24.8",
-      "dependsOn": [
-        "@babel/traverse@7.25.6",
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/traverse@7.25.6", "@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/helper-optimise-call-expression@7.24.7",
-      "dependsOn": [
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/helper-replace-supers@7.25.0",
@@ -117458,10 +116721,7 @@
     },
     {
       "ref": "@babel/plugin-syntax-class-static-block@7.14.5",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/plugin-proposal-private-property-in-object@7.21.11",
@@ -117475,16 +116735,11 @@
     },
     {
       "ref": "@babel/plugin-proposal-private-property-in-object@7.21.11|@babel/helper-annotate-as-pure@7.24.7",
-      "dependsOn": [
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/plugin-syntax-private-property-in-object@7.14.5",
-      "dependsOn": [
-        "@babel/core@7.15.8",
-        "@babel/helper-plugin-utils@7.24.8"
-      ]
+      "dependsOn": ["@babel/core@7.15.8", "@babel/helper-plugin-utils@7.24.8"]
     },
     {
       "ref": "@babel/helper-create-regexp-features-plugin@7.25.2",
@@ -117497,9 +116752,7 @@
     },
     {
       "ref": "@babel/helper-create-regexp-features-plugin@7.25.2|@babel/helper-annotate-as-pure@7.24.7",
-      "dependsOn": [
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/types@7.25.6"]
     },
     {
       "ref": "@babel/helper-create-regexp-features-plugin@7.25.2|semver@6.3.1"
@@ -117520,18 +116773,14 @@
     },
     {
       "ref": "regenerate-unicode-properties@10.2.0",
-      "dependsOn": [
-        "regenerate@1.4.2"
-      ]
+      "dependsOn": ["regenerate@1.4.2"]
     },
     {
       "ref": "regenerate@1.4.2"
     },
     {
       "ref": "regjsparser@0.9.1",
-      "dependsOn": [
-        "regjsparser@0.9.1|jsesc@0.5.0"
-      ]
+      "dependsOn": ["regjsparser@0.9.1|jsesc@0.5.0"]
     },
     {
       "ref": "regjsparser@0.9.1|jsesc@0.5.0"
@@ -117554,22 +116803,15 @@
     },
     {
       "ref": "@babel/helper-builder-binary-assignment-operator-visitor@7.24.7",
-      "dependsOn": [
-        "@babel/traverse@7.25.6",
-        "@babel/types@7.25.6"
-      ]
+      "dependsOn": ["@babel/traverse@7.25.6", "@babel/types@7.25.6"]
     },
     {
       "ref": "regenerator-transform@0.15.2",
-      "dependsOn": [
-        "@babel/runtime@7.15.4"
-      ]
+      "dependsOn": ["@babel/runtime@7.15.4"]
     },
     {
       "ref": "@babel/runtime@7.15.4",
-      "dependsOn": [
-        "regenerator-runtime@0.13.9"
-      ]
+      "dependsOn": ["regenerator-runtime@0.13.9"]
     },
     {
       "ref": "esutils@2.0.3"
@@ -117610,17 +116852,11 @@
     },
     {
       "ref": "babel-loader@8.2.3|json5@1.0.2",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "find-cache-dir@3.3.2",
-      "dependsOn": [
-        "commondir@1.0.1",
-        "make-dir@3.1.0",
-        "pkg-dir@4.2.0"
-      ]
+      "dependsOn": ["commondir@1.0.1", "make-dir@3.1.0", "pkg-dir@4.2.0"]
     },
     {
       "ref": "@types/json-schema@7.0.15"
@@ -117650,9 +116886,7 @@
     },
     {
       "ref": "argparse@1.0.10",
-      "dependsOn": [
-        "sprintf-js@1.0.3"
-      ]
+      "dependsOn": ["sprintf-js@1.0.3"]
     },
     {
       "ref": "sprintf-js@1.0.3"
@@ -117678,11 +116912,7 @@
     },
     {
       "ref": "test-exclude@6.0.0",
-      "dependsOn": [
-        "@istanbuljs/schema@0.1.3",
-        "glob@7.2.0",
-        "minimatch@3.0.4"
-      ]
+      "dependsOn": ["@istanbuljs/schema@0.1.3", "glob@7.2.0", "minimatch@3.0.4"]
     },
     {
       "ref": "electron-to-chromium@1.5.25"
@@ -117692,11 +116922,7 @@
     },
     {
       "ref": "update-browserslist-db@1.1.0",
-      "dependsOn": [
-        "browserslist@4.23.3",
-        "escalade@3.2.0",
-        "picocolors@1.1.0"
-      ]
+      "dependsOn": ["browserslist@4.23.3", "escalade@3.2.0", "picocolors@1.1.0"]
     },
     {
       "ref": "cacache@15.3.0",
@@ -117723,44 +116949,32 @@
     },
     {
       "ref": "cacache@15.3.0|lru-cache@6.0.0",
-      "dependsOn": [
-        "cacache@15.3.0|yallist@4.0.0"
-      ]
+      "dependsOn": ["cacache@15.3.0|yallist@4.0.0"]
     },
     {
       "ref": "cacache@15.3.0|yallist@4.0.0"
     },
     {
       "ref": "@npmcli/fs@1.1.1",
-      "dependsOn": [
-        "@gar/promisify@1.1.3",
-        "semver@7.3.5"
-      ]
+      "dependsOn": ["@gar/promisify@1.1.3", "semver@7.3.5"]
     },
     {
       "ref": "@gar/promisify@1.1.3"
     },
     {
       "ref": "semver@7.3.5",
-      "dependsOn": [
-        "semver@7.3.5|lru-cache@6.0.0"
-      ]
+      "dependsOn": ["semver@7.3.5|lru-cache@6.0.0"]
     },
     {
       "ref": "semver@7.3.5|lru-cache@6.0.0",
-      "dependsOn": [
-        "semver@7.3.5|yallist@4.0.0"
-      ]
+      "dependsOn": ["semver@7.3.5|yallist@4.0.0"]
     },
     {
       "ref": "semver@7.3.5|yallist@4.0.0"
     },
     {
       "ref": "aggregate-error@3.1.0",
-      "dependsOn": [
-        "clean-stack@2.2.0",
-        "indent-string@4.0.0"
-      ]
+      "dependsOn": ["clean-stack@2.2.0", "indent-string@4.0.0"]
     },
     {
       "ref": "clean-stack@2.2.0"
@@ -117770,25 +116984,18 @@
     },
     {
       "ref": "minizlib@2.1.2",
-      "dependsOn": [
-        "minipass@3.3.6",
-        "minizlib@2.1.2|yallist@4.0.0"
-      ]
+      "dependsOn": ["minipass@3.3.6", "minizlib@2.1.2|yallist@4.0.0"]
     },
     {
       "ref": "minizlib@2.1.2|yallist@4.0.0"
     },
     {
       "ref": "unique-slug@2.0.2",
-      "dependsOn": [
-        "imurmurhash@0.1.4"
-      ]
+      "dependsOn": ["imurmurhash@0.1.4"]
     },
     {
       "ref": "circular-dependency-plugin@5.2.2",
-      "dependsOn": [
-        "webpack@5.94.0"
-      ]
+      "dependsOn": ["webpack@5.94.0"]
     },
     {
       "ref": "copy-webpack-plugin@9.0.1",
@@ -117805,9 +117012,7 @@
     },
     {
       "ref": "copy-webpack-plugin@9.0.1|glob-parent@6.0.2",
-      "dependsOn": [
-        "is-glob@4.0.3"
-      ]
+      "dependsOn": ["is-glob@4.0.3"]
     },
     {
       "ref": "copy-webpack-plugin@9.0.1|schema-utils@3.3.0",
@@ -117831,29 +117036,21 @@
     },
     {
       "ref": "@nodelib/fs.walk@1.2.8",
-      "dependsOn": [
-        "@nodelib/fs.scandir@2.1.5",
-        "fastq@1.17.1"
-      ]
+      "dependsOn": ["@nodelib/fs.scandir@2.1.5", "fastq@1.17.1"]
     },
     {
       "ref": "merge2@1.4.1"
     },
     {
       "ref": "micromatch@4.0.8",
-      "dependsOn": [
-        "braces@3.0.3",
-        "picomatch@2.3.1"
-      ]
+      "dependsOn": ["braces@3.0.3", "picomatch@2.3.1"]
     },
     {
       "ref": "array-union@2.1.0"
     },
     {
       "ref": "dir-glob@3.0.1",
-      "dependsOn": [
-        "path-type@4.0.0"
-      ]
+      "dependsOn": ["path-type@4.0.0"]
     },
     {
       "ref": "path-type@4.0.0"
@@ -117872,9 +117069,7 @@
     },
     {
       "ref": "serialize-javascript@6.0.2",
-      "dependsOn": [
-        "randombytes@2.1.0"
-      ]
+      "dependsOn": ["randombytes@2.1.0"]
     },
     {
       "ref": "core-js@3.19.0"
@@ -117899,24 +117094,18 @@
     },
     {
       "ref": "critters@0.0.14|ansi-styles@4.3.0",
-      "dependsOn": [
-        "critters@0.0.14|color-convert@2.0.1"
-      ]
+      "dependsOn": ["critters@0.0.14|color-convert@2.0.1"]
     },
     {
       "ref": "critters@0.0.14|color-convert@2.0.1",
-      "dependsOn": [
-        "critters@0.0.14|color-name@1.1.4"
-      ]
+      "dependsOn": ["critters@0.0.14|color-name@1.1.4"]
     },
     {
       "ref": "critters@0.0.14|color-name@1.1.4"
     },
     {
       "ref": "critters@0.0.14|supports-color@7.2.0",
-      "dependsOn": [
-        "critters@0.0.14|has-flag@4.0.0"
-      ]
+      "dependsOn": ["critters@0.0.14|has-flag@4.0.0"]
     },
     {
       "ref": "critters@0.0.14|has-flag@4.0.0"
@@ -117939,9 +117128,7 @@
     },
     {
       "ref": "domhandler@4.3.1",
-      "dependsOn": [
-        "domelementtype@2.3.0"
-      ]
+      "dependsOn": ["domelementtype@2.3.0"]
     },
     {
       "ref": "domutils@2.8.0",
@@ -117961,17 +117148,11 @@
     },
     {
       "ref": "nth-check@2.1.1",
-      "dependsOn": [
-        "boolbase@1.0.0"
-      ]
+      "dependsOn": ["boolbase@1.0.0"]
     },
     {
       "ref": "postcss@8.3.11",
-      "dependsOn": [
-        "nanoid@3.3.7",
-        "picocolors@1.1.0",
-        "source-map-js@0.6.2"
-      ]
+      "dependsOn": ["nanoid@3.3.7", "picocolors@1.1.0", "source-map-js@0.6.2"]
     },
     {
       "ref": "pretty-bytes@5.6.0"
@@ -117992,15 +117173,11 @@
     },
     {
       "ref": "icss-utils@5.1.0",
-      "dependsOn": [
-        "postcss@8.3.11"
-      ]
+      "dependsOn": ["postcss@8.3.11"]
     },
     {
       "ref": "postcss-modules-extract-imports@3.1.0",
-      "dependsOn": [
-        "postcss@8.3.11"
-      ]
+      "dependsOn": ["postcss@8.3.11"]
     },
     {
       "ref": "postcss-modules-local-by-default@4.0.5",
@@ -118013,26 +117190,18 @@
     },
     {
       "ref": "postcss-modules-scope@3.2.0",
-      "dependsOn": [
-        "postcss-selector-parser@6.1.2",
-        "postcss@8.3.11"
-      ]
+      "dependsOn": ["postcss-selector-parser@6.1.2", "postcss@8.3.11"]
     },
     {
       "ref": "postcss-modules-values@4.0.0",
-      "dependsOn": [
-        "icss-utils@5.1.0",
-        "postcss@8.3.11"
-      ]
+      "dependsOn": ["icss-utils@5.1.0", "postcss@8.3.11"]
     },
     {
       "ref": "esbuild-wasm@0.13.12"
     },
     {
       "ref": "esbuild@0.13.12",
-      "dependsOn": [
-        "esbuild-windows-64@0.13.12"
-      ]
+      "dependsOn": ["esbuild-windows-64@0.13.12"]
     },
     {
       "ref": "esbuild-windows-64@0.13.12"
@@ -118042,16 +117211,11 @@
     },
     {
       "ref": "https-proxy-agent@5.0.0",
-      "dependsOn": [
-        "agent-base@6.0.2",
-        "debug@4.3.3"
-      ]
+      "dependsOn": ["agent-base@6.0.2", "debug@4.3.3"]
     },
     {
       "ref": "agent-base@6.0.2",
-      "dependsOn": [
-        "debug@4.3.3"
-      ]
+      "dependsOn": ["debug@4.3.3"]
     },
     {
       "ref": "inquirer@8.2.0",
@@ -118081,42 +117245,32 @@
     },
     {
       "ref": "inquirer@8.2.0|ansi-styles@4.3.0",
-      "dependsOn": [
-        "inquirer@8.2.0|color-convert@2.0.1"
-      ]
+      "dependsOn": ["inquirer@8.2.0|color-convert@2.0.1"]
     },
     {
       "ref": "inquirer@8.2.0|color-convert@2.0.1",
-      "dependsOn": [
-        "inquirer@8.2.0|color-name@1.1.4"
-      ]
+      "dependsOn": ["inquirer@8.2.0|color-name@1.1.4"]
     },
     {
       "ref": "inquirer@8.2.0|color-name@1.1.4"
     },
     {
       "ref": "inquirer@8.2.0|supports-color@7.2.0",
-      "dependsOn": [
-        "inquirer@8.2.0|has-flag@4.0.0"
-      ]
+      "dependsOn": ["inquirer@8.2.0|has-flag@4.0.0"]
     },
     {
       "ref": "inquirer@8.2.0|has-flag@4.0.0"
     },
     {
       "ref": "ansi-escapes@4.3.2",
-      "dependsOn": [
-        "type-fest@0.21.3"
-      ]
+      "dependsOn": ["type-fest@0.21.3"]
     },
     {
       "ref": "type-fest@0.21.3"
     },
     {
       "ref": "cli-cursor@3.1.0",
-      "dependsOn": [
-        "restore-cursor@3.1.0"
-      ]
+      "dependsOn": ["restore-cursor@3.1.0"]
     },
     {
       "ref": "restore-cursor@3.1.0",
@@ -118127,9 +117281,7 @@
     },
     {
       "ref": "restore-cursor@3.1.0|onetime@5.1.2",
-      "dependsOn": [
-        "restore-cursor@3.1.0|mimic-fn@2.1.0"
-      ]
+      "dependsOn": ["restore-cursor@3.1.0|mimic-fn@2.1.0"]
     },
     {
       "ref": "restore-cursor@3.1.0|mimic-fn@2.1.0"
@@ -118150,27 +117302,21 @@
     },
     {
       "ref": "external-editor@3.1.0|tmp@0.0.33",
-      "dependsOn": [
-        "os-tmpdir@1.0.2"
-      ]
+      "dependsOn": ["os-tmpdir@1.0.2"]
     },
     {
       "ref": "chardet@0.7.0"
     },
     {
       "ref": "iconv-lite@0.4.24",
-      "dependsOn": [
-        "safer-buffer@2.1.2"
-      ]
+      "dependsOn": ["safer-buffer@2.1.2"]
     },
     {
       "ref": "os-tmpdir@1.0.2"
     },
     {
       "ref": "figures@3.2.0",
-      "dependsOn": [
-        "escape-string-regexp@1.0.5"
-      ]
+      "dependsOn": ["escape-string-regexp@1.0.5"]
     },
     {
       "ref": "mute-stream@0.0.8"
@@ -118198,24 +117344,18 @@
     },
     {
       "ref": "ora@5.4.1|ansi-styles@4.3.0",
-      "dependsOn": [
-        "ora@5.4.1|color-convert@2.0.1"
-      ]
+      "dependsOn": ["ora@5.4.1|color-convert@2.0.1"]
     },
     {
       "ref": "ora@5.4.1|color-convert@2.0.1",
-      "dependsOn": [
-        "ora@5.4.1|color-name@1.1.4"
-      ]
+      "dependsOn": ["ora@5.4.1|color-name@1.1.4"]
     },
     {
       "ref": "ora@5.4.1|color-name@1.1.4"
     },
     {
       "ref": "ora@5.4.1|supports-color@7.2.0",
-      "dependsOn": [
-        "ora@5.4.1|has-flag@4.0.0"
-      ]
+      "dependsOn": ["ora@5.4.1|has-flag@4.0.0"]
     },
     {
       "ref": "ora@5.4.1|has-flag@4.0.0"
@@ -118225,9 +117365,7 @@
     },
     {
       "ref": "rxjs@7.4.0",
-      "dependsOn": [
-        "rxjs@7.4.0|tslib@2.1.0"
-      ]
+      "dependsOn": ["rxjs@7.4.0|tslib@2.1.0"]
     },
     {
       "ref": "rxjs@7.4.0|tslib@2.1.0"
@@ -118237,9 +117375,7 @@
     },
     {
       "ref": "strip-ansi@6.0.1",
-      "dependsOn": [
-        "ansi-regex@5.0.1"
-      ]
+      "dependsOn": ["ansi-regex@5.0.1"]
     },
     {
       "ref": "through@2.3.8"
@@ -118285,9 +117421,7 @@
     },
     {
       "ref": "karma@6.3.20|mkdirp@0.5.6",
-      "dependsOn": [
-        "minimist@1.2.7"
-      ]
+      "dependsOn": ["minimist@1.2.7"]
     },
     {
       "ref": "karma@6.3.20|source-map@0.6.1"
@@ -118322,15 +117456,11 @@
     },
     {
       "ref": "karma@6.3.20|ansi-styles@4.3.0",
-      "dependsOn": [
-        "karma@6.3.20|color-convert@2.0.1"
-      ]
+      "dependsOn": ["karma@6.3.20|color-convert@2.0.1"]
     },
     {
       "ref": "karma@6.3.20|color-convert@2.0.1",
-      "dependsOn": [
-        "karma@6.3.20|color-name@1.1.4"
-      ]
+      "dependsOn": ["karma@6.3.20|color-name@1.1.4"]
     },
     {
       "ref": "karma@6.3.20|color-name@1.1.4"
@@ -118340,11 +117470,7 @@
     },
     {
       "ref": "less-loader@10.2.0",
-      "dependsOn": [
-        "klona@2.0.6",
-        "less@4.1.2",
-        "webpack@5.94.0"
-      ]
+      "dependsOn": ["klona@2.0.6", "less@4.1.2", "webpack@5.94.0"]
     },
     {
       "ref": "less@4.1.2",
@@ -118363,10 +117489,7 @@
     },
     {
       "ref": "less@4.1.2|make-dir@2.1.0",
-      "dependsOn": [
-        "less@4.1.2|pify@4.0.1",
-        "less@4.1.2|semver@5.7.2"
-      ]
+      "dependsOn": ["less@4.1.2|pify@4.0.1", "less@4.1.2|semver@5.7.2"]
     },
     {
       "ref": "less@4.1.2|pify@4.0.1"
@@ -118396,9 +117519,7 @@
     },
     {
       "ref": "needle@2.9.1|debug@3.2.7",
-      "dependsOn": [
-        "ms@2.1.2"
-      ]
+      "dependsOn": ["ms@2.1.2"]
     },
     {
       "ref": "sax@1.4.1"
@@ -118408,28 +117529,21 @@
     },
     {
       "ref": "license-webpack-plugin@4.0.0",
-      "dependsOn": [
-        "webpack-sources@3.2.3"
-      ]
+      "dependsOn": ["webpack-sources@3.2.3"]
     },
     {
       "ref": "webpack-sources@3.2.3"
     },
     {
       "ref": "loader-utils@3.0.0",
-      "dependsOn": [
-        "big.js@6.2.2"
-      ]
+      "dependsOn": ["big.js@6.2.2"]
     },
     {
       "ref": "big.js@6.2.2"
     },
     {
       "ref": "brace-expansion@1.1.11",
-      "dependsOn": [
-        "balanced-match@1.0.2",
-        "concat-map@0.0.1"
-      ]
+      "dependsOn": ["balanced-match@1.0.2", "concat-map@0.0.1"]
     },
     {
       "ref": "balanced-match@1.0.2"
@@ -118439,29 +117553,18 @@
     },
     {
       "ref": "open@8.4.0",
-      "dependsOn": [
-        "define-lazy-prop@2.0.0",
-        "is-docker@2.2.1",
-        "is-wsl@2.2.0"
-      ]
+      "dependsOn": ["define-lazy-prop@2.0.0", "is-docker@2.2.1", "is-wsl@2.2.0"]
     },
     {
       "ref": "define-lazy-prop@2.0.0"
     },
     {
       "ref": "bl@4.1.0",
-      "dependsOn": [
-        "buffer@5.7.1",
-        "inherits@2.0.4",
-        "readable-stream@3.6.2"
-      ]
+      "dependsOn": ["buffer@5.7.1", "inherits@2.0.4", "readable-stream@3.6.2"]
     },
     {
       "ref": "buffer@5.7.1",
-      "dependsOn": [
-        "base64-js@1.5.1",
-        "ieee754@1.2.1"
-      ]
+      "dependsOn": ["base64-js@1.5.1", "ieee754@1.2.1"]
     },
     {
       "ref": "readable-stream@3.6.2",
@@ -118473,9 +117576,7 @@
     },
     {
       "ref": "string_decoder@1.3.0",
-      "dependsOn": [
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["safe-buffer@5.2.1"]
     },
     {
       "ref": "cli-spinners@2.9.2"
@@ -118502,39 +117603,29 @@
     },
     {
       "ref": "log-symbols@4.1.0|ansi-styles@4.3.0",
-      "dependsOn": [
-        "log-symbols@4.1.0|color-convert@2.0.1"
-      ]
+      "dependsOn": ["log-symbols@4.1.0|color-convert@2.0.1"]
     },
     {
       "ref": "log-symbols@4.1.0|color-convert@2.0.1",
-      "dependsOn": [
-        "log-symbols@4.1.0|color-name@1.1.4"
-      ]
+      "dependsOn": ["log-symbols@4.1.0|color-name@1.1.4"]
     },
     {
       "ref": "log-symbols@4.1.0|color-name@1.1.4"
     },
     {
       "ref": "log-symbols@4.1.0|supports-color@7.2.0",
-      "dependsOn": [
-        "log-symbols@4.1.0|has-flag@4.0.0"
-      ]
+      "dependsOn": ["log-symbols@4.1.0|has-flag@4.0.0"]
     },
     {
       "ref": "log-symbols@4.1.0|has-flag@4.0.0"
     },
     {
       "ref": "wcwidth@1.0.1",
-      "dependsOn": [
-        "defaults@1.0.4"
-      ]
+      "dependsOn": ["defaults@1.0.4"]
     },
     {
       "ref": "defaults@1.0.4",
-      "dependsOn": [
-        "clone@1.0.4"
-      ]
+      "dependsOn": ["clone@1.0.4"]
     },
     {
       "ref": "clone@1.0.4"
@@ -118551,9 +117642,7 @@
     },
     {
       "ref": "parse5-sax-parser@6.0.1",
-      "dependsOn": [
-        "parse5-sax-parser@6.0.1|parse5@6.0.1"
-      ]
+      "dependsOn": ["parse5-sax-parser@6.0.1|parse5@6.0.1"]
     },
     {
       "ref": "parse5-sax-parser@6.0.1|parse5@6.0.1"
@@ -118731,9 +117820,7 @@
     },
     {
       "ref": "css-blank-pseudo@0.1.4",
-      "dependsOn": [
-        "css-blank-pseudo@0.1.4|postcss@7.0.39"
-      ]
+      "dependsOn": ["css-blank-pseudo@0.1.4|postcss@7.0.39"]
     },
     {
       "ref": "css-blank-pseudo@0.1.4|postcss@7.0.39",
@@ -118781,9 +117868,7 @@
     },
     {
       "ref": "css-prefers-color-scheme@3.1.1",
-      "dependsOn": [
-        "css-prefers-color-scheme@3.1.1|postcss@7.0.39"
-      ]
+      "dependsOn": ["css-prefers-color-scheme@3.1.1|postcss@7.0.39"]
     },
     {
       "ref": "css-prefers-color-scheme@3.1.1|postcss@7.0.39",
@@ -118843,11 +117928,7 @@
     },
     {
       "ref": "postcss-values-parser@2.0.1",
-      "dependsOn": [
-        "flatten@1.0.3",
-        "indexes-of@1.0.1",
-        "uniq@1.0.1"
-      ]
+      "dependsOn": ["flatten@1.0.3", "indexes-of@1.0.1", "uniq@1.0.1"]
     },
     {
       "ref": "flatten@1.0.3"
@@ -118939,9 +118020,7 @@
     },
     {
       "ref": "postcss-custom-media@7.0.8",
-      "dependsOn": [
-        "postcss-custom-media@7.0.8|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-custom-media@7.0.8|postcss@7.0.39"]
     },
     {
       "ref": "postcss-custom-media@7.0.8|postcss@7.0.39",
@@ -119080,9 +118159,7 @@
     },
     {
       "ref": "postcss-focus-visible@4.0.0",
-      "dependsOn": [
-        "postcss-focus-visible@4.0.0|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-focus-visible@4.0.0|postcss@7.0.39"]
     },
     {
       "ref": "postcss-focus-visible@4.0.0|postcss@7.0.39",
@@ -119099,9 +118176,7 @@
     },
     {
       "ref": "postcss-focus-within@3.0.0",
-      "dependsOn": [
-        "postcss-focus-within@3.0.0|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-focus-within@3.0.0|postcss@7.0.39"]
     },
     {
       "ref": "postcss-focus-within@3.0.0|postcss@7.0.39",
@@ -119118,9 +118193,7 @@
     },
     {
       "ref": "postcss-font-variant@4.0.1",
-      "dependsOn": [
-        "postcss-font-variant@4.0.1|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-font-variant@4.0.1|postcss@7.0.39"]
     },
     {
       "ref": "postcss-font-variant@4.0.1|postcss@7.0.39",
@@ -119137,9 +118210,7 @@
     },
     {
       "ref": "postcss-gap-properties@2.0.0",
-      "dependsOn": [
-        "postcss-gap-properties@2.0.0|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-gap-properties@2.0.0|postcss@7.0.39"]
     },
     {
       "ref": "postcss-gap-properties@2.0.0|postcss@7.0.39",
@@ -119176,9 +118247,7 @@
     },
     {
       "ref": "postcss-initial@3.0.4",
-      "dependsOn": [
-        "postcss-initial@3.0.4|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-initial@3.0.4|postcss@7.0.39"]
     },
     {
       "ref": "postcss-initial@3.0.4|postcss@7.0.39",
@@ -119216,9 +118285,7 @@
     },
     {
       "ref": "postcss-logical@3.0.0",
-      "dependsOn": [
-        "postcss-logical@3.0.0|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-logical@3.0.0|postcss@7.0.39"]
     },
     {
       "ref": "postcss-logical@3.0.0|postcss@7.0.39",
@@ -119235,9 +118302,7 @@
     },
     {
       "ref": "postcss-media-minmax@4.0.0",
-      "dependsOn": [
-        "postcss-media-minmax@4.0.0|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-media-minmax@4.0.0|postcss@7.0.39"]
     },
     {
       "ref": "postcss-media-minmax@4.0.0|postcss@7.0.39",
@@ -119254,9 +118319,7 @@
     },
     {
       "ref": "postcss-nesting@7.0.1",
-      "dependsOn": [
-        "postcss-nesting@7.0.1|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-nesting@7.0.1|postcss@7.0.39"]
     },
     {
       "ref": "postcss-nesting@7.0.1|postcss@7.0.39",
@@ -119273,9 +118336,7 @@
     },
     {
       "ref": "postcss-overflow-shorthand@2.0.0",
-      "dependsOn": [
-        "postcss-overflow-shorthand@2.0.0|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-overflow-shorthand@2.0.0|postcss@7.0.39"]
     },
     {
       "ref": "postcss-overflow-shorthand@2.0.0|postcss@7.0.39",
@@ -119292,9 +118353,7 @@
     },
     {
       "ref": "postcss-page-break@2.0.0",
-      "dependsOn": [
-        "postcss-page-break@2.0.0|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-page-break@2.0.0|postcss@7.0.39"]
     },
     {
       "ref": "postcss-page-break@2.0.0|postcss@7.0.39",
@@ -119362,9 +118421,7 @@
     },
     {
       "ref": "postcss-replace-overflow-wrap@3.0.0",
-      "dependsOn": [
-        "postcss-replace-overflow-wrap@3.0.0|postcss@7.0.39"
-      ]
+      "dependsOn": ["postcss-replace-overflow-wrap@3.0.0|postcss@7.0.39"]
     },
     {
       "ref": "postcss-replace-overflow-wrap@3.0.0|postcss@7.0.39",
@@ -119490,9 +118547,7 @@
     },
     {
       "ref": "sass@1.43.4",
-      "dependsOn": [
-        "chokidar@3.6.0"
-      ]
+      "dependsOn": ["chokidar@3.6.0"]
     },
     {
       "ref": "source-map-loader@3.0.0",
@@ -119505,9 +118560,7 @@
     },
     {
       "ref": "source-map-loader@3.0.0|iconv-lite@0.6.3",
-      "dependsOn": [
-        "safer-buffer@2.1.2"
-      ]
+      "dependsOn": ["safer-buffer@2.1.2"]
     },
     {
       "ref": "stylus-loader@6.2.0",
@@ -119534,9 +118587,7 @@
     },
     {
       "ref": "stylus@0.55.0|debug@3.1.0",
-      "dependsOn": [
-        "stylus@0.55.0|ms@2.0.0"
-      ]
+      "dependsOn": ["stylus@0.55.0|ms@2.0.0"]
     },
     {
       "ref": "stylus@0.55.0|ms@2.0.0"
@@ -119560,10 +118611,7 @@
     },
     {
       "ref": "source-map-resolve@0.6.0",
-      "dependsOn": [
-        "atob@2.1.2",
-        "decode-uri-component@0.2.2"
-      ]
+      "dependsOn": ["atob@2.1.2", "decode-uri-component@0.2.2"]
     },
     {
       "ref": "terser@5.9.0",
@@ -119612,18 +118660,14 @@
     },
     {
       "ref": "memfs@3.5.3",
-      "dependsOn": [
-        "fs-monkey@1.0.6"
-      ]
+      "dependsOn": ["fs-monkey@1.0.6"]
     },
     {
       "ref": "fs-monkey@1.0.6"
     },
     {
       "ref": "mime-types@2.1.35",
-      "dependsOn": [
-        "mime-db@1.52.0"
-      ]
+      "dependsOn": ["mime-db@1.52.0"]
     },
     {
       "ref": "mime-db@1.52.0"
@@ -119647,36 +118691,23 @@
     },
     {
       "ref": "is-arguments@1.1.1",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "has-tostringtag@1.0.2"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "has-tostringtag@1.0.2"]
     },
     {
       "ref": "has-tostringtag@1.0.2",
-      "dependsOn": [
-        "has-symbols@1.0.3"
-      ]
+      "dependsOn": ["has-symbols@1.0.3"]
     },
     {
       "ref": "is-date-object@1.0.5",
-      "dependsOn": [
-        "has-tostringtag@1.0.2"
-      ]
+      "dependsOn": ["has-tostringtag@1.0.2"]
     },
     {
       "ref": "is-regex@1.1.4",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "has-tostringtag@1.0.2"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "has-tostringtag@1.0.2"]
     },
     {
       "ref": "object-is@1.1.6",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "define-properties@1.2.1"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "define-properties@1.2.1"]
     },
     {
       "ref": "object-keys@1.1.1"
@@ -119695,9 +118726,7 @@
     },
     {
       "ref": "dns-txt@2.0.2",
-      "dependsOn": [
-        "buffer-indexof@1.1.1"
-      ]
+      "dependsOn": ["buffer-indexof@1.1.1"]
     },
     {
       "ref": "buffer-indexof@1.1.1"
@@ -119707,33 +118736,22 @@
     },
     {
       "ref": "multicast-dns@6.2.3",
-      "dependsOn": [
-        "dns-packet@1.3.4",
-        "thunky@1.1.0"
-      ]
+      "dependsOn": ["dns-packet@1.3.4", "thunky@1.1.0"]
     },
     {
       "ref": "dns-packet@1.3.4",
-      "dependsOn": [
-        "ip@1.1.9",
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["ip@1.1.9", "safe-buffer@5.2.1"]
     },
     {
       "ref": "thunky@1.1.0"
     },
     {
       "ref": "accepts@1.3.8",
-      "dependsOn": [
-        "mime-types@2.1.35",
-        "negotiator@0.6.3"
-      ]
+      "dependsOn": ["mime-types@2.1.35", "negotiator@0.6.3"]
     },
     {
       "ref": "compressible@2.0.18",
-      "dependsOn": [
-        "mime-db@1.52.0"
-      ]
+      "dependsOn": ["mime-db@1.52.0"]
     },
     {
       "ref": "on-headers@1.0.2"
@@ -119776,18 +118794,14 @@
     },
     {
       "ref": "body-parser@1.20.3|debug@2.6.9",
-      "dependsOn": [
-        "body-parser@1.20.3|ms@2.0.0"
-      ]
+      "dependsOn": ["body-parser@1.20.3|ms@2.0.0"]
     },
     {
       "ref": "body-parser@1.20.3|ms@2.0.0"
     },
     {
       "ref": "content-disposition@0.5.4",
-      "dependsOn": [
-        "safe-buffer@5.2.1"
-      ]
+      "dependsOn": ["safe-buffer@5.2.1"]
     },
     {
       "ref": "content-type@1.0.5"
@@ -119806,9 +118820,7 @@
     },
     {
       "ref": "on-finished@2.4.1",
-      "dependsOn": [
-        "ee-first@1.1.1"
-      ]
+      "dependsOn": ["ee-first@1.1.1"]
     },
     {
       "ref": "parseurl@1.3.3"
@@ -119843,10 +118855,7 @@
     },
     {
       "ref": "proxy-addr@2.0.7",
-      "dependsOn": [
-        "forwarded@0.2.0",
-        "proxy-addr@2.0.7|ipaddr.js@1.9.1"
-      ]
+      "dependsOn": ["forwarded@0.2.0", "proxy-addr@2.0.7|ipaddr.js@1.9.1"]
     },
     {
       "ref": "proxy-addr@2.0.7|ipaddr.js@1.9.1"
@@ -119856,9 +118865,7 @@
     },
     {
       "ref": "qs@6.13.0",
-      "dependsOn": [
-        "side-channel@1.0.6"
-      ]
+      "dependsOn": ["side-channel@1.0.6"]
     },
     {
       "ref": "send@0.19.0",
@@ -119880,9 +118887,7 @@
     },
     {
       "ref": "send@0.19.0|debug@2.6.9",
-      "dependsOn": [
-        "send@0.19.0|debug@2.6.9|ms@2.0.0"
-      ]
+      "dependsOn": ["send@0.19.0|debug@2.6.9|ms@2.0.0"]
     },
     {
       "ref": "send@0.19.0|debug@2.6.9|ms@2.0.0"
@@ -119919,10 +118924,7 @@
     },
     {
       "ref": "type-is@1.6.18",
-      "dependsOn": [
-        "media-typer@0.3.0",
-        "mime-types@2.1.35"
-      ]
+      "dependsOn": ["media-typer@0.3.0", "mime-types@2.1.35"]
     },
     {
       "ref": "utils-merge@1.0.1"
@@ -119945,9 +118947,7 @@
     },
     {
       "ref": "@types/http-proxy@1.17.15",
-      "dependsOn": [
-        "@types/node@12.20.55"
-      ]
+      "dependsOn": ["@types/node@12.20.55"]
     },
     {
       "ref": "internal-ip@6.2.0",
@@ -119963,9 +118963,7 @@
     },
     {
       "ref": "default-gateway@6.0.3",
-      "dependsOn": [
-        "default-gateway@6.0.3|execa@5.1.1"
-      ]
+      "dependsOn": ["default-gateway@6.0.3|execa@5.1.1"]
     },
     {
       "ref": "default-gateway@6.0.3|execa@5.1.1",
@@ -119992,15 +118990,11 @@
     },
     {
       "ref": "default-gateway@6.0.3|npm-run-path@4.0.1",
-      "dependsOn": [
-        "path-key@3.1.1"
-      ]
+      "dependsOn": ["path-key@3.1.1"]
     },
     {
       "ref": "default-gateway@6.0.3|onetime@5.1.2",
-      "dependsOn": [
-        "default-gateway@6.0.3|mimic-fn@2.1.0"
-      ]
+      "dependsOn": ["default-gateway@6.0.3|mimic-fn@2.1.0"]
     },
     {
       "ref": "default-gateway@6.0.3|mimic-fn@2.1.0"
@@ -120013,45 +119007,32 @@
     },
     {
       "ref": "cross-spawn@7.0.3",
-      "dependsOn": [
-        "path-key@3.1.1",
-        "shebang-command@2.0.0",
-        "which@2.0.2"
-      ]
+      "dependsOn": ["path-key@3.1.1", "shebang-command@2.0.0", "which@2.0.2"]
     },
     {
       "ref": "path-key@3.1.1"
     },
     {
       "ref": "is-ip@3.1.0",
-      "dependsOn": [
-        "ip-regex@4.3.0"
-      ]
+      "dependsOn": ["ip-regex@4.3.0"]
     },
     {
       "ref": "ip-regex@4.3.0"
     },
     {
       "ref": "p-event@4.2.0",
-      "dependsOn": [
-        "p-timeout@3.2.0"
-      ]
+      "dependsOn": ["p-timeout@3.2.0"]
     },
     {
       "ref": "p-timeout@3.2.0",
-      "dependsOn": [
-        "p-finally@1.0.0"
-      ]
+      "dependsOn": ["p-finally@1.0.0"]
     },
     {
       "ref": "ipaddr.js@2.2.0"
     },
     {
       "ref": "p-retry@4.6.2",
-      "dependsOn": [
-        "@types/retry@0.12.0",
-        "p-retry@4.6.2|retry@0.13.1"
-      ]
+      "dependsOn": ["@types/retry@0.12.0", "p-retry@4.6.2|retry@0.13.1"]
     },
     {
       "ref": "p-retry@4.6.2|retry@0.13.1"
@@ -120142,18 +119123,14 @@
     },
     {
       "ref": "hpack.js@2.1.6|string_decoder@1.1.1",
-      "dependsOn": [
-        "hpack.js@2.1.6|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["hpack.js@2.1.6|safe-buffer@5.1.2"]
     },
     {
       "ref": "obuf@1.1.2"
     },
     {
       "ref": "wbuf@1.7.3",
-      "dependsOn": [
-        "minimalistic-assert@1.0.1"
-      ]
+      "dependsOn": ["minimalistic-assert@1.0.1"]
     },
     {
       "ref": "ws@8.17.1"
@@ -120168,65 +119145,46 @@
     },
     {
       "ref": "shallow-clone@3.0.1",
-      "dependsOn": [
-        "kind-of@6.0.3"
-      ]
+      "dependsOn": ["kind-of@6.0.3"]
     },
     {
       "ref": "wildcard@2.0.1"
     },
     {
       "ref": "webpack-subresource-integrity@5.0.0",
-      "dependsOn": [
-        "typed-assert@1.0.9",
-        "webpack@5.94.0"
-      ]
+      "dependsOn": ["typed-assert@1.0.9", "webpack@5.94.0"]
     },
     {
       "ref": "typed-assert@1.0.9"
     },
     {
       "ref": "@types/eslint-scope@3.7.7",
-      "dependsOn": [
-        "@types/eslint@9.6.1",
-        "@types/estree@1.0.6"
-      ]
+      "dependsOn": ["@types/eslint@9.6.1", "@types/estree@1.0.6"]
     },
     {
       "ref": "@types/eslint@9.6.1",
-      "dependsOn": [
-        "@types/estree@1.0.6",
-        "@types/json-schema@7.0.15"
-      ]
+      "dependsOn": ["@types/estree@1.0.6", "@types/json-schema@7.0.15"]
     },
     {
       "ref": "@types/estree@1.0.6"
     },
     {
       "ref": "acorn-import-assertions@1.9.0",
-      "dependsOn": [
-        "acorn@8.12.1"
-      ]
+      "dependsOn": ["acorn@8.12.1"]
     },
     {
       "ref": "acorn@8.12.1"
     },
     {
       "ref": "enhanced-resolve@5.17.1",
-      "dependsOn": [
-        "graceful-fs@4.2.11",
-        "tapable@2.2.1"
-      ]
+      "dependsOn": ["graceful-fs@4.2.11", "tapable@2.2.1"]
     },
     {
       "ref": "tapable@2.2.1"
     },
     {
       "ref": "eslint-scope@5.1.1",
-      "dependsOn": [
-        "esrecurse@4.3.0",
-        "estraverse@4.3.0"
-      ]
+      "dependsOn": ["esrecurse@4.3.0", "estraverse@4.3.0"]
     },
     {
       "ref": "glob-to-regexp@0.4.1"
@@ -120284,9 +119242,7 @@
     },
     {
       "ref": "jest-worker@27.5.1|supports-color@8.1.1",
-      "dependsOn": [
-        "jest-worker@27.5.1|has-flag@4.0.0"
-      ]
+      "dependsOn": ["jest-worker@27.5.1|has-flag@4.0.0"]
     },
     {
       "ref": "jest-worker@27.5.1|has-flag@4.0.0"
@@ -120300,18 +119256,11 @@
     },
     {
       "ref": "watchpack@2.4.2",
-      "dependsOn": [
-        "glob-to-regexp@0.4.1",
-        "graceful-fs@4.2.11"
-      ]
+      "dependsOn": ["glob-to-regexp@0.4.1", "graceful-fs@4.2.11"]
     },
     {
       "ref": "@angular-eslint/builder@13.5.0",
-      "dependsOn": [
-        "@nrwl/devkit@13.1.3",
-        "eslint@8.57.1",
-        "typescript@4.4.4"
-      ]
+      "dependsOn": ["@nrwl/devkit@13.1.3", "eslint@8.57.1", "typescript@4.4.4"]
     },
     {
       "ref": "@nrwl/devkit@13.1.3",
@@ -120326,24 +119275,18 @@
     },
     {
       "ref": "@nrwl/devkit@13.1.3|rxjs@6.6.7",
-      "dependsOn": [
-        "@nrwl/devkit@13.1.3|rxjs@6.6.7|tslib@1.14.1"
-      ]
+      "dependsOn": ["@nrwl/devkit@13.1.3|rxjs@6.6.7|tslib@1.14.1"]
     },
     {
       "ref": "@nrwl/devkit@13.1.3|rxjs@6.6.7|tslib@1.14.1"
     },
     {
       "ref": "@nrwl/devkit@13.1.3|semver@7.3.4",
-      "dependsOn": [
-        "@nrwl/devkit@13.1.3|lru-cache@6.0.0"
-      ]
+      "dependsOn": ["@nrwl/devkit@13.1.3|lru-cache@6.0.0"]
     },
     {
       "ref": "@nrwl/devkit@13.1.3|lru-cache@6.0.0",
-      "dependsOn": [
-        "@nrwl/devkit@13.1.3|yallist@4.0.0"
-      ]
+      "dependsOn": ["@nrwl/devkit@13.1.3|yallist@4.0.0"]
     },
     {
       "ref": "@nrwl/devkit@13.1.3|yallist@4.0.0"
@@ -120373,63 +119316,47 @@
     },
     {
       "ref": "@nrwl/tao@13.1.3|ansi-styles@4.3.0",
-      "dependsOn": [
-        "@nrwl/tao@13.1.3|color-convert@2.0.1"
-      ]
+      "dependsOn": ["@nrwl/tao@13.1.3|color-convert@2.0.1"]
     },
     {
       "ref": "@nrwl/tao@13.1.3|color-convert@2.0.1",
-      "dependsOn": [
-        "@nrwl/tao@13.1.3|color-name@1.1.4"
-      ]
+      "dependsOn": ["@nrwl/tao@13.1.3|color-name@1.1.4"]
     },
     {
       "ref": "@nrwl/tao@13.1.3|color-name@1.1.4"
     },
     {
       "ref": "@nrwl/tao@13.1.3|supports-color@7.2.0",
-      "dependsOn": [
-        "@nrwl/tao@13.1.3|has-flag@4.0.0"
-      ]
+      "dependsOn": ["@nrwl/tao@13.1.3|has-flag@4.0.0"]
     },
     {
       "ref": "@nrwl/tao@13.1.3|has-flag@4.0.0"
     },
     {
       "ref": "@nrwl/tao@13.1.3|rxjs-for-await@0.0.2",
-      "dependsOn": [
-        "@nrwl/tao@13.1.3|rxjs@6.6.7"
-      ]
+      "dependsOn": ["@nrwl/tao@13.1.3|rxjs@6.6.7"]
     },
     {
       "ref": "@nrwl/tao@13.1.3|rxjs@6.6.7",
-      "dependsOn": [
-        "@nrwl/tao@13.1.3|rxjs@6.6.7|tslib@1.14.1"
-      ]
+      "dependsOn": ["@nrwl/tao@13.1.3|rxjs@6.6.7|tslib@1.14.1"]
     },
     {
       "ref": "@nrwl/tao@13.1.3|rxjs@6.6.7|tslib@1.14.1"
     },
     {
       "ref": "@nrwl/tao@13.1.3|semver@7.3.4",
-      "dependsOn": [
-        "@nrwl/tao@13.1.3|lru-cache@6.0.0"
-      ]
+      "dependsOn": ["@nrwl/tao@13.1.3|lru-cache@6.0.0"]
     },
     {
       "ref": "@nrwl/tao@13.1.3|lru-cache@6.0.0",
-      "dependsOn": [
-        "@nrwl/tao@13.1.3|yallist@4.0.0"
-      ]
+      "dependsOn": ["@nrwl/tao@13.1.3|yallist@4.0.0"]
     },
     {
       "ref": "@nrwl/tao@13.1.3|yallist@4.0.0"
     },
     {
       "ref": "enquirer@2.3.6",
-      "dependsOn": [
-        "ansi-colors@4.1.1"
-      ]
+      "dependsOn": ["ansi-colors@4.1.1"]
     },
     {
       "ref": "fs-extra@9.1.0",
@@ -120445,15 +119372,11 @@
     },
     {
       "ref": "nx@13.1.3",
-      "dependsOn": [
-        "@nrwl/cli@15.9.3"
-      ]
+      "dependsOn": ["@nrwl/cli@15.9.3"]
     },
     {
       "ref": "@nrwl/cli@15.9.3",
-      "dependsOn": [
-        "@nrwl/cli@15.9.3|nx@15.9.3"
-      ]
+      "dependsOn": ["@nrwl/cli@15.9.3|nx@15.9.3"]
     },
     {
       "ref": "@nrwl/cli@15.9.3|nx@15.9.3",
@@ -120498,9 +119421,7 @@
     },
     {
       "ref": "@nrwl/cli@15.9.3|@nrwl/tao@15.9.3",
-      "dependsOn": [
-        "@nrwl/cli@15.9.3|nx@15.9.3"
-      ]
+      "dependsOn": ["@nrwl/cli@15.9.3|nx@15.9.3"]
     },
     {
       "ref": "@nrwl/cli@15.9.3|chalk@4.1.2",
@@ -120511,24 +119432,18 @@
     },
     {
       "ref": "@nrwl/cli@15.9.3|ansi-styles@4.3.0",
-      "dependsOn": [
-        "@nrwl/cli@15.9.3|color-convert@2.0.1"
-      ]
+      "dependsOn": ["@nrwl/cli@15.9.3|color-convert@2.0.1"]
     },
     {
       "ref": "@nrwl/cli@15.9.3|color-convert@2.0.1",
-      "dependsOn": [
-        "@nrwl/cli@15.9.3|color-name@1.1.4"
-      ]
+      "dependsOn": ["@nrwl/cli@15.9.3|color-name@1.1.4"]
     },
     {
       "ref": "@nrwl/cli@15.9.3|color-name@1.1.4"
     },
     {
       "ref": "@nrwl/cli@15.9.3|supports-color@7.2.0",
-      "dependsOn": [
-        "@nrwl/cli@15.9.3|has-flag@4.0.0"
-      ]
+      "dependsOn": ["@nrwl/cli@15.9.3|has-flag@4.0.0"]
     },
     {
       "ref": "@nrwl/cli@15.9.3|has-flag@4.0.0"
@@ -120583,15 +119498,11 @@
     },
     {
       "ref": "@nrwl/cli@15.9.3|minimatch@3.0.5",
-      "dependsOn": [
-        "brace-expansion@1.1.11"
-      ]
+      "dependsOn": ["brace-expansion@1.1.11"]
     },
     {
       "ref": "@nrwl/cli@15.9.3|js-yaml@4.1.0",
-      "dependsOn": [
-        "@nrwl/cli@15.9.3|argparse@2.0.1"
-      ]
+      "dependsOn": ["@nrwl/cli@15.9.3|argparse@2.0.1"]
     },
     {
       "ref": "@nrwl/cli@15.9.3|argparse@2.0.1"
@@ -120604,21 +119515,15 @@
     },
     {
       "ref": "@nrwl/cli@15.9.3|npm-run-path@4.0.1",
-      "dependsOn": [
-        "path-key@3.1.1"
-      ]
+      "dependsOn": ["path-key@3.1.1"]
     },
     {
       "ref": "@nrwl/cli@15.9.3|semver@7.3.4",
-      "dependsOn": [
-        "@nrwl/cli@15.9.3|lru-cache@6.0.0"
-      ]
+      "dependsOn": ["@nrwl/cli@15.9.3|lru-cache@6.0.0"]
     },
     {
       "ref": "@nrwl/cli@15.9.3|lru-cache@6.0.0",
-      "dependsOn": [
-        "@nrwl/cli@15.9.3|yallist@4.0.0"
-      ]
+      "dependsOn": ["@nrwl/cli@15.9.3|yallist@4.0.0"]
     },
     {
       "ref": "@nrwl/cli@15.9.3|yallist@4.0.0"
@@ -120631,10 +119536,7 @@
     },
     {
       "ref": "@parcel/watcher@2.0.4",
-      "dependsOn": [
-        "node-addon-api@3.2.1",
-        "node-gyp-build@4.8.2"
-      ]
+      "dependsOn": ["node-addon-api@3.2.1", "node-gyp-build@4.8.2"]
     },
     {
       "ref": "node-addon-api@3.2.1"
@@ -120647,16 +119549,11 @@
     },
     {
       "ref": "@yarnpkg/parsers@3.0.2",
-      "dependsOn": [
-        "js-yaml@3.14.1",
-        "tslib@2.7.0"
-      ]
+      "dependsOn": ["js-yaml@3.14.1", "tslib@2.7.0"]
     },
     {
       "ref": "@zkochan/js-yaml@0.0.6",
-      "dependsOn": [
-        "@zkochan/js-yaml@0.0.6|argparse@2.0.1"
-      ]
+      "dependsOn": ["@zkochan/js-yaml@0.0.6|argparse@2.0.1"]
     },
     {
       "ref": "@zkochan/js-yaml@0.0.6|argparse@2.0.1"
@@ -120685,9 +119582,7 @@
     },
     {
       "ref": "combined-stream@1.0.8",
-      "dependsOn": [
-        "delayed-stream@1.0.0"
-      ]
+      "dependsOn": ["delayed-stream@1.0.0"]
     },
     {
       "ref": "delayed-stream@1.0.0"
@@ -120703,21 +119598,14 @@
     },
     {
       "ref": "jsonfile@6.1.0",
-      "dependsOn": [
-        "graceful-fs@4.2.11",
-        "universalify@2.0.1"
-      ]
+      "dependsOn": ["graceful-fs@4.2.11", "universalify@2.0.1"]
     },
     {
       "ref": "universalify@2.0.1"
     },
     {
       "ref": "strong-log-transformer@2.1.0",
-      "dependsOn": [
-        "duplexer@0.1.2",
-        "minimist@1.2.7",
-        "through@2.3.8"
-      ]
+      "dependsOn": ["duplexer@0.1.2", "minimist@1.2.7", "through@2.3.8"]
     },
     {
       "ref": "duplexer@0.1.2"
@@ -120737,9 +119625,7 @@
     },
     {
       "ref": "tmp@0.2.1",
-      "dependsOn": [
-        "rimraf@3.0.2"
-      ]
+      "dependsOn": ["rimraf@3.0.2"]
     },
     {
       "ref": "tsconfig-paths@4.2.0",
@@ -120775,9 +119661,7 @@
     },
     {
       "ref": "ejs@3.1.10",
-      "dependsOn": [
-        "jake@10.9.2"
-      ]
+      "dependsOn": ["jake@10.9.2"]
     },
     {
       "ref": "jake@10.9.2",
@@ -120797,54 +119681,40 @@
     },
     {
       "ref": "jake@10.9.2|ansi-styles@4.3.0",
-      "dependsOn": [
-        "jake@10.9.2|color-convert@2.0.1"
-      ]
+      "dependsOn": ["jake@10.9.2|color-convert@2.0.1"]
     },
     {
       "ref": "jake@10.9.2|color-convert@2.0.1",
-      "dependsOn": [
-        "jake@10.9.2|color-name@1.1.4"
-      ]
+      "dependsOn": ["jake@10.9.2|color-name@1.1.4"]
     },
     {
       "ref": "jake@10.9.2|color-name@1.1.4"
     },
     {
       "ref": "jake@10.9.2|supports-color@7.2.0",
-      "dependsOn": [
-        "jake@10.9.2|has-flag@4.0.0"
-      ]
+      "dependsOn": ["jake@10.9.2|has-flag@4.0.0"]
     },
     {
       "ref": "jake@10.9.2|has-flag@4.0.0"
     },
     {
       "ref": "jake@10.9.2|minimatch@3.1.2",
-      "dependsOn": [
-        "brace-expansion@1.1.11"
-      ]
+      "dependsOn": ["brace-expansion@1.1.11"]
     },
     {
       "ref": "async@3.2.6"
     },
     {
       "ref": "filelist@1.0.4",
-      "dependsOn": [
-        "filelist@1.0.4|minimatch@5.1.6"
-      ]
+      "dependsOn": ["filelist@1.0.4|minimatch@5.1.6"]
     },
     {
       "ref": "filelist@1.0.4|minimatch@5.1.6",
-      "dependsOn": [
-        "filelist@1.0.4|brace-expansion@2.0.1"
-      ]
+      "dependsOn": ["filelist@1.0.4|brace-expansion@2.0.1"]
     },
     {
       "ref": "filelist@1.0.4|brace-expansion@2.0.1",
-      "dependsOn": [
-        "balanced-match@1.0.2"
-      ]
+      "dependsOn": ["balanced-match@1.0.2"]
     },
     {
       "ref": "eslint@8.57.1",
@@ -120891,10 +119761,7 @@
     },
     {
       "ref": "eslint@8.57.1|@eslint-community/eslint-utils@4.4.0",
-      "dependsOn": [
-        "eslint-visitor-keys@3.4.3",
-        "eslint@8.57.1"
-      ]
+      "dependsOn": ["eslint-visitor-keys@3.4.3", "eslint@8.57.1"]
     },
     {
       "ref": "eslint@8.57.1|chalk@4.1.2",
@@ -120905,24 +119772,18 @@
     },
     {
       "ref": "eslint@8.57.1|ansi-styles@4.3.0",
-      "dependsOn": [
-        "eslint@8.57.1|color-convert@2.0.1"
-      ]
+      "dependsOn": ["eslint@8.57.1|color-convert@2.0.1"]
     },
     {
       "ref": "eslint@8.57.1|color-convert@2.0.1",
-      "dependsOn": [
-        "eslint@8.57.1|color-name@1.1.4"
-      ]
+      "dependsOn": ["eslint@8.57.1|color-name@1.1.4"]
     },
     {
       "ref": "eslint@8.57.1|color-name@1.1.4"
     },
     {
       "ref": "eslint@8.57.1|supports-color@7.2.0",
-      "dependsOn": [
-        "eslint@8.57.1|has-flag@4.0.0"
-      ]
+      "dependsOn": ["eslint@8.57.1|has-flag@4.0.0"]
     },
     {
       "ref": "eslint@8.57.1|has-flag@4.0.0"
@@ -120932,62 +119793,44 @@
     },
     {
       "ref": "eslint@8.57.1|eslint-scope@7.2.2",
-      "dependsOn": [
-        "esrecurse@4.3.0",
-        "eslint@8.57.1|estraverse@5.3.0"
-      ]
+      "dependsOn": ["esrecurse@4.3.0", "eslint@8.57.1|estraverse@5.3.0"]
     },
     {
       "ref": "eslint@8.57.1|estraverse@5.3.0"
     },
     {
       "ref": "eslint@8.57.1|find-up@5.0.0",
-      "dependsOn": [
-        "eslint@8.57.1|locate-path@6.0.0",
-        "path-exists@4.0.0"
-      ]
+      "dependsOn": ["eslint@8.57.1|locate-path@6.0.0", "path-exists@4.0.0"]
     },
     {
       "ref": "eslint@8.57.1|locate-path@6.0.0",
-      "dependsOn": [
-        "eslint@8.57.1|p-locate@5.0.0"
-      ]
+      "dependsOn": ["eslint@8.57.1|p-locate@5.0.0"]
     },
     {
       "ref": "eslint@8.57.1|p-locate@5.0.0",
-      "dependsOn": [
-        "p-limit@3.1.0"
-      ]
+      "dependsOn": ["p-limit@3.1.0"]
     },
     {
       "ref": "eslint@8.57.1|glob-parent@6.0.2",
-      "dependsOn": [
-        "is-glob@4.0.3"
-      ]
+      "dependsOn": ["is-glob@4.0.3"]
     },
     {
       "ref": "eslint@8.57.1|globals@13.24.0",
-      "dependsOn": [
-        "eslint@8.57.1|type-fest@0.20.2"
-      ]
+      "dependsOn": ["eslint@8.57.1|type-fest@0.20.2"]
     },
     {
       "ref": "eslint@8.57.1|type-fest@0.20.2"
     },
     {
       "ref": "eslint@8.57.1|js-yaml@4.1.0",
-      "dependsOn": [
-        "eslint@8.57.1|argparse@2.0.1"
-      ]
+      "dependsOn": ["eslint@8.57.1|argparse@2.0.1"]
     },
     {
       "ref": "eslint@8.57.1|argparse@2.0.1"
     },
     {
       "ref": "eslint@8.57.1|minimatch@3.1.2",
-      "dependsOn": [
-        "brace-expansion@1.1.11"
-      ]
+      "dependsOn": ["brace-expansion@1.1.11"]
     },
     {
       "ref": "@angular-eslint/eslint-plugin-template@13.5.0",
@@ -121005,10 +119848,7 @@
     },
     {
       "ref": "@typescript-eslint/experimental-utils@5.27.1",
-      "dependsOn": [
-        "@typescript-eslint/utils@5.27.1",
-        "eslint@8.57.1"
-      ]
+      "dependsOn": ["@typescript-eslint/utils@5.27.1", "eslint@8.57.1"]
     },
     {
       "ref": "@typescript-eslint/utils@5.27.1",
@@ -121024,10 +119864,7 @@
     },
     {
       "ref": "aria-query@4.2.2",
-      "dependsOn": [
-        "@babel/runtime-corejs3@7.25.6",
-        "@babel/runtime@7.15.4"
-      ]
+      "dependsOn": ["@babel/runtime-corejs3@7.25.6", "@babel/runtime@7.15.4"]
     },
     {
       "ref": "@babel/runtime-corejs3@7.25.6",
@@ -121119,9 +119956,7 @@
     },
     {
       "ref": "@angular/cli@13.3.11|rxjs@6.6.7",
-      "dependsOn": [
-        "@angular/cli@13.3.11|tslib@1.14.1"
-      ]
+      "dependsOn": ["@angular/cli@13.3.11|tslib@1.14.1"]
     },
     {
       "ref": "@angular/cli@13.3.11|tslib@1.14.1"
@@ -121152,10 +119987,7 @@
     },
     {
       "ref": "@angular/animations@13.0.3",
-      "dependsOn": [
-        "@angular/core@13.0.3",
-        "tslib@2.7.0"
-      ]
+      "dependsOn": ["@angular/core@13.0.3", "tslib@2.7.0"]
     },
     {
       "ref": "@angular/cdk@13.3.9",
@@ -121206,9 +120038,7 @@
     },
     {
       "ref": "@angular-devkit/schematics@13.3.11|rxjs@6.6.7",
-      "dependsOn": [
-        "@angular-devkit/schematics@13.3.11|tslib@1.14.1"
-      ]
+      "dependsOn": ["@angular-devkit/schematics@13.3.11|tslib@1.14.1"]
     },
     {
       "ref": "@angular-devkit/schematics@13.3.11|tslib@1.14.1"
@@ -121247,9 +120077,7 @@
     },
     {
       "ref": "@schematics/angular@13.3.11|rxjs@6.6.7",
-      "dependsOn": [
-        "@schematics/angular@13.3.11|tslib@1.14.1"
-      ]
+      "dependsOn": ["@schematics/angular@13.3.11|tslib@1.14.1"]
     },
     {
       "ref": "@schematics/angular@13.3.11|tslib@1.14.1"
@@ -121267,24 +120095,18 @@
     },
     {
       "ref": "hosted-git-info@4.1.0",
-      "dependsOn": [
-        "hosted-git-info@4.1.0|lru-cache@6.0.0"
-      ]
+      "dependsOn": ["hosted-git-info@4.1.0|lru-cache@6.0.0"]
     },
     {
       "ref": "hosted-git-info@4.1.0|lru-cache@6.0.0",
-      "dependsOn": [
-        "hosted-git-info@4.1.0|yallist@4.0.0"
-      ]
+      "dependsOn": ["hosted-git-info@4.1.0|yallist@4.0.0"]
     },
     {
       "ref": "hosted-git-info@4.1.0|yallist@4.0.0"
     },
     {
       "ref": "validate-npm-package-name@3.0.0",
-      "dependsOn": [
-        "builtins@1.0.3"
-      ]
+      "dependsOn": ["builtins@1.0.3"]
     },
     {
       "ref": "builtins@1.0.3"
@@ -121300,9 +120122,7 @@
     },
     {
       "ref": "npm-install-checks@4.0.0",
-      "dependsOn": [
-        "semver@7.3.5"
-      ]
+      "dependsOn": ["semver@7.3.5"]
     },
     {
       "ref": "npm-normalize-package-bin@1.0.1"
@@ -121346,44 +120166,30 @@
     },
     {
       "ref": "@npmcli/git@2.1.0|lru-cache@6.0.0",
-      "dependsOn": [
-        "@npmcli/git@2.1.0|yallist@4.0.0"
-      ]
+      "dependsOn": ["@npmcli/git@2.1.0|yallist@4.0.0"]
     },
     {
       "ref": "@npmcli/git@2.1.0|yallist@4.0.0"
     },
     {
       "ref": "@npmcli/promise-spawn@1.3.2",
-      "dependsOn": [
-        "infer-owner@1.0.4"
-      ]
+      "dependsOn": ["infer-owner@1.0.4"]
     },
     {
       "ref": "promise-retry@2.0.1",
-      "dependsOn": [
-        "err-code@2.0.3",
-        "retry@0.12.0"
-      ]
+      "dependsOn": ["err-code@2.0.3", "retry@0.12.0"]
     },
     {
       "ref": "which@2.0.2",
-      "dependsOn": [
-        "isexe@2.0.0"
-      ]
+      "dependsOn": ["isexe@2.0.0"]
     },
     {
       "ref": "@npmcli/installed-package-contents@1.0.7",
-      "dependsOn": [
-        "npm-bundled@1.1.2",
-        "npm-normalize-package-bin@1.0.1"
-      ]
+      "dependsOn": ["npm-bundled@1.1.2", "npm-normalize-package-bin@1.0.1"]
     },
     {
       "ref": "npm-bundled@1.1.2",
-      "dependsOn": [
-        "npm-normalize-package-bin@1.0.1"
-      ]
+      "dependsOn": ["npm-normalize-package-bin@1.0.1"]
     },
     {
       "ref": "@npmcli/run-script@2.0.0",
@@ -121438,18 +120244,14 @@
     },
     {
       "ref": "make-fetch-happen@9.1.0|lru-cache@6.0.0",
-      "dependsOn": [
-        "make-fetch-happen@9.1.0|yallist@4.0.0"
-      ]
+      "dependsOn": ["make-fetch-happen@9.1.0|yallist@4.0.0"]
     },
     {
       "ref": "make-fetch-happen@9.1.0|yallist@4.0.0"
     },
     {
       "ref": "agentkeepalive@4.5.0",
-      "dependsOn": [
-        "humanize-ms@1.2.1"
-      ]
+      "dependsOn": ["humanize-ms@1.2.1"]
     },
     {
       "ref": "http-cache-semantics@4.1.1"
@@ -121482,24 +120284,15 @@
     },
     {
       "ref": "socks-proxy-agent@6.2.1",
-      "dependsOn": [
-        "agent-base@6.0.2",
-        "debug@4.3.3",
-        "socks@2.8.3"
-      ]
+      "dependsOn": ["agent-base@6.0.2", "debug@4.3.3", "socks@2.8.3"]
     },
     {
       "ref": "socks@2.8.3",
-      "dependsOn": [
-        "ip-address@9.0.5",
-        "smart-buffer@4.2.0"
-      ]
+      "dependsOn": ["ip-address@9.0.5", "smart-buffer@4.2.0"]
     },
     {
       "ref": "nopt@5.0.0",
-      "dependsOn": [
-        "abbrev@1.1.1"
-      ]
+      "dependsOn": ["abbrev@1.1.1"]
     },
     {
       "ref": "abbrev@1.1.1"
@@ -121515,10 +120308,7 @@
     },
     {
       "ref": "are-we-there-yet@3.0.1",
-      "dependsOn": [
-        "delegates@1.0.0",
-        "readable-stream@3.6.2"
-      ]
+      "dependsOn": ["delegates@1.0.0", "readable-stream@3.6.2"]
     },
     {
       "ref": "delegates@1.0.0"
@@ -121553,9 +120343,7 @@
     },
     {
       "ref": "wide-align@1.1.5",
-      "dependsOn": [
-        "string-width@4.2.3"
-      ]
+      "dependsOn": ["string-width@4.2.3"]
     },
     {
       "ref": "read-package-json-fast@2.0.3",
@@ -121575,9 +120363,7 @@
     },
     {
       "ref": "ignore-walk@4.0.1",
-      "dependsOn": [
-        "minimatch@3.0.4"
-      ]
+      "dependsOn": ["minimatch@3.0.4"]
     },
     {
       "ref": "npm-registry-fetch@12.0.2",
@@ -121645,17 +120431,11 @@
     },
     {
       "ref": "npm-registry-fetch@12.0.2|@npmcli/fs@2.1.2",
-      "dependsOn": [
-        "@gar/promisify@1.1.3",
-        "semver@7.3.5"
-      ]
+      "dependsOn": ["@gar/promisify@1.1.3", "semver@7.3.5"]
     },
     {
       "ref": "npm-registry-fetch@12.0.2|@npmcli/move-file@2.0.1",
-      "dependsOn": [
-        "mkdirp@1.0.4",
-        "rimraf@3.0.2"
-      ]
+      "dependsOn": ["mkdirp@1.0.4", "rimraf@3.0.2"]
     },
     {
       "ref": "npm-registry-fetch@12.0.2|glob@8.1.0",
@@ -121669,36 +120449,26 @@
     },
     {
       "ref": "npm-registry-fetch@12.0.2|minimatch@5.1.6",
-      "dependsOn": [
-        "npm-registry-fetch@12.0.2|brace-expansion@2.0.1"
-      ]
+      "dependsOn": ["npm-registry-fetch@12.0.2|brace-expansion@2.0.1"]
     },
     {
       "ref": "npm-registry-fetch@12.0.2|brace-expansion@2.0.1",
-      "dependsOn": [
-        "balanced-match@1.0.2"
-      ]
+      "dependsOn": ["balanced-match@1.0.2"]
     },
     {
       "ref": "npm-registry-fetch@12.0.2|lru-cache@7.18.3"
     },
     {
       "ref": "npm-registry-fetch@12.0.2|ssri@9.0.1",
-      "dependsOn": [
-        "minipass@3.3.6"
-      ]
+      "dependsOn": ["minipass@3.3.6"]
     },
     {
       "ref": "npm-registry-fetch@12.0.2|unique-filename@2.0.1",
-      "dependsOn": [
-        "npm-registry-fetch@12.0.2|unique-slug@3.0.0"
-      ]
+      "dependsOn": ["npm-registry-fetch@12.0.2|unique-slug@3.0.0"]
     },
     {
       "ref": "npm-registry-fetch@12.0.2|unique-slug@3.0.0",
-      "dependsOn": [
-        "imurmurhash@0.1.4"
-      ]
+      "dependsOn": ["imurmurhash@0.1.4"]
     },
     {
       "ref": "npm-registry-fetch@12.0.2|http-proxy-agent@5.0.0",
@@ -121713,42 +120483,27 @@
     },
     {
       "ref": "npm-registry-fetch@12.0.2|socks-proxy-agent@7.0.0",
-      "dependsOn": [
-        "agent-base@6.0.2",
-        "debug@4.3.3",
-        "socks@2.8.3"
-      ]
+      "dependsOn": ["agent-base@6.0.2", "debug@4.3.3", "socks@2.8.3"]
     },
     {
       "ref": "humanize-ms@1.2.1",
-      "dependsOn": [
-        "ms@2.1.2"
-      ]
+      "dependsOn": ["ms@2.1.2"]
     },
     {
       "ref": "encoding@0.1.13",
-      "dependsOn": [
-        "encoding@0.1.13|iconv-lite@0.6.3"
-      ]
+      "dependsOn": ["encoding@0.1.13|iconv-lite@0.6.3"]
     },
     {
       "ref": "encoding@0.1.13|iconv-lite@0.6.3",
-      "dependsOn": [
-        "safer-buffer@2.1.2"
-      ]
+      "dependsOn": ["safer-buffer@2.1.2"]
     },
     {
       "ref": "minipass-sized@1.0.3",
-      "dependsOn": [
-        "minipass@3.3.6"
-      ]
+      "dependsOn": ["minipass@3.3.6"]
     },
     {
       "ref": "ip-address@9.0.5",
-      "dependsOn": [
-        "jsbn@1.1.0",
-        "ip-address@9.0.5|sprintf-js@1.1.3"
-      ]
+      "dependsOn": ["jsbn@1.1.0", "ip-address@9.0.5|sprintf-js@1.1.3"]
     },
     {
       "ref": "ip-address@9.0.5|sprintf-js@1.1.3"
@@ -121761,10 +120516,7 @@
     },
     {
       "ref": "minipass-json-stream@1.0.2",
-      "dependsOn": [
-        "jsonparse@1.3.1",
-        "minipass@3.3.6"
-      ]
+      "dependsOn": ["jsonparse@1.3.1", "minipass@3.3.6"]
     },
     {
       "ref": "jsonparse@1.3.1"
@@ -121774,9 +120526,7 @@
     },
     {
       "ref": "is-core-module@2.15.1",
-      "dependsOn": [
-        "hasown@2.0.2"
-      ]
+      "dependsOn": ["hasown@2.0.2"]
     },
     {
       "ref": "function-bind@1.1.2"
@@ -121792,40 +120542,29 @@
     },
     {
       "ref": "@angular/compiler@13.0.3",
-      "dependsOn": [
-        "tslib@2.7.0"
-      ]
+      "dependsOn": ["tslib@2.7.0"]
     },
     {
       "ref": "anymatch@3.1.3",
-      "dependsOn": [
-        "normalize-path@3.0.0",
-        "picomatch@2.3.1"
-      ]
+      "dependsOn": ["normalize-path@3.0.0", "picomatch@2.3.1"]
     },
     {
       "ref": "picomatch@2.3.1"
     },
     {
       "ref": "braces@3.0.3",
-      "dependsOn": [
-        "fill-range@7.1.1"
-      ]
+      "dependsOn": ["fill-range@7.1.1"]
     },
     {
       "ref": "is-binary-path@2.1.0",
-      "dependsOn": [
-        "binary-extensions@2.3.0"
-      ]
+      "dependsOn": ["binary-extensions@2.3.0"]
     },
     {
       "ref": "binary-extensions@2.3.0"
     },
     {
       "ref": "readdirp@3.6.0",
-      "dependsOn": [
-        "picomatch@2.3.1"
-      ]
+      "dependsOn": ["picomatch@2.3.1"]
     },
     {
       "ref": "dependency-graph@0.11.0"
@@ -121848,24 +120587,18 @@
     },
     {
       "ref": "cliui@8.0.1|ansi-styles@4.3.0",
-      "dependsOn": [
-        "cliui@8.0.1|color-convert@2.0.1"
-      ]
+      "dependsOn": ["cliui@8.0.1|color-convert@2.0.1"]
     },
     {
       "ref": "cliui@8.0.1|color-convert@2.0.1",
-      "dependsOn": [
-        "cliui@8.0.1|color-name@1.1.4"
-      ]
+      "dependsOn": ["cliui@8.0.1|color-name@1.1.4"]
     },
     {
       "ref": "cliui@8.0.1|color-name@1.1.4"
     },
     {
       "ref": "zone.js@0.11.8",
-      "dependsOn": [
-        "tslib@2.7.0"
-      ]
+      "dependsOn": ["tslib@2.7.0"]
     },
     {
       "ref": "@angular/forms@13.0.3",
@@ -121927,11 +120660,7 @@
     },
     {
       "ref": "@ngx-translate/core@14.0.0",
-      "dependsOn": [
-        "@angular/core@13.0.3",
-        "rxjs@7.4.0",
-        "tslib@2.7.0"
-      ]
+      "dependsOn": ["@angular/core@13.0.3", "rxjs@7.4.0", "tslib@2.7.0"]
     },
     {
       "ref": "@ngx-translate/http-loader@7.0.0",
@@ -121966,9 +120695,7 @@
     },
     {
       "ref": "@typescript-eslint/eslint-plugin@5.27.1|debug@4.3.7",
-      "dependsOn": [
-        "@typescript-eslint/eslint-plugin@5.27.1|ms@2.1.3"
-      ]
+      "dependsOn": ["@typescript-eslint/eslint-plugin@5.27.1|ms@2.1.3"]
     },
     {
       "ref": "@typescript-eslint/eslint-plugin@5.27.1|ms@2.1.3"
@@ -121998,9 +120725,7 @@
     },
     {
       "ref": "@typescript-eslint/parser@5.27.1|debug@4.3.7",
-      "dependsOn": [
-        "@typescript-eslint/parser@5.27.1|ms@2.1.3"
-      ]
+      "dependsOn": ["@typescript-eslint/parser@5.27.1|ms@2.1.3"]
     },
     {
       "ref": "@typescript-eslint/parser@5.27.1|ms@2.1.3"
@@ -122036,9 +120761,7 @@
     },
     {
       "ref": "@typescript-eslint/type-utils@5.27.1|debug@4.3.7",
-      "dependsOn": [
-        "@typescript-eslint/type-utils@5.27.1|ms@2.1.3"
-      ]
+      "dependsOn": ["@typescript-eslint/type-utils@5.27.1|ms@2.1.3"]
     },
     {
       "ref": "@typescript-eslint/type-utils@5.27.1|ms@2.1.3"
@@ -122067,9 +120790,7 @@
     },
     {
       "ref": "@typescript-eslint/typescript-estree@5.27.1|debug@4.3.7",
-      "dependsOn": [
-        "@typescript-eslint/typescript-estree@5.27.1|ms@2.1.3"
-      ]
+      "dependsOn": ["@typescript-eslint/typescript-estree@5.27.1|ms@2.1.3"]
     },
     {
       "ref": "@typescript-eslint/typescript-estree@5.27.1|ms@2.1.3"
@@ -122105,18 +120826,14 @@
     },
     {
       "ref": "bindings@1.5.0",
-      "dependsOn": [
-        "file-uri-to-path@1.0.0"
-      ]
+      "dependsOn": ["file-uri-to-path@1.0.0"]
     },
     {
       "ref": "file-uri-to-path@1.0.0"
     },
     {
       "ref": "bootstrap@5.3.3",
-      "dependsOn": [
-        "@popperjs/core@2.11.8"
-      ]
+      "dependsOn": ["@popperjs/core@2.11.8"]
     },
     {
       "ref": "@popperjs/core@2.11.8"
@@ -122126,9 +120843,7 @@
     },
     {
       "ref": "check-package-lock@1.10.0",
-      "dependsOn": [
-        "commander@9.5.0"
-      ]
+      "dependsOn": ["commander@9.5.0"]
     },
     {
       "ref": "commander@9.5.0"
@@ -122165,9 +120880,7 @@
     },
     {
       "ref": "commitizen@4.3.0|minimatch@3.1.2",
-      "dependsOn": [
-        "brace-expansion@1.1.11"
-      ]
+      "dependsOn": ["brace-expansion@1.1.11"]
     },
     {
       "ref": "commitizen@4.3.0|inquirer@8.2.5",
@@ -122198,33 +120911,25 @@
     },
     {
       "ref": "commitizen@4.3.0|ansi-styles@4.3.0",
-      "dependsOn": [
-        "commitizen@4.3.0|color-convert@2.0.1"
-      ]
+      "dependsOn": ["commitizen@4.3.0|color-convert@2.0.1"]
     },
     {
       "ref": "commitizen@4.3.0|color-convert@2.0.1",
-      "dependsOn": [
-        "commitizen@4.3.0|color-name@1.1.4"
-      ]
+      "dependsOn": ["commitizen@4.3.0|color-name@1.1.4"]
     },
     {
       "ref": "commitizen@4.3.0|color-name@1.1.4"
     },
     {
       "ref": "commitizen@4.3.0|supports-color@7.2.0",
-      "dependsOn": [
-        "commitizen@4.3.0|has-flag@4.0.0"
-      ]
+      "dependsOn": ["commitizen@4.3.0|has-flag@4.0.0"]
     },
     {
       "ref": "commitizen@4.3.0|has-flag@4.0.0"
     },
     {
       "ref": "commitizen@4.3.0|rxjs@7.8.1",
-      "dependsOn": [
-        "tslib@2.7.0"
-      ]
+      "dependsOn": ["tslib@2.7.0"]
     },
     {
       "ref": "commitizen@4.3.0|wrap-ansi@7.0.0",
@@ -122256,10 +120961,7 @@
     },
     {
       "ref": "find-node-modules@2.1.3",
-      "dependsOn": [
-        "findup-sync@4.0.0",
-        "merge@2.1.1"
-      ]
+      "dependsOn": ["findup-sync@4.0.0", "merge@2.1.1"]
     },
     {
       "ref": "findup-sync@4.0.0",
@@ -122275,22 +120977,15 @@
     },
     {
       "ref": "resolve-dir@1.0.1",
-      "dependsOn": [
-        "expand-tilde@2.0.2",
-        "global-modules@1.0.0"
-      ]
+      "dependsOn": ["expand-tilde@2.0.2", "global-modules@1.0.0"]
     },
     {
       "ref": "expand-tilde@2.0.2",
-      "dependsOn": [
-        "homedir-polyfill@1.0.3"
-      ]
+      "dependsOn": ["homedir-polyfill@1.0.3"]
     },
     {
       "ref": "homedir-polyfill@1.0.3",
-      "dependsOn": [
-        "parse-passwd@1.0.0"
-      ]
+      "dependsOn": ["parse-passwd@1.0.0"]
     },
     {
       "ref": "parse-passwd@1.0.0"
@@ -122318,9 +121013,7 @@
     },
     {
       "ref": "global-prefix@1.0.2|which@1.3.1",
-      "dependsOn": [
-        "isexe@2.0.0"
-      ]
+      "dependsOn": ["isexe@2.0.0"]
     },
     {
       "ref": "merge@2.1.1"
@@ -122342,18 +121035,14 @@
     },
     {
       "ref": "ansi-styles@3.2.1",
-      "dependsOn": [
-        "color-convert@1.9.3"
-      ]
+      "dependsOn": ["color-convert@1.9.3"]
     },
     {
       "ref": "escape-string-regexp@1.0.5"
     },
     {
       "ref": "supports-color@5.5.0",
-      "dependsOn": [
-        "has-flag@3.0.0"
-      ]
+      "dependsOn": ["has-flag@3.0.0"]
     },
     {
       "ref": "conventional-commit-types@3.0.0"
@@ -122369,9 +121058,7 @@
     },
     {
       "ref": "eslint-config-prettier@8.0.0",
-      "dependsOn": [
-        "eslint@8.57.1"
-      ]
+      "dependsOn": ["eslint@8.57.1"]
     },
     {
       "ref": "eslint-plugin-prettier@4.2.1",
@@ -122383,9 +121070,7 @@
     },
     {
       "ref": "prettier-linter-helpers@1.0.0",
-      "dependsOn": [
-        "fast-diff@1.3.0"
-      ]
+      "dependsOn": ["fast-diff@1.3.0"]
     },
     {
       "ref": "fast-diff@1.3.0"
@@ -122412,27 +121097,21 @@
     },
     {
       "ref": "@eslint/eslintrc@2.1.4|globals@13.24.0",
-      "dependsOn": [
-        "@eslint/eslintrc@2.1.4|type-fest@0.20.2"
-      ]
+      "dependsOn": ["@eslint/eslintrc@2.1.4|type-fest@0.20.2"]
     },
     {
       "ref": "@eslint/eslintrc@2.1.4|type-fest@0.20.2"
     },
     {
       "ref": "@eslint/eslintrc@2.1.4|js-yaml@4.1.0",
-      "dependsOn": [
-        "@eslint/eslintrc@2.1.4|argparse@2.0.1"
-      ]
+      "dependsOn": ["@eslint/eslintrc@2.1.4|argparse@2.0.1"]
     },
     {
       "ref": "@eslint/eslintrc@2.1.4|argparse@2.0.1"
     },
     {
       "ref": "@eslint/eslintrc@2.1.4|minimatch@3.1.2",
-      "dependsOn": [
-        "brace-expansion@1.1.11"
-      ]
+      "dependsOn": ["brace-expansion@1.1.11"]
     },
     {
       "ref": "espree@9.6.1",
@@ -122444,9 +121123,7 @@
     },
     {
       "ref": "parent-module@1.0.1",
-      "dependsOn": [
-        "callsites@3.1.0"
-      ]
+      "dependsOn": ["callsites@3.1.0"]
     },
     {
       "ref": "callsites@3.1.0"
@@ -122464,9 +121141,7 @@
     },
     {
       "ref": "@humanwhocodes/config-array@0.13.0|minimatch@3.1.2",
-      "dependsOn": [
-        "brace-expansion@1.1.11"
-      ]
+      "dependsOn": ["brace-expansion@1.1.11"]
     },
     {
       "ref": "@humanwhocodes/object-schema@2.0.3"
@@ -122476,25 +121151,18 @@
     },
     {
       "ref": "@nodelib/fs.scandir@2.1.5",
-      "dependsOn": [
-        "@nodelib/fs.stat@2.0.5",
-        "run-parallel@1.2.0"
-      ]
+      "dependsOn": ["@nodelib/fs.stat@2.0.5", "run-parallel@1.2.0"]
     },
     {
       "ref": "run-parallel@1.2.0",
-      "dependsOn": [
-        "queue-microtask@1.2.3"
-      ]
+      "dependsOn": ["queue-microtask@1.2.3"]
     },
     {
       "ref": "queue-microtask@1.2.3"
     },
     {
       "ref": "fastq@1.17.1",
-      "dependsOn": [
-        "reusify@1.0.4"
-      ]
+      "dependsOn": ["reusify@1.0.4"]
     },
     {
       "ref": "reusify@1.0.4"
@@ -122504,56 +121172,40 @@
     },
     {
       "ref": "shebang-command@2.0.0",
-      "dependsOn": [
-        "shebang-regex@3.0.0"
-      ]
+      "dependsOn": ["shebang-regex@3.0.0"]
     },
     {
       "ref": "shebang-regex@3.0.0"
     },
     {
       "ref": "doctrine@3.0.0",
-      "dependsOn": [
-        "esutils@2.0.3"
-      ]
+      "dependsOn": ["esutils@2.0.3"]
     },
     {
       "ref": "acorn-jsx@5.3.2",
-      "dependsOn": [
-        "acorn@8.12.1"
-      ]
+      "dependsOn": ["acorn@8.12.1"]
     },
     {
       "ref": "esquery@1.6.0",
-      "dependsOn": [
-        "esquery@1.6.0|estraverse@5.3.0"
-      ]
+      "dependsOn": ["esquery@1.6.0|estraverse@5.3.0"]
     },
     {
       "ref": "esquery@1.6.0|estraverse@5.3.0"
     },
     {
       "ref": "file-entry-cache@6.0.1",
-      "dependsOn": [
-        "flat-cache@3.2.0"
-      ]
+      "dependsOn": ["flat-cache@3.2.0"]
     },
     {
       "ref": "flat-cache@3.2.0",
-      "dependsOn": [
-        "flatted@3.3.1",
-        "keyv@4.5.4",
-        "rimraf@3.0.2"
-      ]
+      "dependsOn": ["flatted@3.3.1", "keyv@4.5.4", "rimraf@3.0.2"]
     },
     {
       "ref": "flatted@3.3.1"
     },
     {
       "ref": "keyv@4.5.4",
-      "dependsOn": [
-        "json-buffer@3.0.1"
-      ]
+      "dependsOn": ["json-buffer@3.0.1"]
     },
     {
       "ref": "json-buffer@3.0.1"
@@ -122569,19 +121221,14 @@
     },
     {
       "ref": "levn@0.4.1",
-      "dependsOn": [
-        "prelude-ls@1.2.1",
-        "type-check@0.4.0"
-      ]
+      "dependsOn": ["prelude-ls@1.2.1", "type-check@0.4.0"]
     },
     {
       "ref": "prelude-ls@1.2.1"
     },
     {
       "ref": "type-check@0.4.0",
-      "dependsOn": [
-        "prelude-ls@1.2.1"
-      ]
+      "dependsOn": ["prelude-ls@1.2.1"]
     },
     {
       "ref": "lodash.merge@4.6.2"
@@ -122626,15 +121273,11 @@
     },
     {
       "ref": "karma-chrome-launcher@3.1.1",
-      "dependsOn": [
-        "karma-chrome-launcher@3.1.1|which@1.3.1"
-      ]
+      "dependsOn": ["karma-chrome-launcher@3.1.1|which@1.3.1"]
     },
     {
       "ref": "karma-chrome-launcher@3.1.1|which@1.3.1",
-      "dependsOn": [
-        "isexe@2.0.0"
-      ]
+      "dependsOn": ["isexe@2.0.0"]
     },
     {
       "ref": "karma-coverage@2.0.3",
@@ -122669,18 +121312,14 @@
     },
     {
       "ref": "istanbul-lib-report@3.0.1|make-dir@4.0.0",
-      "dependsOn": [
-        "istanbul-lib-report@3.0.1|semver@7.6.3"
-      ]
+      "dependsOn": ["istanbul-lib-report@3.0.1|semver@7.6.3"]
     },
     {
       "ref": "istanbul-lib-report@3.0.1|semver@7.6.3"
     },
     {
       "ref": "istanbul-lib-report@3.0.1|supports-color@7.2.0",
-      "dependsOn": [
-        "istanbul-lib-report@3.0.1|has-flag@4.0.0"
-      ]
+      "dependsOn": ["istanbul-lib-report@3.0.1|has-flag@4.0.0"]
     },
     {
       "ref": "istanbul-lib-report@3.0.1|has-flag@4.0.0"
@@ -122698,10 +121337,7 @@
     },
     {
       "ref": "istanbul-reports@3.1.7",
-      "dependsOn": [
-        "html-escaper@2.0.2",
-        "istanbul-lib-report@3.0.1"
-      ]
+      "dependsOn": ["html-escaper@2.0.2", "istanbul-lib-report@3.0.1"]
     },
     {
       "ref": "html-escaper@2.0.2"
@@ -122716,10 +121352,7 @@
     },
     {
       "ref": "karma-jasmine@4.0.2",
-      "dependsOn": [
-        "jasmine-core@3.10.1",
-        "karma@6.3.20"
-      ]
+      "dependsOn": ["jasmine-core@3.10.1", "karma@6.3.20"]
     },
     {
       "ref": "@colors/colors@1.5.0"
@@ -122769,15 +121402,11 @@
     },
     {
       "ref": "fill-range@7.1.1",
-      "dependsOn": [
-        "to-regex-range@5.0.1"
-      ]
+      "dependsOn": ["to-regex-range@5.0.1"]
     },
     {
       "ref": "to-regex-range@5.0.1",
-      "dependsOn": [
-        "is-number@7.0.0"
-      ]
+      "dependsOn": ["is-number@7.0.0"]
     },
     {
       "ref": "is-number@7.0.0"
@@ -122793,9 +121422,7 @@
     },
     {
       "ref": "connect@3.7.0|debug@2.6.9",
-      "dependsOn": [
-        "connect@3.7.0|ms@2.0.0"
-      ]
+      "dependsOn": ["connect@3.7.0|ms@2.0.0"]
     },
     {
       "ref": "connect@3.7.0|ms@2.0.0"
@@ -122814,18 +121441,14 @@
     },
     {
       "ref": "finalhandler@1.1.2|debug@2.6.9",
-      "dependsOn": [
-        "finalhandler@1.1.2|ms@2.0.0"
-      ]
+      "dependsOn": ["finalhandler@1.1.2|ms@2.0.0"]
     },
     {
       "ref": "finalhandler@1.1.2|ms@2.0.0"
     },
     {
       "ref": "finalhandler@1.1.2|on-finished@2.3.0",
-      "dependsOn": [
-        "ee-first@1.1.1"
-      ]
+      "dependsOn": ["ee-first@1.1.1"]
     },
     {
       "ref": "di@0.0.1"
@@ -122844,9 +121467,7 @@
     },
     {
       "ref": "ent@2.2.1",
-      "dependsOn": [
-        "punycode@1.4.1"
-      ]
+      "dependsOn": ["punycode@1.4.1"]
     },
     {
       "ref": "extend@3.0.2"
@@ -122872,9 +121493,7 @@
     },
     {
       "ref": "log4js@6.9.1|debug@4.3.7",
-      "dependsOn": [
-        "log4js@6.9.1|ms@2.1.3"
-      ]
+      "dependsOn": ["log4js@6.9.1|ms@2.1.3"]
     },
     {
       "ref": "log4js@6.9.1|ms@2.1.3"
@@ -122895,9 +121514,7 @@
     },
     {
       "ref": "streamroller@3.1.5|debug@4.3.7",
-      "dependsOn": [
-        "streamroller@3.1.5|ms@2.1.3"
-      ]
+      "dependsOn": ["streamroller@3.1.5|ms@2.1.3"]
     },
     {
       "ref": "streamroller@3.1.5|ms@2.1.3"
@@ -122912,9 +121529,7 @@
     },
     {
       "ref": "streamroller@3.1.5|jsonfile@4.0.0",
-      "dependsOn": [
-        "graceful-fs@4.2.11"
-      ]
+      "dependsOn": ["graceful-fs@4.2.11"]
     },
     {
       "ref": "streamroller@3.1.5|universalify@0.1.2"
@@ -122939,10 +121554,7 @@
     },
     {
       "ref": "cors@2.8.5",
-      "dependsOn": [
-        "object-assign@4.1.1",
-        "vary@1.1.2"
-      ]
+      "dependsOn": ["object-assign@4.1.1", "vary@1.1.2"]
     },
     {
       "ref": "engine.io@6.5.5",
@@ -122964,9 +121576,7 @@
     },
     {
       "ref": "@types/cors@2.8.17",
-      "dependsOn": [
-        "@types/node@12.20.55"
-      ]
+      "dependsOn": ["@types/node@12.20.55"]
     },
     {
       "ref": "cookie@0.4.2"
@@ -122976,26 +121586,18 @@
     },
     {
       "ref": "socket.io-adapter@2.5.5",
-      "dependsOn": [
-        "socket.io-adapter@2.5.5|debug@4.3.7",
-        "ws@8.17.1"
-      ]
+      "dependsOn": ["socket.io-adapter@2.5.5|debug@4.3.7", "ws@8.17.1"]
     },
     {
       "ref": "socket.io-adapter@2.5.5|debug@4.3.7",
-      "dependsOn": [
-        "socket.io-adapter@2.5.5|ms@2.1.3"
-      ]
+      "dependsOn": ["socket.io-adapter@2.5.5|ms@2.1.3"]
     },
     {
       "ref": "socket.io-adapter@2.5.5|ms@2.1.3"
     },
     {
       "ref": "socket.io-parser@4.2.4",
-      "dependsOn": [
-        "@socket.io/component-emitter@3.1.2",
-        "debug@4.3.3"
-      ]
+      "dependsOn": ["@socket.io/component-emitter@3.1.2", "debug@4.3.3"]
     },
     {
       "ref": "@socket.io/component-emitter@3.1.2"
@@ -123026,9 +121628,7 @@
     },
     {
       "ref": "lint-staged@15.2.10|debug@4.3.7",
-      "dependsOn": [
-        "lint-staged@15.2.10|ms@2.1.3"
-      ]
+      "dependsOn": ["lint-staged@15.2.10|ms@2.1.3"]
     },
     {
       "ref": "lint-staged@15.2.10|ms@2.1.3"
@@ -123058,18 +121658,14 @@
     },
     {
       "ref": "npm-run-path@5.3.0",
-      "dependsOn": [
-        "npm-run-path@5.3.0|path-key@4.0.0"
-      ]
+      "dependsOn": ["npm-run-path@5.3.0|path-key@4.0.0"]
     },
     {
       "ref": "npm-run-path@5.3.0|path-key@4.0.0"
     },
     {
       "ref": "onetime@6.0.0",
-      "dependsOn": [
-        "mimic-fn@4.0.0"
-      ]
+      "dependsOn": ["mimic-fn@4.0.0"]
     },
     {
       "ref": "mimic-fn@4.0.0"
@@ -123099,10 +121695,7 @@
     },
     {
       "ref": "cli-truncate@4.0.0",
-      "dependsOn": [
-        "slice-ansi@5.0.0",
-        "cli-truncate@4.0.0|string-width@7.2.0"
-      ]
+      "dependsOn": ["slice-ansi@5.0.0", "cli-truncate@4.0.0|string-width@7.2.0"]
     },
     {
       "ref": "cli-truncate@4.0.0|string-width@7.2.0",
@@ -123117,9 +121710,7 @@
     },
     {
       "ref": "cli-truncate@4.0.0|strip-ansi@7.1.0",
-      "dependsOn": [
-        "cli-truncate@4.0.0|ansi-regex@6.1.0"
-      ]
+      "dependsOn": ["cli-truncate@4.0.0|ansi-regex@6.1.0"]
     },
     {
       "ref": "cli-truncate@4.0.0|ansi-regex@6.1.0"
@@ -123152,28 +121743,19 @@
     },
     {
       "ref": "log-update@6.1.0|ansi-escapes@7.0.0",
-      "dependsOn": [
-        "environment@1.1.0"
-      ]
+      "dependsOn": ["environment@1.1.0"]
     },
     {
       "ref": "log-update@6.1.0|cli-cursor@5.0.0",
-      "dependsOn": [
-        "log-update@6.1.0|restore-cursor@5.1.0"
-      ]
+      "dependsOn": ["log-update@6.1.0|restore-cursor@5.1.0"]
     },
     {
       "ref": "log-update@6.1.0|restore-cursor@5.1.0",
-      "dependsOn": [
-        "log-update@6.1.0|onetime@7.0.0",
-        "signal-exit@4.1.0"
-      ]
+      "dependsOn": ["log-update@6.1.0|onetime@7.0.0", "signal-exit@4.1.0"]
     },
     {
       "ref": "log-update@6.1.0|onetime@7.0.0",
-      "dependsOn": [
-        "mimic-function@5.0.1"
-      ]
+      "dependsOn": ["mimic-function@5.0.1"]
     },
     {
       "ref": "log-update@6.1.0|slice-ansi@7.1.0",
@@ -123187,15 +121769,11 @@
     },
     {
       "ref": "log-update@6.1.0|is-fullwidth-code-point@5.0.0",
-      "dependsOn": [
-        "get-east-asian-width@1.2.0"
-      ]
+      "dependsOn": ["get-east-asian-width@1.2.0"]
     },
     {
       "ref": "log-update@6.1.0|strip-ansi@7.1.0",
-      "dependsOn": [
-        "log-update@6.1.0|ansi-regex@6.1.0"
-      ]
+      "dependsOn": ["log-update@6.1.0|ansi-regex@6.1.0"]
     },
     {
       "ref": "log-update@6.1.0|ansi-regex@6.1.0"
@@ -123230,9 +121808,7 @@
     },
     {
       "ref": "wrap-ansi@9.0.0|strip-ansi@7.1.0",
-      "dependsOn": [
-        "wrap-ansi@9.0.0|ansi-regex@6.1.0"
-      ]
+      "dependsOn": ["wrap-ansi@9.0.0|ansi-regex@6.1.0"]
     },
     {
       "ref": "wrap-ansi@9.0.0|ansi-regex@6.1.0"
@@ -123346,15 +121922,11 @@
     },
     {
       "ref": "@webassemblyjs/ieee754@1.11.6",
-      "dependsOn": [
-        "@xtuc/ieee754@1.2.0"
-      ]
+      "dependsOn": ["@xtuc/ieee754@1.2.0"]
     },
     {
       "ref": "@webassemblyjs/leb128@1.11.6",
-      "dependsOn": [
-        "@xtuc/long@4.2.2"
-      ]
+      "dependsOn": ["@xtuc/long@4.2.2"]
     },
     {
       "ref": "@webassemblyjs/utf8@1.11.6"
@@ -123381,16 +121953,11 @@
     },
     {
       "ref": "@webassemblyjs/wast-printer@1.12.1",
-      "dependsOn": [
-        "@webassemblyjs/ast@1.12.1",
-        "@xtuc/long@4.2.2"
-      ]
+      "dependsOn": ["@webassemblyjs/ast@1.12.1", "@xtuc/long@4.2.2"]
     },
     {
       "ref": "acorn-import-attributes@1.9.5",
-      "dependsOn": [
-        "acorn@8.12.1"
-      ]
+      "dependsOn": ["acorn@8.12.1"]
     },
     {
       "ref": "es-module-lexer@1.5.4"
@@ -123457,18 +122024,14 @@
     },
     {
       "ref": "npm-run-all@4.1.5|shebang-command@1.2.0",
-      "dependsOn": [
-        "npm-run-all@4.1.5|shebang-regex@1.0.0"
-      ]
+      "dependsOn": ["npm-run-all@4.1.5|shebang-regex@1.0.0"]
     },
     {
       "ref": "npm-run-all@4.1.5|shebang-regex@1.0.0"
     },
     {
       "ref": "npm-run-all@4.1.5|which@1.3.1",
-      "dependsOn": [
-        "isexe@2.0.0"
-      ]
+      "dependsOn": ["isexe@2.0.0"]
     },
     {
       "ref": "npm-run-all@4.1.5|pidtree@0.3.1"
@@ -123486,9 +122049,7 @@
     },
     {
       "ref": "read-pkg@3.0.0|path-type@3.0.0",
-      "dependsOn": [
-        "read-pkg@3.0.0|pify@3.0.0"
-      ]
+      "dependsOn": ["read-pkg@3.0.0|pify@3.0.0"]
     },
     {
       "ref": "read-pkg@3.0.0|pify@3.0.0"
@@ -123504,10 +122065,7 @@
     },
     {
       "ref": "load-json-file@4.0.0|parse-json@4.0.0",
-      "dependsOn": [
-        "error-ex@1.3.2",
-        "json-parse-better-errors@1.0.2"
-      ]
+      "dependsOn": ["error-ex@1.3.2", "json-parse-better-errors@1.0.2"]
     },
     {
       "ref": "load-json-file@4.0.0|pify@3.0.0"
@@ -123532,24 +122090,15 @@
     },
     {
       "ref": "validate-npm-package-license@3.0.4",
-      "dependsOn": [
-        "spdx-correct@3.2.0",
-        "spdx-expression-parse@3.0.1"
-      ]
+      "dependsOn": ["spdx-correct@3.2.0", "spdx-expression-parse@3.0.1"]
     },
     {
       "ref": "spdx-correct@3.2.0",
-      "dependsOn": [
-        "spdx-expression-parse@3.0.1",
-        "spdx-license-ids@3.0.20"
-      ]
+      "dependsOn": ["spdx-expression-parse@3.0.1", "spdx-license-ids@3.0.20"]
     },
     {
       "ref": "spdx-expression-parse@3.0.1",
-      "dependsOn": [
-        "spdx-exceptions@2.5.0",
-        "spdx-license-ids@3.0.20"
-      ]
+      "dependsOn": ["spdx-exceptions@2.5.0", "spdx-license-ids@3.0.20"]
     },
     {
       "ref": "spdx-license-ids@3.0.20"
@@ -123571,9 +122120,7 @@
     },
     {
       "ref": "es-define-property@1.0.0",
-      "dependsOn": [
-        "get-intrinsic@1.2.4"
-      ]
+      "dependsOn": ["get-intrinsic@1.2.4"]
     },
     {
       "ref": "has-proto@1.0.3"
@@ -123591,31 +122138,19 @@
     },
     {
       "ref": "define-data-property@1.1.4",
-      "dependsOn": [
-        "es-define-property@1.0.0",
-        "es-errors@1.3.0",
-        "gopd@1.0.1"
-      ]
+      "dependsOn": ["es-define-property@1.0.0", "es-errors@1.3.0", "gopd@1.0.1"]
     },
     {
       "ref": "has-property-descriptors@1.0.2",
-      "dependsOn": [
-        "es-define-property@1.0.0"
-      ]
+      "dependsOn": ["es-define-property@1.0.0"]
     },
     {
       "ref": "array-buffer-byte-length@1.0.1",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "is-array-buffer@3.0.4"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "is-array-buffer@3.0.4"]
     },
     {
       "ref": "is-array-buffer@3.0.4",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "get-intrinsic@1.2.4"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "get-intrinsic@1.2.4"]
     },
     {
       "ref": "arraybuffer.prototype.slice@1.0.3",
@@ -123632,48 +122167,30 @@
     },
     {
       "ref": "is-shared-array-buffer@1.0.3",
-      "dependsOn": [
-        "call-bind@1.0.7"
-      ]
+      "dependsOn": ["call-bind@1.0.7"]
     },
     {
       "ref": "available-typed-arrays@1.0.7",
-      "dependsOn": [
-        "possible-typed-array-names@1.0.0"
-      ]
+      "dependsOn": ["possible-typed-array-names@1.0.0"]
     },
     {
       "ref": "possible-typed-array-names@1.0.0"
     },
     {
       "ref": "data-view-buffer@1.0.1",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "es-errors@1.3.0",
-        "is-data-view@1.0.1"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "es-errors@1.3.0", "is-data-view@1.0.1"]
     },
     {
       "ref": "is-data-view@1.0.1",
-      "dependsOn": [
-        "is-typed-array@1.1.13"
-      ]
+      "dependsOn": ["is-typed-array@1.1.13"]
     },
     {
       "ref": "data-view-byte-length@1.0.1",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "es-errors@1.3.0",
-        "is-data-view@1.0.1"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "es-errors@1.3.0", "is-data-view@1.0.1"]
     },
     {
       "ref": "data-view-byte-offset@1.0.0",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "es-errors@1.3.0",
-        "is-data-view@1.0.1"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "es-errors@1.3.0", "is-data-view@1.0.1"]
     },
     {
       "ref": "es-set-tostringtag@2.0.3",
@@ -123696,9 +122213,7 @@
     },
     {
       "ref": "is-symbol@1.0.4",
-      "dependsOn": [
-        "has-symbols@1.0.3"
-      ]
+      "dependsOn": ["has-symbols@1.0.3"]
     },
     {
       "ref": "function.prototype.name@1.1.6",
@@ -123714,32 +122229,19 @@
     },
     {
       "ref": "get-symbol-description@1.0.2",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "es-errors@1.3.0",
-        "get-intrinsic@1.2.4"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "es-errors@1.3.0", "get-intrinsic@1.2.4"]
     },
     {
       "ref": "globalthis@1.0.4",
-      "dependsOn": [
-        "define-properties@1.2.1",
-        "gopd@1.0.1"
-      ]
+      "dependsOn": ["define-properties@1.2.1", "gopd@1.0.1"]
     },
     {
       "ref": "internal-slot@1.0.7",
-      "dependsOn": [
-        "es-errors@1.3.0",
-        "hasown@2.0.2",
-        "side-channel@1.0.6"
-      ]
+      "dependsOn": ["es-errors@1.3.0", "hasown@2.0.2", "side-channel@1.0.6"]
     },
     {
       "ref": "is-typed-array@1.1.13",
-      "dependsOn": [
-        "which-typed-array@1.1.15"
-      ]
+      "dependsOn": ["which-typed-array@1.1.15"]
     },
     {
       "ref": "is-negative-zero@2.0.3"
@@ -123756,9 +122258,7 @@
     },
     {
       "ref": "is-weakref@1.0.2",
-      "dependsOn": [
-        "call-bind@1.0.7"
-      ]
+      "dependsOn": ["call-bind@1.0.7"]
     },
     {
       "ref": "set-function-name@2.0.2",
@@ -123774,11 +122274,7 @@
     },
     {
       "ref": "safe-regex-test@1.0.3",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "es-errors@1.3.0",
-        "is-regex@1.1.4"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "es-errors@1.3.0", "is-regex@1.1.4"]
     },
     {
       "ref": "string.prototype.trim@1.2.9",
@@ -123825,9 +122321,7 @@
     },
     {
       "ref": "for-each@0.3.3",
-      "dependsOn": [
-        "is-callable@1.2.7"
-      ]
+      "dependsOn": ["is-callable@1.2.7"]
     },
     {
       "ref": "typed-array-byte-offset@1.0.2",
@@ -123875,22 +122369,15 @@
     },
     {
       "ref": "is-bigint@1.0.4",
-      "dependsOn": [
-        "has-bigints@1.0.2"
-      ]
+      "dependsOn": ["has-bigints@1.0.2"]
     },
     {
       "ref": "is-boolean-object@1.1.2",
-      "dependsOn": [
-        "call-bind@1.0.7",
-        "has-tostringtag@1.0.2"
-      ]
+      "dependsOn": ["call-bind@1.0.7", "has-tostringtag@1.0.2"]
     },
     {
       "ref": "is-number-object@1.0.7",
-      "dependsOn": [
-        "has-tostringtag@1.0.2"
-      ]
+      "dependsOn": ["has-tostringtag@1.0.2"]
     },
     {
       "ref": "popper.js@1.16.1"
@@ -123955,30 +122442,22 @@
     },
     {
       "ref": "prettier-eslint@16.3.0|debug@4.3.7",
-      "dependsOn": [
-        "prettier-eslint@16.3.0|ms@2.1.3"
-      ]
+      "dependsOn": ["prettier-eslint@16.3.0|ms@2.1.3"]
     },
     {
       "ref": "prettier-eslint@16.3.0|minimatch@9.0.3",
-      "dependsOn": [
-        "prettier-eslint@16.3.0|brace-expansion@2.0.1"
-      ]
+      "dependsOn": ["prettier-eslint@16.3.0|brace-expansion@2.0.1"]
     },
     {
       "ref": "prettier-eslint@16.3.0|brace-expansion@2.0.1",
-      "dependsOn": [
-        "balanced-match@1.0.2"
-      ]
+      "dependsOn": ["balanced-match@1.0.2"]
     },
     {
       "ref": "prettier-eslint@16.3.0|semver@7.6.3"
     },
     {
       "ref": "prettier-eslint@16.3.0|ts-api-utils@1.3.0",
-      "dependsOn": [
-        "prettier-eslint@16.3.0|typescript@5.6.2"
-      ]
+      "dependsOn": ["prettier-eslint@16.3.0|typescript@5.6.2"]
     },
     {
       "ref": "prettier-eslint@16.3.0|typescript@5.6.2"
@@ -124017,9 +122496,7 @@
     },
     {
       "ref": "loglevel-colored-level-prefix@1.0.0|strip-ansi@3.0.1",
-      "dependsOn": [
-        "loglevel-colored-level-prefix@1.0.0|ansi-regex@2.1.1"
-      ]
+      "dependsOn": ["loglevel-colored-level-prefix@1.0.0|ansi-regex@2.1.1"]
     },
     {
       "ref": "loglevel-colored-level-prefix@1.0.0|ansi-regex@2.1.1"
@@ -124029,9 +122506,7 @@
     },
     {
       "ref": "has-ansi@2.0.0",
-      "dependsOn": [
-        "has-ansi@2.0.0|ansi-regex@2.1.1"
-      ]
+      "dependsOn": ["has-ansi@2.0.0|ansi-regex@2.1.1"]
     },
     {
       "ref": "has-ansi@2.0.0|ansi-regex@2.1.1"
@@ -124049,9 +122524,7 @@
     },
     {
       "ref": "@jest/schemas@29.6.3",
-      "dependsOn": [
-        "@sinclair/typebox@0.27.8"
-      ]
+      "dependsOn": ["@sinclair/typebox@0.27.8"]
     },
     {
       "ref": "@sinclair/typebox@0.27.8"
@@ -124077,9 +122550,7 @@
     },
     {
       "ref": "vue-eslint-parser@9.4.3|debug@4.3.7",
-      "dependsOn": [
-        "vue-eslint-parser@9.4.3|ms@2.1.3"
-      ]
+      "dependsOn": ["vue-eslint-parser@9.4.3|ms@2.1.3"]
     },
     {
       "ref": "vue-eslint-parser@9.4.3|ms@2.1.3"
@@ -124126,9 +122597,7 @@
     },
     {
       "ref": "pretty-quick@3.3.1|get-stream@5.2.0",
-      "dependsOn": [
-        "pump@3.0.2"
-      ]
+      "dependsOn": ["pump@3.0.2"]
     },
     {
       "ref": "pretty-quick@3.3.1|human-signals@1.1.1"
@@ -124138,15 +122607,11 @@
     },
     {
       "ref": "pretty-quick@3.3.1|npm-run-path@4.0.1",
-      "dependsOn": [
-        "path-key@3.1.1"
-      ]
+      "dependsOn": ["path-key@3.1.1"]
     },
     {
       "ref": "pretty-quick@3.3.1|onetime@5.1.2",
-      "dependsOn": [
-        "pretty-quick@3.3.1|mimic-fn@2.1.0"
-      ]
+      "dependsOn": ["pretty-quick@3.3.1|mimic-fn@2.1.0"]
     },
     {
       "ref": "pretty-quick@3.3.1|mimic-fn@2.1.0"
@@ -124165,21 +122630,15 @@
     },
     {
       "ref": "locate-path@5.0.0",
-      "dependsOn": [
-        "p-locate@4.1.0"
-      ]
+      "dependsOn": ["p-locate@4.1.0"]
     },
     {
       "ref": "p-locate@4.1.0",
-      "dependsOn": [
-        "p-locate@4.1.0|p-limit@2.3.0"
-      ]
+      "dependsOn": ["p-locate@4.1.0|p-limit@2.3.0"]
     },
     {
       "ref": "p-locate@4.1.0|p-limit@2.3.0",
-      "dependsOn": [
-        "p-try@2.2.0"
-      ]
+      "dependsOn": ["p-try@2.2.0"]
     },
     {
       "ref": "mri@1.2.0"
@@ -124201,10 +122660,7 @@
     },
     {
       "ref": "snyk@1.1293.1",
-      "dependsOn": [
-        "@sentry/node@7.119.0",
-        "global-agent@3.0.0"
-      ]
+      "dependsOn": ["@sentry/node@7.119.0", "global-agent@3.0.0"]
     },
     {
       "ref": "@sentry/node@7.119.0",
@@ -124226,19 +122682,14 @@
     },
     {
       "ref": "@sentry/core@7.119.0",
-      "dependsOn": [
-        "@sentry/types@7.119.0",
-        "@sentry/utils@7.119.0"
-      ]
+      "dependsOn": ["@sentry/types@7.119.0", "@sentry/utils@7.119.0"]
     },
     {
       "ref": "@sentry/types@7.119.0"
     },
     {
       "ref": "@sentry/utils@7.119.0",
-      "dependsOn": [
-        "@sentry/types@7.119.0"
-      ]
+      "dependsOn": ["@sentry/types@7.119.0"]
     },
     {
       "ref": "@sentry/integrations@7.119.0",
@@ -124251,15 +122702,11 @@
     },
     {
       "ref": "localforage@1.10.0",
-      "dependsOn": [
-        "lie@3.1.1"
-      ]
+      "dependsOn": ["lie@3.1.1"]
     },
     {
       "ref": "lie@3.1.1",
-      "dependsOn": [
-        "immediate@3.0.6"
-      ]
+      "dependsOn": ["immediate@3.0.6"]
     },
     {
       "ref": "immediate@3.0.6"
@@ -124283,9 +122730,7 @@
     },
     {
       "ref": "matcher@3.0.0",
-      "dependsOn": [
-        "matcher@3.0.0|escape-string-regexp@4.0.0"
-      ]
+      "dependsOn": ["matcher@3.0.0|escape-string-regexp@4.0.0"]
     },
     {
       "ref": "matcher@3.0.0|escape-string-regexp@4.0.0"
@@ -124312,9 +122757,7 @@
     },
     {
       "ref": "serialize-error@7.0.1",
-      "dependsOn": [
-        "serialize-error@7.0.1|type-fest@0.13.1"
-      ]
+      "dependsOn": ["serialize-error@7.0.1|type-fest@0.13.1"]
     },
     {
       "ref": "serialize-error@7.0.1|type-fest@0.13.1"
@@ -124347,15 +122790,11 @@
     },
     {
       "ref": "standard-version@9.5.0|locate-path@6.0.0",
-      "dependsOn": [
-        "standard-version@9.5.0|p-locate@5.0.0"
-      ]
+      "dependsOn": ["standard-version@9.5.0|p-locate@5.0.0"]
     },
     {
       "ref": "standard-version@9.5.0|p-locate@5.0.0",
-      "dependsOn": [
-        "p-limit@3.1.0"
-      ]
+      "dependsOn": ["p-limit@3.1.0"]
     },
     {
       "ref": "standard-version@9.5.0|yargs@16.2.0",
@@ -124387,15 +122826,11 @@
     },
     {
       "ref": "standard-version@9.5.0|ansi-styles@4.3.0",
-      "dependsOn": [
-        "standard-version@9.5.0|color-convert@2.0.1"
-      ]
+      "dependsOn": ["standard-version@9.5.0|color-convert@2.0.1"]
     },
     {
       "ref": "standard-version@9.5.0|color-convert@2.0.1",
-      "dependsOn": [
-        "standard-version@9.5.0|color-name@1.1.4"
-      ]
+      "dependsOn": ["standard-version@9.5.0|color-name@1.1.4"]
     },
     {
       "ref": "standard-version@9.5.0|color-name@1.1.4"
@@ -124408,18 +122843,11 @@
     },
     {
       "ref": "conventional-changelog-conventionalcommits@4.6.3",
-      "dependsOn": [
-        "compare-func@2.0.0",
-        "lodash@4.17.21",
-        "q@1.5.1"
-      ]
+      "dependsOn": ["compare-func@2.0.0", "lodash@4.17.21", "q@1.5.1"]
     },
     {
       "ref": "compare-func@2.0.0",
-      "dependsOn": [
-        "array-ify@1.0.0",
-        "dot-prop@5.3.0"
-      ]
+      "dependsOn": ["array-ify@1.0.0", "dot-prop@5.3.0"]
     },
     {
       "ref": "array-ify@1.0.0"
@@ -124445,22 +122873,15 @@
     },
     {
       "ref": "conventional-changelog-angular@5.0.13",
-      "dependsOn": [
-        "compare-func@2.0.0",
-        "q@1.5.1"
-      ]
+      "dependsOn": ["compare-func@2.0.0", "q@1.5.1"]
     },
     {
       "ref": "conventional-changelog-atom@2.0.8",
-      "dependsOn": [
-        "q@1.5.1"
-      ]
+      "dependsOn": ["q@1.5.1"]
     },
     {
       "ref": "conventional-changelog-codemirror@2.0.8",
-      "dependsOn": [
-        "q@1.5.1"
-      ]
+      "dependsOn": ["q@1.5.1"]
     },
     {
       "ref": "conventional-changelog-core@4.2.4",
@@ -124512,10 +122933,7 @@
     },
     {
       "ref": "conventional-commits-filter@2.0.7",
-      "dependsOn": [
-        "lodash.ismatch@4.4.0",
-        "modify-values@1.0.1"
-      ]
+      "dependsOn": ["lodash.ismatch@4.4.0", "modify-values@1.0.1"]
     },
     {
       "ref": "dateformat@3.0.3"
@@ -124610,15 +123028,11 @@
     },
     {
       "ref": "split@1.0.1",
-      "dependsOn": [
-        "through@2.3.8"
-      ]
+      "dependsOn": ["through@2.3.8"]
     },
     {
       "ref": "through2@4.0.2",
-      "dependsOn": [
-        "readable-stream@3.6.2"
-      ]
+      "dependsOn": ["readable-stream@3.6.2"]
     },
     {
       "ref": "conventional-commits-parser@3.2.4",
@@ -124642,10 +123056,7 @@
     },
     {
       "ref": "get-pkg-repo@4.2.1|through2@2.0.5",
-      "dependsOn": [
-        "get-pkg-repo@4.2.1|readable-stream@2.3.8",
-        "xtend@4.0.2"
-      ]
+      "dependsOn": ["get-pkg-repo@4.2.1|readable-stream@2.3.8", "xtend@4.0.2"]
     },
     {
       "ref": "get-pkg-repo@4.2.1|readable-stream@2.3.8",
@@ -124667,9 +123078,7 @@
     },
     {
       "ref": "get-pkg-repo@4.2.1|string_decoder@1.1.1",
-      "dependsOn": [
-        "get-pkg-repo@4.2.1|safe-buffer@5.1.2"
-      ]
+      "dependsOn": ["get-pkg-repo@4.2.1|safe-buffer@5.1.2"]
     },
     {
       "ref": "get-pkg-repo@4.2.1|yargs@16.2.0",
@@ -124701,15 +123110,11 @@
     },
     {
       "ref": "get-pkg-repo@4.2.1|ansi-styles@4.3.0",
-      "dependsOn": [
-        "get-pkg-repo@4.2.1|color-convert@2.0.1"
-      ]
+      "dependsOn": ["get-pkg-repo@4.2.1|color-convert@2.0.1"]
     },
     {
       "ref": "get-pkg-repo@4.2.1|color-convert@2.0.1",
-      "dependsOn": [
-        "get-pkg-repo@4.2.1|color-name@1.1.4"
-      ]
+      "dependsOn": ["get-pkg-repo@4.2.1|color-name@1.1.4"]
     },
     {
       "ref": "get-pkg-repo@4.2.1|color-name@1.1.4"
@@ -124732,42 +123137,29 @@
     },
     {
       "ref": "git-remote-origin-url@2.0.0",
-      "dependsOn": [
-        "gitconfiglocal@1.0.0",
-        "pify@2.3.0"
-      ]
+      "dependsOn": ["gitconfiglocal@1.0.0", "pify@2.3.0"]
     },
     {
       "ref": "gitconfiglocal@1.0.0",
-      "dependsOn": [
-        "gitconfiglocal@1.0.0|ini@1.3.8"
-      ]
+      "dependsOn": ["gitconfiglocal@1.0.0|ini@1.3.8"]
     },
     {
       "ref": "gitconfiglocal@1.0.0|ini@1.3.8"
     },
     {
       "ref": "git-semver-tags@4.1.1",
-      "dependsOn": [
-        "meow@8.1.2",
-        "git-semver-tags@4.1.1|semver@6.3.1"
-      ]
+      "dependsOn": ["meow@8.1.2", "git-semver-tags@4.1.1|semver@6.3.1"]
     },
     {
       "ref": "git-semver-tags@4.1.1|semver@6.3.1"
     },
     {
       "ref": "read-pkg-up@3.0.0",
-      "dependsOn": [
-        "read-pkg-up@3.0.0|find-up@2.1.0",
-        "read-pkg@3.0.0"
-      ]
+      "dependsOn": ["read-pkg-up@3.0.0|find-up@2.1.0", "read-pkg@3.0.0"]
     },
     {
       "ref": "read-pkg-up@3.0.0|find-up@2.1.0",
-      "dependsOn": [
-        "read-pkg-up@3.0.0|locate-path@2.0.0"
-      ]
+      "dependsOn": ["read-pkg-up@3.0.0|locate-path@2.0.0"]
     },
     {
       "ref": "read-pkg-up@3.0.0|locate-path@2.0.0",
@@ -124778,15 +123170,11 @@
     },
     {
       "ref": "read-pkg-up@3.0.0|p-locate@2.0.0",
-      "dependsOn": [
-        "read-pkg-up@3.0.0|p-limit@1.3.0"
-      ]
+      "dependsOn": ["read-pkg-up@3.0.0|p-limit@1.3.0"]
     },
     {
       "ref": "read-pkg-up@3.0.0|p-limit@1.3.0",
-      "dependsOn": [
-        "read-pkg-up@3.0.0|p-try@1.0.0"
-      ]
+      "dependsOn": ["read-pkg-up@3.0.0|p-try@1.0.0"]
     },
     {
       "ref": "read-pkg-up@3.0.0|p-try@1.0.0"
@@ -124796,34 +123184,23 @@
     },
     {
       "ref": "conventional-changelog-ember@2.0.9",
-      "dependsOn": [
-        "q@1.5.1"
-      ]
+      "dependsOn": ["q@1.5.1"]
     },
     {
       "ref": "conventional-changelog-eslint@3.0.9",
-      "dependsOn": [
-        "q@1.5.1"
-      ]
+      "dependsOn": ["q@1.5.1"]
     },
     {
       "ref": "conventional-changelog-express@2.0.6",
-      "dependsOn": [
-        "q@1.5.1"
-      ]
+      "dependsOn": ["q@1.5.1"]
     },
     {
       "ref": "conventional-changelog-jquery@3.0.11",
-      "dependsOn": [
-        "q@1.5.1"
-      ]
+      "dependsOn": ["q@1.5.1"]
     },
     {
       "ref": "conventional-changelog-jshint@2.0.9",
-      "dependsOn": [
-        "compare-func@2.0.0",
-        "q@1.5.1"
-      ]
+      "dependsOn": ["compare-func@2.0.0", "q@1.5.1"]
     },
     {
       "ref": "conventional-changelog-preset-loader@2.3.4"
@@ -124858,25 +123235,18 @@
     },
     {
       "ref": "is-text-path@1.0.1",
-      "dependsOn": [
-        "text-extensions@1.9.0"
-      ]
+      "dependsOn": ["text-extensions@1.9.0"]
     },
     {
       "ref": "text-extensions@1.9.0"
     },
     {
       "ref": "JSONStream@1.3.5",
-      "dependsOn": [
-        "jsonparse@1.3.1",
-        "through@2.3.8"
-      ]
+      "dependsOn": ["jsonparse@1.3.1", "through@2.3.8"]
     },
     {
       "ref": "split2@3.2.2",
-      "dependsOn": [
-        "readable-stream@3.6.2"
-      ]
+      "dependsOn": ["readable-stream@3.6.2"]
     },
     {
       "ref": "dargs@7.0.0"
@@ -124886,11 +123256,7 @@
     },
     {
       "ref": "camelcase-keys@6.2.2",
-      "dependsOn": [
-        "camelcase@5.3.1",
-        "map-obj@4.3.0",
-        "quick-lru@4.0.1"
-      ]
+      "dependsOn": ["camelcase@5.3.1", "map-obj@4.3.0", "quick-lru@4.0.1"]
     },
     {
       "ref": "map-obj@4.3.0"
@@ -124900,10 +123266,7 @@
     },
     {
       "ref": "decamelize-keys@1.1.1",
-      "dependsOn": [
-        "decamelize@1.2.0",
-        "decamelize-keys@1.1.1|map-obj@1.0.1"
-      ]
+      "dependsOn": ["decamelize@1.2.0", "decamelize-keys@1.1.1|map-obj@1.0.1"]
     },
     {
       "ref": "decamelize-keys@1.1.1|map-obj@1.0.1"
@@ -124913,11 +123276,7 @@
     },
     {
       "ref": "minimist-options@4.1.0",
-      "dependsOn": [
-        "arrify@1.0.1",
-        "is-plain-obj@1.1.0",
-        "kind-of@6.0.3"
-      ]
+      "dependsOn": ["arrify@1.0.1", "is-plain-obj@1.1.0", "kind-of@6.0.3"]
     },
     {
       "ref": "arrify@1.0.1"
@@ -124927,16 +123286,11 @@
     },
     {
       "ref": "redent@3.0.0",
-      "dependsOn": [
-        "indent-string@4.0.0",
-        "strip-indent@3.0.0"
-      ]
+      "dependsOn": ["indent-string@4.0.0", "strip-indent@3.0.0"]
     },
     {
       "ref": "strip-indent@3.0.0",
-      "dependsOn": [
-        "min-indent@1.0.1"
-      ]
+      "dependsOn": ["min-indent@1.0.1"]
     },
     {
       "ref": "min-indent@1.0.1"
@@ -124949,16 +123303,11 @@
     },
     {
       "ref": "dotgitignore@2.1.0",
-      "dependsOn": [
-        "dotgitignore@2.1.0|find-up@3.0.0",
-        "minimatch@3.0.4"
-      ]
+      "dependsOn": ["dotgitignore@2.1.0|find-up@3.0.0", "minimatch@3.0.4"]
     },
     {
       "ref": "dotgitignore@2.1.0|find-up@3.0.0",
-      "dependsOn": [
-        "dotgitignore@2.1.0|locate-path@3.0.0"
-      ]
+      "dependsOn": ["dotgitignore@2.1.0|locate-path@3.0.0"]
     },
     {
       "ref": "dotgitignore@2.1.0|locate-path@3.0.0",
@@ -124969,15 +123318,11 @@
     },
     {
       "ref": "dotgitignore@2.1.0|p-locate@3.0.0",
-      "dependsOn": [
-        "dotgitignore@2.1.0|p-limit@2.3.0"
-      ]
+      "dependsOn": ["dotgitignore@2.1.0|p-limit@2.3.0"]
     },
     {
       "ref": "dotgitignore@2.1.0|p-limit@2.3.0",
-      "dependsOn": [
-        "p-try@2.2.0"
-      ]
+      "dependsOn": ["p-try@2.2.0"]
     },
     {
       "ref": "dotgitignore@2.1.0|path-exists@3.0.0"

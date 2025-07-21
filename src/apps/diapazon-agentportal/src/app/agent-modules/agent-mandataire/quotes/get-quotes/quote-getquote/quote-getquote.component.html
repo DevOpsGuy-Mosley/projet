@@ -1,0 +1,256 @@
+<div style="margin-top: 15px"></div>
+
+<div class="row m-0 flex-fill bodystyle quote-container">
+  <div
+    style="margin-top: 0.5em"
+    class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="az-etude-image"
+        mat-card-image
+        src="assets\images\product_edutes.png"
+        alt="product edutes"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="az-etude-title"
+        >Assurance Etudes</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="az-etude-subtile-title">
+        {{ "etudes_subtitle" | translate }}</mat-card-subtitle
+      >
+
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="az-etude-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetquoteEtudes]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div
+    style="margin-top: 0.5em"
+    class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="az-assur-solidas-img"
+        mat-card-image
+        src="assets\images\product_solidas.png"
+        alt="product solidas"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="az-assur-solidas-title"
+        >Assurance Obsèques Solidas</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="az-assur-solidas-subtitle"
+        >{{ "solidas_subtitle" | translate }}</mat-card-subtitle
+      >
+
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="az-assur-solidas-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetquoteSolidas]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div
+    style="margin-top: 0.5em"
+    class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="az-assur-retraite-img"
+        mat-card-image
+        src="assets\images\product_retraite.png"
+        alt="product retraite"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="az-assur-retraite-title"
+        >Assurance Retraite</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="az-assur-retraite-subtitle"
+        >{{ "retraite_subtitle" | translate }}</mat-card-subtitle
+      >
+
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="az-assur-retraite-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetquoteRetraite]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div
+    style="margin-top: 0.5em"
+    class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="az-apa-img"
+        mat-card-image
+        src="assets\images\product_apa.png"
+        alt="product APA"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="az-apa-title"
+        >Assurance Individuel Accident
+      </mat-card-title>
+      <mat-card-subtitle class="subtitle" id="az-apa-subtitle"
+        >{{ "apa_subtitle" | translate }}</mat-card-subtitle
+      >
+
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="az-apa-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetquoteApa]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div style="margin-top: 1em" class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="az-assur-protecta-img"
+        mat-card-image
+        src="assets\images\product_protecta.png"
+        alt="product protectat"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="az-assur-protecta-title"
+        >Prévoyance Décès
+      </mat-card-title>
+      <mat-card-subtitle class="subtitle" id="az-assur-protecta-subtitle"
+        >{{ "protecta_subtitle" | translate }}</mat-card-subtitle
+      >
+
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="az-assur-protecta-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetquoteProtecta]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div style="margin-top: 1em" class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="az-assur-auto-img"
+        mat-card-image
+        src="assets\images\product_auto.png"
+        alt="product auto"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="az-assur-auto-title"
+        >Assurance Auto/ 2 & 3 roues</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="az-assur-auto-subtitle"
+        >{{ "auto_subtitle" | translate }}</mat-card-subtitle
+      >
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="az-assur-auto-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetquoteAuto]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div style="margin-top: 1em" class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="az-assur-voyage-img"
+        mat-card-image
+        src="assets\images\assurance-vayage.jpg"
+        alt="az-voyage"
+        width="100%"
+        height="110"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="az-assur-voyage-title"
+        >Assurance Voyage</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="az-assur-voyage-subtitle"
+        >{{ "voyage_subtitle" | translate }}</mat-card-subtitle
+      >
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="az-assur-voyage-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetQuoteVoyage]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div style="margin-top: 1em" class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="assurance-mrh-img"
+        mat-card-image
+        src="assets\images\mrh.jpg"
+        alt="assurance-mrh"
+        width="100%"
+        height="110"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="assurance-mrh-title"
+        >Multirisque Habitation</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="assurance-mrh-subtitle"
+        >{{ "assurance_mrh_subtitle" | translate }}</mat-card-subtitle
+      >
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="assurance-mrh-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetQuoteMrh]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <div style="margin-top: 1em" class="col-sm-6 col-md-4 col-lg-3 card-content">
+    <mat-card class="mat-card">
+      <img
+        id="assurance-molo-molo-img"
+        mat-card-image
+        src="assets\images\molo-molo\molo-molo.jpg"
+        alt="assurance-molo-molo"
+        width="100%"
+        height="110"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="assurance-molo-molo-title"
+        >Molo Molo</mat-card-title
+      >
+      <mat-card-subtitle class="subtitle" id="assurance-molo-molo-subtitle"
+        >{{ "assurance_molo_molo_subtitle" | translate }}</mat-card-subtitle
+      >
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="assurance-molo-molo-button"
+          class="btn-creat"
+          mat-button
+          [routerLink]="[pathQuotes.quoteGetQuoteMoloMolo]">
+          {{ "create_quote" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+</div>

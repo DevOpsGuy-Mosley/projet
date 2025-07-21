@@ -1,0 +1,211 @@
+<div class="quote-save-view">
+  <div class="row justify-content-md-center">
+    <div class="col-sm-12 col-md-6 col-lg-6 quote-save-view-container">
+      <h5 class="card-title mb-2">{{ "gurant_incld" | translate }}</h5>
+      <div class="card mb-3">
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label-title label">{{ "death_benefit" | translate }}</h6>
+          </div>
+
+          <div class="amount-value">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(
+            quotesMoloMoloCalculateQuote?.capitalDeces ) }}
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "death_premium" | translate }}</h6>
+          </div>
+
+          <div class="amount-value d-flex align-items-center">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(
+            quotesMoloMoloCalculateQuote?.primeDeces ) }}
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "Periodic_premium" | translate }}</h6>
+          </div>
+
+          <div class="amount-value d-flex align-items-center">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(
+            quotesMoloMoloCalculateQuote?.deathPremium ) }}
+          </div>
+        </div>
+      </div>
+
+      <div class="card mb-3">
+        <div class="card-body d-flex flex-column">
+          <div class="flex-grow-1 first-content-left">
+            <h5 class="subtitle">
+              <img
+                id="product-voyage-image"
+                mat-card-image
+                src="assets\images\trending-up-image.svg"
+                alt="delete"
+                width="20" />
+              <span>
+                {{ "molo_molo_contract_evolution_title" | translate }}
+              </span>
+              <span> {{ quotesMoloMoloCalculateQuote?.contractTime }} </span>
+              <span> {{ "years" | translate }} </span>
+            </h5>
+            <p class="super-subtitle">
+              {{ "projecting_contributions_values" | translate }}
+            </p>
+          </div>
+          <div class="col-sm-12 col-md-12 col-lg-12 table-container">
+            <p-table
+              class="table"
+              [columns]="colunms"
+              [value]="tableData"
+              [scrollable]="true"
+              scrollHeight="400px"
+              stripedRows>
+              <ng-template pTemplate="header" let-columns>
+                <tr>
+                  @for (col of columns; track $index) {
+                  <th id="{{ $index }}">{{ col.header | translate }}</th>
+                  }
+                </tr>
+              </ng-template>
+
+              <ng-template
+                pTemplate="body"
+                let-rowData
+                let-indexs="rowIndex"
+                let-columns="columns">
+                <tr [ngStyle]="handlerowStyle(rowData)">
+                  @for (col of columns; track $index) {
+                  <td>
+                    @if (col.field === "annee") { {{ rowData[col.field] }} }
+                    @else { {{
+                    this.formateNumbeService.handleFormateCurrentNumber(
+                    rowData[col.field] ) }} }
+                  </td>
+                  }
+                </tr>
+              </ng-template>
+            </p-table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-12 col-md-6 col-lg-6 quote-save-view-container">
+      <h5 class="card-title mb-2 epargne-guarantee-details">
+        {{ "epargne_guarantee_details" | translate }}
+      </h5>
+      <div class="card mb-3">
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "cumulative_contributions" | translate }}</h6>
+          </div>
+
+          <div class="amount-value d-flex align-items-center">
+            {{ this.formateNumbeService.handleFormateCurrentNumber(
+            quotesMoloMoloCalculateQuote?.cumulCotisationsBrutes ) }}
+          </div>
+        </div>
+
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "gross_capital_guarantee" | translate }}</h6>
+          </div>
+
+          <div class="amount-value d-flex align-items-center">
+            {{ formateNumbeService.handleFormateCurrentNumber(
+            quotesMoloMoloCalculateQuote?.cumulEpargneGarantie ) }}
+          </div>
+        </div>
+
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "quotation_options" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ quotationOptions(quotesMoloMoloCalculateQuote?.option) |
+            translate }}
+          </div>
+        </div>
+
+        <div class="card-body d-flex">
+          <div class="flex-grow-1 first-content-left">
+            <h6 class="label">{{ "gross_rate" | translate }}</h6>
+          </div>
+
+          <div class="label-value">
+            {{ quotesMoloMoloCalculateQuote?.rate }}
+          </div>
+        </div>
+      </div>
+      <h5 class="card-title mt-3 mb-2">
+        {{ "contract_duration_information" | translate }}
+      </h5>
+      <div class="card">
+        <div class="card-body">
+          <div class="card-body d-flex">
+            <div class="flex-grow-1 first-content-left">
+              <h6 class="label">{{ "molo_contract_duration" | translate }}</h6>
+            </div>
+
+            <div class="label-value">
+              {{ quotesMoloMoloCalculateQuote?.contractTime }}{{ "years" |
+              translate }}
+            </div>
+          </div>
+
+          <div class="card-body d-flex">
+            <div class="flex-grow-1 first-content-left">
+              <h6 class="label">{{ "start_date" | translate }}</h6>
+            </div>
+
+            <div class="label-value">{{ effectiveDate }}</div>
+          </div>
+
+          <div class="card-body d-flex">
+            <div class="flex-grow-1 first-content-left">
+              <h6 class="label">{{ "du_dte" | translate }}</h6>
+            </div>
+
+            <div class="label-value">{{ finCarence }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row button-group mt-5 m-0 flex-fill justify-content-end">
+    <div
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column btn-content">
+      <button
+        mat-stroked-button
+        color="primary"
+        id="previousbtnview"
+        matStepperPrevious
+        class="p-4">
+        {{ "previs" | translate }}
+      </button>
+    </div>
+    <div
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column btn-content">
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        id="savebtn"
+        [disabled]="quoteMoloMoloForms?.invalid || isSubmitedLoading"
+        [class.spinner]="isSubmitedLoading"
+        (click)="onSubmitSaveQuote()"
+        class="new-btn-next p-4">
+        {{ "subscribe" | translate }}
+      </button>
+    </div>
+  </div>
+</div>

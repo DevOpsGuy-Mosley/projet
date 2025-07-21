@@ -1,0 +1,16 @@
+<div class="info-class-container p-4">
+  <div class="info-dialog-content gap-4">
+    <div class="button-close-contente d-flex justify-content-end">
+      <button
+        type="button"
+        class="btn-close"
+        (click)="onClose()"
+        data-bs-dismiss="toast"
+        aria-label="Close"></button>
+    </div>
+    <h4>{{ "subscription_request" | translate }}</h4>
+    <div class="texts">
+      <p>{{ data.name | translate }}</p>
+    </div>
+  </div>
+</div>
