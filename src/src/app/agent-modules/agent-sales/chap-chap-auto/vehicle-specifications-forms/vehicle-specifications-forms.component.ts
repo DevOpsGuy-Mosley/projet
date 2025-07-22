@@ -375,6 +375,7 @@ export class VehicleSpecificationsComponent
     const field = this.subscriptionChapChapForms
       ?.get("vehicleSpecificationsForm")
       ?.get("newValue");
+
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["invalidAmountValue"]) {
         return "invalid_amount_new_value_auto_chap_chap_errors";
@@ -449,11 +450,6 @@ export class VehicleSpecificationsComponent
   }
 
   onCalculate() {
-    const formData = this.subscriptionChapChapForms
-      ?.get("vehicleSpecificationsForm")
-      .getRawValue();
-
-    console.log("formData", formData);
     this.isSubmited = true;
     this.isCalculateSubmitted = true;
     this.handledEdit.emit(true);

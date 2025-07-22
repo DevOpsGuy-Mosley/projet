@@ -1,8 +1,8 @@
-import { TestBed } from '@angular/core/testing';
+import { TestBed } from "@angular/core/testing";
 
-import { ChapChapAutoValidatorService } from './chap-chap-auto-validator.service';
+import { ChapChapAutoValidatorService } from "./chap-chap-auto-validator.service";
 
-describe('ChapChapAutoValidatorService', () => {
+describe("ChapChapAutoValidatorService", () => {
   let service: ChapChapAutoValidatorService;
 
   beforeEach(() => {
@@ -10,7 +10,7 @@ describe('ChapChapAutoValidatorService', () => {
     service = TestBed.inject(ChapChapAutoValidatorService);
   });
 
-  it('should be created', () => {
+  it("should be created", () => {
     expect(service).toBeTruthy();
   });
 });

@@ -266,7 +266,7 @@
             <input
               type="number"
               matInput
-              placeholder="Ex:3.5"
+              placeholder="Ex:7.5"
               formControlName="chargeUtile" />
             <mat-error class="mat-error" *ngIf="chargeUtileErrors">
               {{ chargeUtileErrors | translate }}
@@ -289,8 +289,8 @@
           <input
             appThousandsSeparator
             matInput
-            maxlength="8"
-            placeholder="Ex:10 000 000"
+            maxlength="9"
+            placeholder="Ex:1 000 000"
             formControlName="newValue" />
           <mat-error
             id="new-value-errors"
@@ -318,7 +318,7 @@
             matInput
             appThousandsSeparator
             placeholder="Ex:1 000 000"
-            maxlength="8"
+            maxlength="9"
             formControlName="marketValue" />
           <mat-error
             id="markt-value-errors"
