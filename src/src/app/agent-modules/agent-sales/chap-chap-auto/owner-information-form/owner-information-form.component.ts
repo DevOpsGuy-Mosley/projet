@@ -207,7 +207,7 @@ export class OwnerInformationFormComponent implements AfterViewInit {
         : DirectQuestionFr.NON,
       typeSouscription: TypeSouscription.AGENT,
       nomProprietaire: ownerInformationForm.firstname,
-      prenomsProprietaire: ownerInformationForm.firstname,
+      prenomsProprietaire: ownerInformationForm.lastname,
       telephone: ownerInformationForm.ownerContact,
       marque: vehicleSpecificationsForm.marke,
       modele: vehicleSpecificationsForm.model,
