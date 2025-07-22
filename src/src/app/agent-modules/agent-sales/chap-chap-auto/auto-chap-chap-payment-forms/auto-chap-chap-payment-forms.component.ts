@@ -354,7 +354,7 @@ export class AutoChapChapPaymentFormsComponent {
     console.log();
 
     const startSaveBeforPaymentData = {
-      cotationNumber: this.annexeQuotationMotor.cotationNumber,
+      annexeQuotationMotor: this.annexeQuotationMotor,
       formula: this.currentFormulas,
     };
 
