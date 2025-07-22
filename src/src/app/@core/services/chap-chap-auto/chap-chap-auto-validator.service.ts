@@ -9,6 +9,7 @@ export class ChapChapAutoValidatorService {
   venalValueValidator(): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       const amount: string = control?.value?.replace(/\s/g, "");
+
       const amountValue = Number(amount);
 
       if (!isNumberValue(amountValue)) {
