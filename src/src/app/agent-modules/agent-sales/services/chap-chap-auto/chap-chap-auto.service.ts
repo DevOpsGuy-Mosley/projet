@@ -41,6 +41,7 @@ export class ChapChapAutoService {
   }
 
   saveBeforePaymentChapChapMotor(saveBeforPaymentData: SaveBeforPaymentData) {
+    console.log("saveBeforPaymentData ===>>", saveBeforPaymentData);
     const newSaveBeforPaymentData = {
       data: this.encryptedService.encryptData(saveBeforPaymentData),
     };

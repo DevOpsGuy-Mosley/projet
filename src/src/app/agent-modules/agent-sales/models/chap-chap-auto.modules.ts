@@ -175,6 +175,6 @@ export interface AutoChapChapCotationResp {
 }
 
 export interface SaveBeforPaymentData {
-  cotationNumber: string;
+  annexeQuotationMotor: AutoChapChapAnnexeQuotationMotor;
   formula: AutoChapChapFormulesMotor;
 }
