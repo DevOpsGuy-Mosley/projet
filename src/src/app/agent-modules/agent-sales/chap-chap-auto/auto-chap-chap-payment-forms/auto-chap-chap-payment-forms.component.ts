@@ -106,6 +106,7 @@ export class AutoChapChapPaymentFormsComponent {
     cotationResp: AutoChapChapCotationResp,
   ) {
     this.autoChapChapCotationResp = cotationResp;
+    console.log("autoChapChapCotationResp", this.autoChapChapCotationResp);
     this.annexeQuotationMotor =
       this.autoChapChapCotationResp.annexeQuotationMotor;
     const formules = cotationResp?.offer?.formules;
@@ -172,6 +173,7 @@ export class AutoChapChapPaymentFormsComponent {
     this.totalAmount = this.currentFormulas?.premiumTotalPayer;
     this.autoChapChapGaranties = this.currentFormulas?.garanties;
     this.autoChapChapAssistance = this.currentFormulas?.assistance;
+    console.log("currentFormulas==>>", this.currentFormulas);
 
     if (this.autoChapChapAssistance?.length) {
       const defaultAssistance = this.autoChapChapAssistance[0];
@@ -257,6 +259,10 @@ export class AutoChapChapPaymentFormsComponent {
     premiumTotalPayer: number,
   ) {
     this.autoChapChapAssistanceSelected = assistance.value;
+    console.log(
+      "autoChapChapAssistanceSelected==>>",
+      this.autoChapChapAssistanceSelected,
+    );
 
     this.formulaAmounts[formula] = this.getFormulaAmount(
       formula,
@@ -269,6 +275,8 @@ export class AutoChapChapPaymentFormsComponent {
     );
 
     this.assistanceType = assistance.value.id;
+
+    console.log("currentFormulas==>>", this.currentFormulas);
   }
   getSelectedFormulaAmount(formula: string, premiumTotalPayer: number) {
     if (!this.currentFormulas || !this.autoChapChapAssistanceSelected)
@@ -343,8 +351,11 @@ export class AutoChapChapPaymentFormsComponent {
   }
 
   onSubmitToBuy() {
+    console.log();
+
     const startSaveBeforPaymentData = {
       cotationNumber: this.annexeQuotationMotor.cotationNumber,
+      formula: this.currentFormulas,
     };
 
     this.chapChapAutoService

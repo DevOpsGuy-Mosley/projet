@@ -4,19 +4,21 @@ import {
   AutoChapChapCotation401,
   AutoChapChapCotation402And403,
   AutoChapChapCotationResp,
+  SaveBeforPaymentData,
 } from "../../models/chap-chap-auto.modules";
 import { map } from "rxjs/operators";
-import {
-  ChapChapSaveBeforPaymentResp,
-  SaveBeforePaymentChapChapMotorDto,
-} from "../../models/chap-chap.model";
+import { ChapChapSaveBeforPaymentResp } from "../../models/chap-chap.model";
+import { EncryptedService } from "&app/@shares/services/encrypted/encrypted.service";
 
 @Injectable({
   providedIn: "root",
 })
 export class ChapChapAutoService {
   endPoint = "api/ChaChap";
-  constructor(private apiService: ApiService) {}
+  constructor(
+    private apiService: ApiService,
+    private encryptedService: EncryptedService<SaveBeforPaymentData>,
+  ) {}
 
   autoChapChapCotation401(autoChapChapCotation: AutoChapChapCotation401) {
     return this.apiService
@@ -38,12 +40,15 @@ export class ChapChapAutoService {
       .pipe(map((responses) => responses));
   }
 
-  saveBeforePaymentChapChapMotor(data: SaveBeforePaymentChapChapMotorDto) {
+  saveBeforePaymentChapChapMotor(saveBeforPaymentData: SaveBeforPaymentData) {
+    const newSaveBeforPaymentData = {
+      data: this.encryptedService.encryptData(saveBeforPaymentData),
+    };
     return this.apiService
       ._post<
-        SaveBeforePaymentChapChapMotorDto,
+        { data: string },
         ChapChapSaveBeforPaymentResp
-      >(`${this.endPoint}/SaveBeforePaymentChapChapMotor`, data)
+      >(`${this.endPoint}/SaveBeforePaymentChapChapMotor`, newSaveBeforPaymentData)
       .pipe(map((responses) => responses));
   }
 }
