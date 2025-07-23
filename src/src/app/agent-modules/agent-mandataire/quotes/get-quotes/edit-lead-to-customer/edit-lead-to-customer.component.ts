@@ -131,6 +131,7 @@ export class EditLeadToCustomerComponent implements OnInit {
         error: () => {
           this.isSubmitedLoading = false;
           this.basicLoaderService.handleBundleLoading(false);
+          this.dialogRef.close({ isUpdateData: false });
         },
       });
   }
