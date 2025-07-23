@@ -865,25 +865,30 @@ export class QuoteGetquoteApaSubscriptionComponent implements AfterViewInit {
 
   checkCustomerEmailValidators() {
     this.customerServiceService
-      .uniqueCustomerEmailValidators(this.customer.emailID)
-      .subscribe({
-        next: () => {
+      .uniqueCustomerEmailValidators(this.customer?.emailID ?? "")
+      .subscribe((data) => {
+        if (data?.exists) {
           this.subscribeQuoteCalcApa();
-        },
-        error: () => {
-          const dialogRef = this._dialogService.showDialog(
-            EditLeadToCustomerComponent,
-            { email: this.customer.emailID },
-          );
-
-          dialogRef.afterClosed().subscribe((value) => {
-            if (value.isUpdateData) {
-              this.quoteServiceService.newSimulationEmail = value.email;
-              this.subscribeQuoteCalcApa(value?.email);
-            }
-          });
-        },
+        } else {
+          this.handledEditLeadToCustomerComponent();
+        }
       });
+  }
+
+  handledEditLeadToCustomerComponent() {
+    const dialogRef = this._dialogService.showDialog(
+      EditLeadToCustomerComponent,
+      { email: this.customer.emailID },
+    );
+
+    dialogRef.afterClosed().subscribe((value) => {
+      if (value.isUpdateData) {
+        this.quoteServiceService.newSimulationEmail = value.email;
+        this.subscribeQuoteCalcApa(value?.email);
+      } else {
+        this.isSubmitedLoading = false;
+      }
+    });
   }
 
   subscribeQuoteCalcApa(email?: string) {

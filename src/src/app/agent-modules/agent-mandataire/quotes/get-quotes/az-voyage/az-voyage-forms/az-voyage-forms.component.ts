@@ -167,26 +167,30 @@ export class AzVoyageFormsComponent implements OnInit {
 
   checkCustomerEmailValidators() {
     this.customerServiceService
-      .uniqueCustomerEmailValidators(this.customer.emailID)
-      .subscribe({
-        next: () => {
+      .uniqueCustomerEmailValidators(this.customer?.emailID ?? "")
+      .subscribe((data) => {
+        if (data?.exists) {
           this.handleAzVoyageCalcQuote();
-        },
-        error: () => {
-          const dialogRef = this._dialogService.showDialog(
-            EditLeadToCustomerComponent,
-            { email: this.customer.emailID },
-          );
-
-          dialogRef.afterClosed().subscribe((value) => {
-            if (value.isUpdateData) {
-              this.handleAzVoyageCalcQuote(value?.email);
-            }
-          });
-        },
+        } else {
+          this.handledEditLeadToCustomerComponent();
+        }
       });
   }
 
+  handledEditLeadToCustomerComponent() {
+    const dialogRef = this._dialogService.showDialog(
+      EditLeadToCustomerComponent,
+      { email: this.customer.emailID },
+    );
+
+    dialogRef.afterClosed().subscribe((value) => {
+      if (value.isUpdateData) {
+        this.handleAzVoyageCalcQuote(value?.email);
+      } else {
+        this.isSubmitedLoading = false;
+      }
+    });
+  }
   handleAzVoyageCalcQuote(email?: string): void {
     if (!this.handleIstravelDestinationValidation()) {
       this.handleInvalidDestination();

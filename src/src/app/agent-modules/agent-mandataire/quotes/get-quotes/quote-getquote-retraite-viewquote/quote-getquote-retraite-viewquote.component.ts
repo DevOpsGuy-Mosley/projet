@@ -500,27 +500,34 @@ export class QuoteGetquoteRetraiteViewquoteComponent {
 
   SaveQuote() {
     this.isSubmitedLoading = true;
-    this.customerServiceService
-      .uniqueCustomerEmailValidators(this.customer.emailID)
-      .subscribe({
-        next: () => {
-          this.lifeQuoteCalcSave();
-        },
-        error: () => {
-          const dialogRef = this._dialogService.showDialog(
-            EditLeadToCustomerComponent,
-            { email: this.customer.emailID },
-          );
+    this.checkCustomerEmailValidators();
+  }
 
-          dialogRef.afterClosed().subscribe((value) => {
-            if (value.isUpdateData) {
-              this.lifeQuoteCalcSave(value?.email);
-            } else {
-              this.isSubmitedLoading = false;
-            }
-          });
-        },
+  checkCustomerEmailValidators() {
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(this.customer?.emailID ?? "")
+      .subscribe((data) => {
+        if (data?.exists) {
+          this.lifeQuoteCalcSave();
+        } else {
+          this.handledEditLeadToCustomerComponent();
+        }
       });
+  }
+
+  handledEditLeadToCustomerComponent() {
+    const dialogRef = this._dialogService.showDialog(
+      EditLeadToCustomerComponent,
+      { email: this.customer.emailID },
+    );
+
+    dialogRef.afterClosed().subscribe((value) => {
+      if (value.isUpdateData) {
+        this.lifeQuoteCalcSave(value?.email);
+      } else {
+        this.isSubmitedLoading = false;
+      }
+    });
   }
 
   lifeQuoteCalcSave(email?: string) {

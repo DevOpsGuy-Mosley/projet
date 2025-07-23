@@ -184,7 +184,9 @@ export class CustomerServiceService {
     return this.apiService
       ._get<UniqueEmailRes>(`${this.customerEndpoint}/IsCustomerExist`, option)
       .pipe(
-        map((response) => response),
+        map((response) => {
+          return { ...response, exists: true };
+        }),
         catchError((error) => {
           // Handle the error (log, transform, or return a default value)
           console.log("Email validation error:", error);

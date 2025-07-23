@@ -198,26 +198,33 @@ export class QuoteGetquoteProtectaViewquoteComponent implements OnInit {
       this.lifeQuoteProtectaresp;
     this.isSubmitedLoading = true;
 
+    this.checkCustomerEmailValidators();
+  }
+
+  checkCustomerEmailValidators() {
     this.customerServiceService
-      .uniqueCustomerEmailValidators(this.customer.emailID)
-      .subscribe({
-        next: () => {
+      .uniqueCustomerEmailValidators(this.customer?.emailID ?? "")
+      .subscribe((data) => {
+        if (data?.exists) {
           this.lifeQuoteCalcProtSave();
-        },
-        error: () => {
-          const dialogRef = this._dialogService.showDialog(
-            EditLeadToCustomerComponent,
-            { email: this.customer.emailID },
-          );
-          dialogRef.afterClosed().subscribe((value) => {
-            if (value.isUpdateData) {
-              this.lifeQuoteCalcProtSave(value?.email);
-            } else {
-              this.isSubmitedLoading = false;
-            }
-          });
-        },
+        } else {
+          this.handledEditLeadToCustomerComponent();
+        }
       });
+  }
+
+  handledEditLeadToCustomerComponent() {
+    const dialogRef = this._dialogService.showDialog(
+      EditLeadToCustomerComponent,
+      { email: this.customer.emailID },
+    );
+    dialogRef.afterClosed().subscribe((value) => {
+      if (value.isUpdateData) {
+        this.lifeQuoteCalcProtSave(value?.email);
+      } else {
+        this.isSubmitedLoading = false;
+      }
+    });
   }
 
   lifeQuoteCalcProtSave(email?: string) {

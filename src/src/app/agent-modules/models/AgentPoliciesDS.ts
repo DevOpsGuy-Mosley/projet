@@ -442,7 +442,7 @@ export interface PolicyDetailsToTableData {
 export interface UniqueEmailRes {
   status: boolean;
   message: string | null;
-  error: string | null;
+  error: boolean | null;
   data: Customer;
   idNumber: string;
   idCardType: string;

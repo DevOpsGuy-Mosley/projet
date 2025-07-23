@@ -840,34 +840,37 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
   checkCustomerEmailValidators() {
     this.customerServiceService
       .uniqueCustomerEmailValidators(this.customer?.emailID ?? "")
-      .subscribe({
-        next: () => {
+      .subscribe((data) => {
+        if (data?.exists) {
           if (this.quotationselection === "1") {
             this.handleAutoQuoteCalc();
           } else if (this.quotationselection === "2") {
             this.handleMotorCycleQuoteCalc();
           }
-        },
-        error: () => {
-          const dialogRef = this._dialogService.showDialog(
-            EditLeadToCustomerComponent,
-            { email: this.customer.emailID },
-          );
-
-          dialogRef.afterClosed().subscribe((value) => {
-            if (value.isUpdateData) {
-              this.quoteServiceService.newSimulationEmail = value.email;
-              if (this.quotationselection === "1") {
-                this.handleAutoQuoteCalc(value?.email);
-              } else if (this.quotationselection === "2") {
-                this.handleMotorCycleQuoteCalc(value?.email);
-              }
-            } else {
-              this.isSubmitedLoading = false;
-            }
-          });
-        },
+        } else {
+          this.handledEditLeadToCustomerComponent();
+        }
       });
+  }
+
+  handledEditLeadToCustomerComponent() {
+    const dialogRef = this._dialogService.showDialog(
+      EditLeadToCustomerComponent,
+      { email: this.customer.emailID },
+    );
+
+    dialogRef.afterClosed().subscribe((value) => {
+      if (value.isUpdateData) {
+        this.quoteServiceService.newSimulationEmail = value.email;
+        if (this.quotationselection === "1") {
+          this.handleAutoQuoteCalc(value?.email);
+        } else if (this.quotationselection === "2") {
+          this.handleMotorCycleQuoteCalc(value?.email);
+        }
+      } else {
+        this.isSubmitedLoading = false;
+      }
+    });
   }
 
   handleAutoQuoteCalc(email?: string) {
