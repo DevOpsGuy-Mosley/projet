@@ -142,10 +142,32 @@ export class VehicleSpecificationsComponent
   }
 
   ngAfterViewInit(): void {
-    this.agentDtls = this.userService.getUserInfos();
+    this.initializeAgentDetailsAndVehicleList();
+  }
 
+  private initializeAgentDetailsAndVehicleList(): void {
+    this.setAgentDetails();
+    this.loadVehicleMakeList();
+  }
+
+  private setAgentDetails(): void {
+    this.agentDtls = this.userService.getUserInfos();
     this.getVehicleDetailsParam.agentID = this.agentDtls.codedp;
-    this.vehicleMakeList();
+  }
+
+  private loadVehicleMakeList(): void {
+    this.getVehicleDetailsParam.type = 0;
+    this.infoservice.vehicleList(this.getVehicleDetailsParam)?.subscribe({
+      next: (data: VechDetails) => {
+        if (data.apistatus) {
+          this.vehicleDetails = data.vehicleDtls;
+          this.handleAutocompletion(this.vehicleDetails);
+        }
+      },
+      error: (err) => {
+        console.error("Failed to fetch vehicle list", err);
+      },
+    });
   }
 
   handleNumberSeatGenerated(): void {
@@ -163,17 +185,6 @@ export class VehicleSpecificationsComponent
       const value = start + i;
       return { value, label: value.toString() };
     });
-  }
-  vehicleMakeList() {
-    this.getVehicleDetailsParam.type = 0; // 1 for vehicle make
-    this.infoservice
-      .vehicleList(this.getVehicleDetailsParam)
-      ?.subscribe(async (data: VechDetails) => {
-        if (data.apistatus) {
-          this.vehicleDetails = data.vehicleDtls;
-          this.handleAutocompletion(this.vehicleDetails);
-        }
-      });
   }
 
   handleAutocompletion(vehiculeDetails: Vehicle[]) {

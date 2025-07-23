@@ -209,7 +209,7 @@ describe("PaymentProcessModalesComponent", () => {
       const paymentRef = { paymentRef: "SPMOMO-5690240911d160635" };
 
       // Spy on methods that are expected to be called
-      const getContratNumberLifeSpy = spyOn(component, "getContratNumberLife");
+      const getContratNumberLifeSpy = spyOn(component, "getContratNumber");
       const postStartCommitionMobilePaymentSpy = spyOn(
         component,
         "postStartCommitionMobilePayment",

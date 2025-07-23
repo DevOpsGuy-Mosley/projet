@@ -13,11 +13,12 @@ import {
   ReactiveFormsModule,
   Validators,
 } from "@angular/forms";
-import { Energy } from "&app/agent-modules/models/commonDS";
 import {
-  AutoChapChapFormulas,
-  ChapChapAutoType,
-} from "../../models/chap-chap-auto.modules";
+  NewEnergy,
+  PERIODICITY,
+  Profession,
+} from "&app/agent-modules/models/commonDS";
+import { ChapChapAutoType } from "../../models/chap-chap-auto.modules";
 import { By } from "@angular/platform-browser";
 import {
   TranslateFakeLoader,
@@ -48,6 +49,10 @@ import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separator";
 import { MatStepperModule } from "@angular/material/stepper";
 import { CdkStepper } from "@angular/cdk/stepper";
+import { nonZeroAmountValidator } from "&app/@core/utils/forms-validations";
+import { InfoserviceServiceService } from "&app/agent-modules/services/infoservice-service.service";
+import { of } from "rxjs";
+import { VechDetails } from "&app/agent-modules/models/InfoServiceDS";
 
 interface ErrorTestCase {
   controlPath: string;
@@ -116,12 +121,17 @@ describe("SubscriptionFormsComponent", () => {
   let fixture: ComponentFixture<VehicleSpecificationsComponent>;
   let formBuilder: FormBuilder;
   let uploadFilesService: jasmine.SpyObj<UploadFilesService>;
+  let infoserviceServiceService: jasmine.SpyObj<InfoserviceServiceService>;
   let currencyPipeSpy: jasmine.SpyObj<CurrencyPipe>;
 
   beforeEach(async () => {
     const uploadFilesServiceSpy = jasmine.createSpyObj("UploadFilesService", [
       "uploadFileByAsync",
     ]);
+    const infoserviceServiceServiceSpy = jasmine.createSpyObj(
+      "InfoserviceServiceService",
+      ["vehicleList"],
+    );
 
     currencyPipeSpy = jasmine.createSpyObj("CurrencyPipe", ["transform"]);
 
@@ -153,6 +163,10 @@ describe("SubscriptionFormsComponent", () => {
         { provide: MAT_DATE_LOCALE, useValue: "fr" },
         { provide: MatDatepickerInput, useValue: mockMatDatepickerInput },
         { provide: UploadFilesService, useValue: uploadFilesServiceSpy },
+        {
+          provide: InfoserviceServiceService,
+          useValue: infoserviceServiceServiceSpy,
+        },
         { provide: DateAdapter, useClass: CustomDateAdapter },
         { provide: CdkStepper, useValue: {} },
         { provide: CurrencyPipe, useValue: currencyPipeSpy },
@@ -169,23 +183,41 @@ describe("SubscriptionFormsComponent", () => {
       UploadFilesService,
     ) as jasmine.SpyObj<UploadFilesService>;
 
+    infoserviceServiceService = TestBed.inject(
+      InfoserviceServiceService,
+    ) as jasmine.SpyObj<InfoserviceServiceService>;
+
     component.subscriptionChapChapForms = formBuilder.group({
       vehicleSpecificationsForm: formBuilder.group({
-        energy: [Energy.DEFAULT, Validators.required],
+        energy: [NewEnergy.DEFAULT, Validators.required],
         fiscalPower: ["", Validators.required],
-        numberSeats: [0, Validators.required],
-        dateFirstCirculation: [new Date(), Validators.required],
-        formulas: [AutoChapChapFormulas.DEFAULT, Validators.required],
-        contractDuration: ["", Validators.required],
+        numberSeats: [null as number, Validators.required],
+        dateFirstCirculation: [null as Date, Validators.required],
+        toitPanoramique: [false, Validators.required],
+        protectionGPS: [false, Validators.required],
+        registrationNo: [
+          "",
+          [
+            Validators.required,
+            // Validators.pattern(
+            //   /^([A-Z]{2}-\d{4}-[A-Z]{2}|\d{4}[A-Z]{2}\d{2})$/,
+            // ),
+          ],
+        ],
         autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
-        newValue: ["", Validators.required],
-        marketValue: ["", Validators.required],
-      }),
-      paymentForms: formBuilder.group({
-        registrationNo: ["", Validators.required],
+        newValue: ["", [Validators.required, nonZeroAmountValidator()]],
+        marketValue: ["", [Validators.required, nonZeroAmountValidator()]],
         marke: ["", Validators.required],
         model: ["", Validators.required],
-        fullname: ["", Validators.required],
+        chargeUtile: [""],
+        tracteurRoutier: [false],
+        remorqueAssocie: [false],
+      }),
+
+      ownerInformationForm: formBuilder.group({
+        firstname: ["", Validators.required],
+        lastname: ["", Validators.required],
+        profession: [Profession.DEFAULT, Validators.required],
         ownerContact: [
           "",
           [
@@ -194,6 +226,21 @@ describe("SubscriptionFormsComponent", () => {
             Validators.minLength(10),
             Validators.maxLength(10),
           ],
+        ],
+        contractDuration: [PERIODICITY.DEFAULT, Validators.required],
+        effectiveDate: [new Date(), Validators.required],
+      }),
+      paymentForms: formBuilder.group({
+        autoChapChapAssistance: [
+          {
+            id: 0,
+            indexAA: true,
+            assistance: "AVANTAGE",
+            montant: 0,
+            selectionnable: 0,
+            refs: "",
+            mttc: 0,
+          },
         ],
         paymentTelephoneNumber: [
           "",
@@ -205,7 +252,8 @@ describe("SubscriptionFormsComponent", () => {
           ],
         ],
         paymentMethod: ["", Validators.required],
-        effectiveDate: [new Date(), Validators.required],
+        conditionsTermsAccepted: [false, Validators.required],
+        exactInformationAccepted: [false, Validators.required],
       }),
     });
     fixture.detectChanges();
@@ -875,5 +923,41 @@ describe("SubscriptionFormsComponent", () => {
     expect(buttons[1].classList).toContain("previs-button");
     expect(buttons[0].getAttribute("color")).toBe("primary");
     expect(buttons[1].getAttribute("color")).toBe("primary");
+  });
+
+  it("should call userService and load vehicle details on ngAfterViewInit", () => {
+    const vehicle = { make: "Toyota", model: [""] };
+
+    const mockVehicleData: VechDetails = {
+      vehicleDtls: [vehicle],
+      autoMotor: [vehicle],
+      autoMotorCycle: [vehicle],
+      apistatus: true,
+      apiErrorDtls: {
+        errorrCode: "",
+        actualError: "",
+        errorrTitle: "",
+        errorrMessage: "",
+      },
+    };
+
+    // Arrange
+    infoserviceServiceService.vehicleList.and.returnValue(of(mockVehicleData));
+    spyOn(component as any, "handleAutocompletion");
+
+    // Act
+    component.ngAfterViewInit();
+
+    // Assert
+    expect(component.getVehicleDetailsParam.agentID).toBe("AGENT123");
+    expect(infoserviceServiceService.vehicleList).toHaveBeenCalledWith(
+      jasmine.objectContaining({
+        agentID: "AGENT123",
+        type: 0,
+      }),
+    );
+    expect((component as any).handleAutocompletion).toHaveBeenCalledWith(
+      mockVehicleData.vehicleDtls,
+    );
   });
 });
