@@ -81,9 +81,9 @@
         let idx = $index
       ) {
         <mat-checkbox
-          [checked]="newGaranties.obligatoire === 1"
+          [checked]="newGaranties.obligatoire"
           class="mat-checkbox col-md-2"
-          [disabled]="newGaranties.obligatoire === 1"
+          [disabled]="newGaranties.obligatoire"
           >{{ newGaranties.garantie | translate }}
         </mat-checkbox>
       } @empty {
