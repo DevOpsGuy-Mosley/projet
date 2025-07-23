@@ -446,4 +446,5 @@ export interface UniqueEmailRes {
   data: Customer;
   idNumber: string;
   idCardType: string;
+  exists: boolean;
 }

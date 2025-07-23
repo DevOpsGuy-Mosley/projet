@@ -20,7 +20,7 @@ import {
   Profession,
 } from "&app/agent-modules/models/commonDS";
 import { MatRadioChange, MatRadioModule } from "@angular/material/radio";
-import { CommonModule } from "@angular/common";
+import { CommonModule, DatePipe } from "@angular/common";
 import { VehicleSpecificationsComponent } from "./vehicle-specifications-forms/vehicle-specifications-forms.component";
 import { AutoChapChapPaymentFormsComponent } from "./auto-chap-chap-payment-forms/auto-chap-chap-payment-forms.component";
 import { OwnerInformationFormComponent } from "./owner-information-form/owner-information-form.component";
@@ -40,7 +40,7 @@ import { nonZeroAmountValidator } from "&app/@core/utils/forms-validations";
     AutoChapChapPaymentFormsComponent,
     OwnerInformationFormComponent,
   ],
-  providers: [TranslateService],
+  providers: [TranslateService, DatePipe],
   templateUrl: "./chap-chap-auto.component.html",
   styleUrl: "./chap-chap-auto.component.scss",
 })

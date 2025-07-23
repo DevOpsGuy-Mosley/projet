@@ -3,7 +3,7 @@ import { TestBed } from "@angular/core/testing";
 import { EncryptedService } from "./encrypted.service";
 
 describe("EncryptedService", () => {
-  let service: EncryptedService;
+  let service: EncryptedService<unknown>;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

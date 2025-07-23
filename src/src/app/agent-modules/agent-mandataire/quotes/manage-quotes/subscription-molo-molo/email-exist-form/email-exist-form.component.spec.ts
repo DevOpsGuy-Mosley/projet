@@ -85,10 +85,11 @@ const mockResponse = {
 const mockUniqueEmailRes = {
   status: true,
   message: "test test",
-  error: "",
+  error: false,
   data: mockResponse.data,
   idNumber: "0154",
   idCardType: "CNI",
+  exists: true,
 };
 
 describe("EmailExistFormComponent", () => {
