@@ -8,7 +8,7 @@ import {
 } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { LeadsOtpPopupComponent } from "../leads-otp-popup/leads-otp-popup.component";
+// import { LeadsOtpPopupComponent } from "../leads-otp-popup/leads-otp-popup.component";
 import { CommonService } from "&app/agent-modules/commonutilservices/common.service";
 import {
   AddleadInfo,
@@ -250,7 +250,7 @@ export class LeadsViewleadComponent implements OnInit, OnDestroy {
     this.leadSendOtpInfoReq.phoneNumber = this.leadUpdateForm.value.txtPhoneNo;
 
     this.customerShareService.setCustomer(customerData);
-    this.dialogRef.close(LeadsOtpPopupComponent);
+    // this.dialogRef.close(LeadsOtpPopupComponent);
     this.router.navigate([PATH_QUOTES.getQuote]);
   }
 
