@@ -78,7 +78,7 @@
         <div
           class="label-content m-0 flex-fill"
           style="background-color: transparent">
-          {{ autoQuoteDetails?.effectiveDate | date: "dd/MM/yyyy" }}
+          {{ viewAutoQuoteResp?.effectiveData }}
         </div>
       </div>
 
@@ -159,7 +159,7 @@
             {{ "formula" | translate }}
           </h5>
           <div class="label-content m-0 flex-fill">
-            {{ viewAutoQuoteResp?.formule?.formula }}
+            {{ newFormolaAutoMoto?.formula }}
           </div>
         </div>
 
@@ -171,7 +171,7 @@
             {{ "assist_type" | translate }}
           </h5>
           <div class="label-content m-0 flex-fill">
-            {{ getAssistanceType(viewAutoQuoteResp?.formule?.assistance) }}
+            {{ viewAutoQuoteResp?.assistanceCode }}
           </div>
         </div>
 

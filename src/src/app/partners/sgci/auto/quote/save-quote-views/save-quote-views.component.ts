@@ -1027,9 +1027,9 @@ export class SaveQuoteViewsComponent {
 
   private createOffer() {
     const garanties = this.currentAssistanceFormulas?.garanties.map(
-      (garantie: { obligatoire: number }) => ({
+      (garantie) => ({
         ...garantie,
-        obligatoire: garantie.obligatoire === 1,
+        obligatoire: (garantie.obligatoire as unknown as number) === 1,
       }),
     );
 

@@ -14,8 +14,11 @@ import {
   GarantiesSelected,
   AsstandEqSelected,
   ViewAutoQuoteResp,
-  Garantie,
   AssistanceMotor,
+  NewGaranties,
+  NewFormolaAutoMoto,
+  FormulesMotor,
+  // MotorFormulaType,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
 import { Errors } from "&app/agent-modules/models/commonDS";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
@@ -78,16 +81,30 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
     errorrMessage: "",
   };
 
-  viewAutoQuoteResp: ViewAutoQuoteResp = {
-    plancode: 0,
-    totalPayPremium: 0,
-    inputsMotor: this.inptsMotor,
-    selectedGaranties: this.garantiesSelected,
-    selectedAsstandEq: this.asstandEqSelected,
-    apistatus: false,
-    apiErrorDtls: this.errors,
-    formulatype: 0,
-  };
+  viewAutoQuoteResp: ViewAutoQuoteResp;
+  // = {
+  //   // plancode: 0,
+  //   // totalPayPremium: 0,
+  //   // inputsMotor: this.inptsMotor,
+  //   // selectedGaranties: this.garantiesSelected,
+  //   // selectedAsstandEq: this.asstandEqSelected,
+  //   // apistatus: false,
+  //   // apiErrorDtls: this.errors,
+  //   // formulatype: 0,
+
+  //   formulaCode: "",
+  //   assistanceCode: "",
+  //   plancode: 0,
+  //   totalPayPremium: 0,
+  //   inputsMotor: this.inptsMotor,
+  //   infoQuotationMotor: this.inptsMotor,
+  //   selectedGaranties: this.garantiesSelected,
+  //   selectedAsstandEq: this.asstandEqSelected,
+  //   apistatus: true,
+  //   apiErrorDtls: this.errors,
+  //   formulatype: MotorFormulaType.AllRisk,
+  //   formule: FormulesMotor,
+  // };
 
   autoQuoteresp: string;
   publicliability: boolean;
@@ -150,8 +167,9 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
   };
   customerdetails: CustomerDS;
   autoQuoteDetails: InputsMotor;
-  garantiesAuto: Garantie[];
+  garantiesAuto: NewGaranties[];
   assistanceType: string;
+  newFormolaAutoMoto: NewFormolaAutoMoto | FormulesMotor;
 
   constructor(
     private quoteservice: QuoteServiceService,
@@ -213,9 +231,15 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
           this.basicLoaderService.handleBundleLoading(false);
           this.viewAutoQuoteResp = data;
 
+          console.log("viewAutoQuoteResp ===>>", this.viewAutoQuoteResp);
+
           if (this.viewAutoQuoteResp.apistatus) {
             this.inptsMotor = this.viewAutoQuoteResp.inputsMotor;
-            this.garantiesAuto = this.viewAutoQuoteResp.formule.garanties;
+            this.newFormolaAutoMoto =
+              this.viewAutoQuoteResp.formule ??
+              this.viewAutoQuoteResp.newFormolaAutoMoto;
+            this.garantiesAuto = this.newFormolaAutoMoto
+              .garanties as NewGaranties[];
 
             this.autoQuoteDetails = this.viewAutoQuoteResp.infoQuotationMotor
               .cotationNumber

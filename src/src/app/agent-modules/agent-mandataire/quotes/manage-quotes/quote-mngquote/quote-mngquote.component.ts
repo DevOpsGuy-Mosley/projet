@@ -15,6 +15,7 @@ import {
 } from "&app/agent-modules/models/CustomerDS";
 import {
   ApaQuoteCalcResp,
+  NewViewAutoQuoteResp,
   ViewAutoQuoteResp,
   ViewMotorcycleQuoteResp,
 } from "&app/agent-modules/models/NonLifeQuoteDs";
@@ -88,7 +89,7 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
 
   agentDtls: UserModule;
   apaQuoteCalcResp: ApaQuoteCalcResp;
-  viewAutoQuoteResp: ViewAutoQuoteResp;
+  viewAutoQuoteResp: ViewAutoQuoteResp | NewViewAutoQuoteResp;
   viewMotorcycleQuoteResp: ViewMotorcycleQuoteResp;
 
   totalcount = 0;

@@ -446,6 +446,7 @@ export interface SaveMotorcycleQutationReq {
   motorcyclequotationObj: Motorcyclequotation;
 }
 export interface ViewAutoQuoteResp {
+  effectiveData?: string;
   formulaCode?: string;
   assistanceCode?: string;
   plancode: number;
@@ -453,11 +454,82 @@ export interface ViewAutoQuoteResp {
   inputsMotor: InputsMotor;
   infoQuotationMotor?: InputsMotor;
   selectedGaranties: GarantiesSelected;
+  newFormolaAutoMoto: NewFormolaAutoMoto;
   selectedAsstandEq: AsstandEqSelected;
   apistatus: boolean;
   apiErrorDtls: Errors;
   formulatype: MotorFormulaType;
   formule?: FormulesMotor;
+}
+
+export interface NewGaranties {
+  id: number;
+  garantie: string;
+  montant: number;
+  obligatoire: true;
+}
+
+export interface NewAssistance {
+  id: number;
+  indexAA: boolean;
+  assistance: string;
+  montant: number;
+  selectionnable: boolean | number;
+  refs: string;
+  mttc: number;
+}
+
+export interface NewFormolaAutoMoto {
+  positionId: number;
+  formula: string;
+  premiumAnnualHT: number;
+  feesAccessory: number;
+  taxes: number;
+  totalPremium: number;
+  amountFGA: number;
+  amountCEDEAO: number;
+  premiumTotalPayer: number;
+  garanties: NewGaranties[];
+  assistance: NewAssistance[];
+  soucrivableId: number;
+  soucrivable: string;
+  codeFormule: string;
+  primeRC: number;
+  commission: null;
+}
+
+export interface NewInputsMotor {
+  profession: string;
+  energie: string;
+  puissance: string;
+  legalQuality: string;
+  dmc: string;
+  valeurNeuve: string;
+  valeurVenale: string;
+  nbrePlace: string;
+  typeClient: string;
+  seniority: string;
+  periodicity: string;
+  effectiveDate: string;
+  authorClaim: string;
+  email: string;
+  protectionGPS: string;
+  toitPanoramique: string;
+  vtc: string;
+}
+
+export interface NewViewAutoQuoteResp {
+  plancode: number;
+  totalPayPremium: number;
+  formulatype: number;
+  formulaCode: string;
+  effectiveData: string;
+  newFormolaAutoMoto: NewFormolaAutoMoto;
+  assistanceCode: string;
+  inputsMotor: NewInputsMotor;
+  infoQuotationMotor: InfoQuotationMotor;
+  apistatus: boolean;
+  apiErrorDtls: Errors;
 }
 
 export interface ViewMotorcycleQuoteResp {
@@ -566,23 +638,6 @@ export interface NewFormules {
   soucrivable: string;
   codeFormule: string;
   primeRC: number;
-}
-
-export interface NewAssistance {
-  id: number;
-  indexAA: boolean;
-  assistance: string;
-  montant: number;
-  selectionnable: number;
-  refs: string;
-  mttc: number;
-}
-
-export interface NewGaranties {
-  id: number;
-  garantie: string;
-  montant: number;
-  obligatoire: number;
 }
 
 export interface AutoSubscriptionForms {

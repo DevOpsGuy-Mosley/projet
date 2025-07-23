@@ -2,6 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { environment } from "src/environments/environment";
 import {
+  NewViewAutoQuoteResp,
   ViewAutoQuoteResp,
   ViewMotorcycleQuoteResp,
 } from "../models/NonLifeQuoteDs";
@@ -40,7 +41,7 @@ export class QuoteServiceService {
   viewLifeQuoteResp: ViewLifeQuoteResp | undefined;
   viewprotectaQuoteResp: ViewprotectaQuoteResp | undefined;
   viewapaQuoteResp: ViewapaQuoteResp | undefined;
-  viewAutoQuoteResp: ViewAutoQuoteResp | undefined;
+  viewAutoQuoteResp: ViewAutoQuoteResp | NewViewAutoQuoteResp | undefined;
   viewMotorcycleQuoteResp: ViewMotorcycleQuoteResp | undefined;
   quoteDetailsResp: QuoteDetailsResp | undefined;
 
@@ -223,7 +224,7 @@ export class QuoteServiceService {
   getApaQuoteDetails() {
     return this.viewapaQuoteResp;
   }
-  setAutoQuoteDetails(value: ViewAutoQuoteResp) {
+  setAutoQuoteDetails(value: ViewAutoQuoteResp | NewViewAutoQuoteResp) {
     this.viewAutoQuoteResp = value;
   }
   getAutoQuoteDetails() {
