@@ -2,6 +2,44 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.72.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.14...v1.72.0) (2025-07-24)
+
+
+### Features
+
+* **auto-chap-chap:** refront and api integration ([763290b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/763290b4ecbd6af7fd1b7c35698d0462ca8bc630))
+* **auto-chap-chap:** resposible implementation ([ce2687c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ce2687caeff4c85bc52e83f3d45bf71f23d9c3fb))
+* **auto-chap-chap:** resposible implementation ([743e96c](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/743e96c485b8eea9b64f7f4080043a3efab21091))
+* **chap-chap-auto:** chap chap auto stepper implementation ([b16b8bb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b16b8bbfab13edbbde660a04c6d49a1e474d97c8))
+* **chap-chap-auto:** download vehicle registration doc subscription forms ([20e45bb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/20e45bbd7f54d22d9e4f1d450bbf5efd0c080bb7))
+* **chap-chap-auto:** payment forms implementation ([008051b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/008051bd62afb81dec346ad7415ff9faf7d6da5e))
+* **chap-chap-auto:** payment forms implementation ([0a67310](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/0a6731033b66cb9ec1838ffd2f49008d1b38ad31))
+* **chap-chap-auto:** payment forms implemetation ([4cf9d42](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4cf9d423a7b85c5c9a2bdcaa79a627a363e3ccc2))
+* **chap-chap-auto:** subscription auto calculate form implementation ([c901c9e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c901c9e9f15c561038f989fd331516c7d1b55aca))
+* **chap-chap-auto:** subscription calculate result block implementation ([c3bf144](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c3bf1445ecdbd76f2540d24b7a4f4c187399dd94))
+* **chap-chap-auto:** subscription calculate result block implementation ([433a7d8](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/433a7d8c4a6065da0f9b9ce1a42f86d2e88eebe9))
+* **chap-chap-dashboard:** dashboard page implementation ([4835dd7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4835dd7d5e961b455204ebb3211016e99ad9d451))
+* **config:** restructuring chap-chap architecture ([b2558ab](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b2558ab6710718e62ce0d83be9cf80a55c3df6d5))
+* **dashboard-chap-chap:** test implementation ([1cc0d0b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/1cc0d0bd74f502d9b93bf8f3b9e3a3f86dbd8fc2))
+* **ocr-agent:** api integration ([397c02b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/397c02b0e15a49c5a00dfcf9a90fefede6da3f04))
+* **valable-acount:** checking avalable acount modale implementation ([90f835b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/90f835b3d3f80b03e4d2860f835ea442acfd3f87))
+* **valable-acount:** checking avalable acount modale implementation ([3e2f96d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3e2f96d297a61e49b9fc34f00e8748311589c13f))
+* **valable-acount:** checking avalable acount modale implementation ([8f8de62](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8f8de62dcf56fc3088dcf71e6a173287a78497de))
+
+
+### Bug Fixes
+
+* **auto-chap-chap:** fixing qa testing feedback ([2c24727](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/2c24727fb150affe9b75a1614fa131b9e035fd35))
+* **auto-chap-chap:** fixing testing ([b3d873f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b3d873f3ddb20497cdd0bb3f0d4a5afb12ee38c5))
+* **auto-view-quote:** fixing auto view quote anomalies ([b05c425](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b05c425e794a695aeb3637e55d3555a485f1e711))
+* **auto-view-quote:** fixing auto view quote anomalies release ([5e0304f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/5e0304f1e47defad5d63ed2ef5e87722aaeaed00))
+* **chap-chap:** chap-chap payment anomaile fixing ([c830a42](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c830a42e3288502a894548281b4593a9f7c651bf))
+* **leads:** fixing redirect to quote creation from quote modification page ([6c8db9b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/6c8db9b1e35effecb30f07b1e881707858b6f62a))
+* **qoutes:** fixing leads quote anomalies ([91bfcb3](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/91bfcb37df822bf5e48a5d1568f6989f2d24c357))
+* **qoutes:** fixing leads quote anomalies ([07d662d](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/07d662dae7f3d41b4e4cc910104d4974a343f883))
+* **release:** fiixing qa testing feedback ([248a43e](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/248a43eb36d6ab425cd3256e4b0d377bddd5a33e))
+* **release:** fiixing qa testing feedback ([9eb66ee](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9eb66ee375ebb0de68c645dbfd32b730b8ccef06))
+
 ## [1.71.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.62.14...v1.71.0) (2025-07-23)
 
 
