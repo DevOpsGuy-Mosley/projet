@@ -1105,6 +1105,7 @@
   "emailvalide_warning": "Please enter a valid e-mail address",
   "email_required": "E-mail is required",
   "email_in_use": "This email is already exist on other account",
+  "customer_create_email_exist": "Impossible to create this client: this email is already used by another client.",
   "phone_number_warning": "Please enter a 10-digit telephone number",
   "allow_only_number_warning": "Please enter only numbers here",
   "form_gender_warning": "Please select gender",
@@ -1680,5 +1681,6 @@
   "operator_fees": "Operator fees",
   "total_payable": "Total amount payable",
   "marital_status": "Marital status",
-  "geographical_location": "Geographical location"
+  "geographical_location": "Geographical location",
+  "customer_information_message_incomplete": "Les informations client associées à cette cotation sont insuffisantes."
 }

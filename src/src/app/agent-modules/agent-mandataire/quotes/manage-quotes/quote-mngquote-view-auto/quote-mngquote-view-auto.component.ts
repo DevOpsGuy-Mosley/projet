@@ -82,29 +82,6 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
   };
 
   viewAutoQuoteResp: ViewAutoQuoteResp;
-  // = {
-  //   // plancode: 0,
-  //   // totalPayPremium: 0,
-  //   // inputsMotor: this.inptsMotor,
-  //   // selectedGaranties: this.garantiesSelected,
-  //   // selectedAsstandEq: this.asstandEqSelected,
-  //   // apistatus: false,
-  //   // apiErrorDtls: this.errors,
-  //   // formulatype: 0,
-
-  //   formulaCode: "",
-  //   assistanceCode: "",
-  //   plancode: 0,
-  //   totalPayPremium: 0,
-  //   inputsMotor: this.inptsMotor,
-  //   infoQuotationMotor: this.inptsMotor,
-  //   selectedGaranties: this.garantiesSelected,
-  //   selectedAsstandEq: this.asstandEqSelected,
-  //   apistatus: true,
-  //   apiErrorDtls: this.errors,
-  //   formulatype: MotorFormulaType.AllRisk,
-  //   formule: FormulesMotor,
-  // };
 
   autoQuoteresp: string;
   publicliability: boolean;
@@ -230,8 +207,6 @@ export class QuoteMngquoteViewAutoComponent implements OnInit {
         next: (data) => {
           this.basicLoaderService.handleBundleLoading(false);
           this.viewAutoQuoteResp = data;
-
-          console.log("viewAutoQuoteResp ===>>", this.viewAutoQuoteResp);
 
           if (this.viewAutoQuoteResp.apistatus) {
             this.inptsMotor = this.viewAutoQuoteResp.inputsMotor;

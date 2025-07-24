@@ -93,7 +93,7 @@ export class FormsSommaryComponent {
     const field = this.subscriptionSteperForms
       ?.get("formsSummary")
       ?.get("effectiveDate");
-    console.log("field?.errors", field?.errors);
+
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "req_field";

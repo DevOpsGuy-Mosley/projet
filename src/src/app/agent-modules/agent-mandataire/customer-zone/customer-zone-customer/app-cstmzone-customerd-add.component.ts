@@ -1,3 +1,4 @@
+import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 import { UserService } from "&app/@core/services/user-service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { PATH_CUSTOMER_ZONE } from "&app/@core/utils";
@@ -8,7 +9,7 @@ import { CountryModel } from "&app/agent-modules/models/country.model";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { CountriesService } from "&app/agent-modules/services/countries.service";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
-import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
+// import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { DatePipe } from "@angular/common";
 import {
@@ -22,7 +23,7 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { Router } from "@angular/router";
 
-import { Subject, takeUntil } from "rxjs";
+import { debounceTime, Subject, takeUntil } from "rxjs";
 
 @Component({
   selector: "app-cstmzone-customerd-add",
@@ -57,12 +58,16 @@ export class CustomerZoneCustomerAddComponent
     private countriesService: CountriesService,
     private customerService: CustomerServiceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
-    private emailValidatorsService: EmailValidatorsService,
+    // private emailValidatorsService: EmailValidatorsService,
+    private customerServiceService: CustomerServiceService,
+    private commonToasterService: CommonToasterService,
+
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
     private router: Router,
   ) {
     this.handleForm();
+    this.handledFormChange();
   }
   ngAfterViewInit() {
     this._locale = "fr";
@@ -77,6 +82,20 @@ export class CustomerZoneCustomerAddComponent
 
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
+  }
+
+  handledFormChange() {
+    const emailControl = this.newCustomerForm.get("email");
+
+    emailControl.valueChanges.pipe(debounceTime(300)).subscribe((value) => {
+      if (value !== "") {
+        emailControl.setValidators([Validators.required, Validators.email]);
+      } else {
+        emailControl.clearValidators();
+      }
+
+      emailControl.updateValueAndValidity({ onlySelf: true });
+    });
   }
 
   getProducts() {
@@ -124,7 +143,34 @@ export class CustomerZoneCustomerAddComponent
 
     newCustomerValue.accountNumber = newCustomerValue.accountNumber ?? "0";
 
-    this.handleCreateCustomer(newCustomerValue);
+    if (newCustomerValue.email !== "") {
+      this.checkCustomerEmailValidators(newCustomerValue);
+    } else {
+      this.handleCreateCustomer(newCustomerValue);
+    }
+  }
+
+  checkCustomerEmailValidators(formValue: CustomerDTO): void {
+    this.customerServiceService
+      .uniqueCustomerEmailValidators(formValue.email)
+      .subscribe({
+        next: (res: any) => {
+          if (res.status) {
+            this.handleclaimRequestErrors();
+            this.isSubmitedLoading = false;
+          } else {
+            this.handleCreateCustomer(formValue);
+          }
+        },
+      });
+  }
+
+  handleclaimRequestErrors() {
+    this.commonToasterService.showToast({
+      messageKey: "customer_create_email_exist",
+      title: "Information ! ",
+      type: "warning",
+    });
   }
 
   handleCreateCustomer(formValue: CustomerDTO) {
@@ -141,7 +187,7 @@ export class CustomerZoneCustomerAddComponent
 
   get emailErrors() {
     const field = this.newCustomerForm.get("email");
-    console.log("field email", field);
+
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "email_required";
@@ -187,15 +233,15 @@ export class CustomerZoneCustomerAddComponent
       ],
       email: [
         "",
-        {
-          validators: [Validators.required, Validators.email],
-          asyncValidators: [
-            this.emailValidatorsService.customerEmailValidators.bind(
-              this.emailValidatorsService,
-            ),
-          ],
-          updateOn: "blur",
-        },
+        // {
+        //   validators: [Validators.required, Validators.email],
+        //   asyncValidators: [
+        //     this.emailValidatorsService.customerEmailValidators.bind(
+        //       this.emailValidatorsService,
+        //     ),
+        //   ],
+        //   updateOn: "blur",
+        // },
       ],
       matrimonialstatus: ["", Validators.required],
       idCardType: ["", Validators.required],

@@ -10,7 +10,7 @@ import { customerStatus } from "&app/@core/utils/status";
 import { Status } from "&app/@shares";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { IndividualConfig, ToastrService } from "ngx-toastr";
-import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
+// import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
 import { filterProducts } from "&app/@core/utils/filter-products";
 import { getDateFormatString } from "&app/@core/utils/format-date";
 import { AddleadInfo, AddleadResp } from "&app/agent-modules/models";
@@ -81,7 +81,7 @@ export class LeadsAddleadComponent implements OnInit {
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private productsService: ProductsService,
     private toastr: ToastrService,
-    private emailValidatorsService: EmailValidatorsService,
+    // private emailValidatorsService: EmailValidatorsService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
     private router: Router,
@@ -244,15 +244,15 @@ export class LeadsAddleadComponent implements OnInit {
       ddnGender: ["", Validators.required],
       txtmail: [
         "",
-        {
-          validators: [Validators.required, Validators.email],
-          asyncValidators: [
-            this.emailValidatorsService.validate.bind(
-              this.emailValidatorsService,
-            ),
-          ],
-          updateOn: "blur",
-        },
+        // {
+        //   validators: [Validators.required, Validators.email],
+        //   asyncValidators: [
+        //     this.emailValidatorsService.validate.bind(
+        //       this.emailValidatorsService,
+        //     ),
+        //   ],
+        //   updateOn: "blur",
+        // },
       ],
       txtProfession: [""],
       txtCompany: [""],

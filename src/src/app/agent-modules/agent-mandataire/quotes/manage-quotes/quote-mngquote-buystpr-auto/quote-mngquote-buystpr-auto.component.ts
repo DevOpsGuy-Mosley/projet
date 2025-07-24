@@ -29,6 +29,7 @@ import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-lo
 import { PATH_QUOTES } from "&app/@core/utils";
 
 import { formatMount } from "&app/@core/utils/formatMount";
+import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
 
 @Component({
   selector: "app-quote-mngquote-buystpr-auto",
@@ -73,6 +74,7 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
     private customerservice: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
     private router: Router,
+    private commonToasterService: CommonToasterService,
   ) {
     this.handleQuoteAutoForms();
   }
@@ -105,22 +107,28 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
           if (data.apistatus) {
             this.customerResp = data;
             this.customerdetails = this.customerResp.customerdetails;
-            this.getCustomerDetailsByIdDiapazon(
-              this.customerdetails.diapazonID,
-            );
-            const lifeQuoteReq = {
-              customerEmail: this.customerdetails.emailId,
-              customerid: this.customerId,
-              quoteid: this.quoteSelectedId,
-            };
 
-            const isAutoProduct =
-              this.productCode === ProductCode.AZ_ASSUR_MOTOR.toString();
-
-            if (isAutoProduct) {
-              this.motorQuoteView(lifeQuoteReq);
+            if (this.customerdetails.diapazonID === "0") {
+              this.router.navigate([PATH_QUOTES.manageQuotes]);
+              this.handleclaimRequestErrors();
             } else {
-              this.autoQuoteView(lifeQuoteReq);
+              this.getCustomerDetailsByIdDiapazon(
+                this.customerdetails.diapazonID,
+              );
+              const lifeQuoteReq = {
+                customerEmail: this.customerdetails.emailId,
+                customerid: this.customerId,
+                quoteid: this.quoteSelectedId,
+              };
+
+              const isAutoProduct =
+                this.productCode === ProductCode.AZ_ASSUR_MOTOR.toString();
+
+              if (isAutoProduct) {
+                this.motorQuoteView(lifeQuoteReq);
+              } else {
+                this.autoQuoteView(lifeQuoteReq);
+              }
             }
           }
         },
@@ -129,6 +137,14 @@ export class QuoteMngquoteBuystprAutoComponent implements OnInit {
           this.basicLoaderService.handleBundleLoading(false);
         },
       });
+  }
+
+  handleclaimRequestErrors() {
+    this.commonToasterService.showToast({
+      messageKey: "customer_information_message_incomplete",
+      title: "Erreur ! ",
+      type: "warning",
+    });
   }
 
   getCustomerDetailsByIdDiapazon(diapazonId: string) {

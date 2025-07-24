@@ -24,8 +24,8 @@
       <mat-label>{{ "customer_select" | translate }}</mat-label>
       <input
         type="text"
-        placeholder="Selection une marque"
-        aria-label="makeMotor"
+        placeholder="{{ 'fst_lst_phn_email_pdt' | translate }}"
+        aria-label="customer"
         matInput
         formControlName="customer"
         [matAutocomplete]="customerMatField" />
@@ -61,11 +61,11 @@
     </mat-form-field>
 
     <mat-form-field class="col-lg-12" appearance="fill" *ngIf="isLead">
-      <mat-label>{{ "mke" | translate }}</mat-label>
+      <mat-label>{{ "prospect_select" | translate }}</mat-label>
       <input
         type="text"
-        placeholder="Selection une marque"
-        aria-label="makeMotor"
+        placeholder="{{ 'fst_lst_phn_email_pdt' | translate }}"
+        aria-label="leads"
         matInput
         formControlName="customer"
         [matAutocomplete]="lead" />

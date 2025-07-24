@@ -346,6 +346,8 @@ export class QuoteMngquoteComponent implements OnInit, OnDestroy {
       guaranteedCapital: Number(quoteBuyData.guaranteedCapital),
     };
 
+    console.log("quoteBuyData ===>>", quoteBuyData);
+
     if (this.handleBuyClickCondition(conditionData)) {
       this.onConclude(quoteBuyData.quoteID);
     } else {
