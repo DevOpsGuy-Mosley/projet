@@ -34,6 +34,7 @@ import {
 } from "&app/@shares/constants/policies";
 import { handlerPolicyDetailsFormat } from "&app/@core/utils/handler-policy-details-format";
 import { MatDialog } from "@angular/material/dialog";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 
 @Component({
   selector: "app-policy-mngpolicy",
@@ -161,6 +162,7 @@ export class PolicyMngpolicyComponent implements OnInit {
     private formBuilder: FormBuilder,
     private userService: UserService,
     private datepipe: DatePipe,
+    private basicLoaderService: BasicLoaderService,
   ) {
     this.myFormCustomerSrch = this.formBuilder.group({
       searchFormControl: new FormControl(""),
@@ -175,12 +177,14 @@ export class PolicyMngpolicyComponent implements OnInit {
   }
 
   getAgentPolicy() {
+    this.basicLoaderService.handleBundleLoading(true);
     this.agentpoliciesservice
       .getAgentPolicy(this.getagentPolicyReq)
       .subscribe((data) => {
         if (data) {
           if (data) {
             this.handlerPolicyDetailsFormats(data);
+            this.basicLoaderService.handleBundleLoading(false);
           }
         }
       });
