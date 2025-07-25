@@ -29,7 +29,7 @@ export const MOLO_MOLO_QUOTE_OPTIONS = [
 ];
 
 export const PAYMENT_FREQUENCY = [
-  // { label: "WEEKLY", value: "WEEKLY", type: 0 },
+  { label: "WEEKLY", value: "WEEKLY", type: 0 },
   { label: "MONTHLY", value: "MONTHLY", type: 1 },
   { label: "QUARTERLYs", value: "QUARTERLY", type: 3 },
   { label: "SEMI_ANNUAL", value: "BIANNUAL", type: 6 },

@@ -314,11 +314,12 @@ export interface SubscriptionData {
   insuredFirstName: string;
   insuredLastName: string;
   insuredPhone: string;
+  customerEmail: string;
   typeBeneficiaire: BeneficiaireType;
   sign: string;
   beneficiaries: SubscriptionBeneficiaryData[];
   payment: SubscriptionPaymentData;
-  insured: MoloMoloInsuredFormsData;
+  insured?: MoloMoloInsuredFormsData;
 }
 
 export interface MoloMoloSaveBeforePaymentDto {

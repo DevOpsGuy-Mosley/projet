@@ -4,8 +4,10 @@ import {
   BeneficiaryFormsContentData,
   BeneficiaryFormsData,
   MoloMoloOption,
+  MoloMoloOptionKey,
   MoloMoloQuoteData,
   MoloPaymentFormsData,
+  PeriodicityLifeKey,
   SubscriptionBeneficiaryData,
   SubscriptionData,
   SubscriptionMoloMoloForms,
@@ -141,7 +143,7 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
   }
 
   quotationOptions(value: number) {
-    const periodicityMap: Record<string, string> = {
+    const periodicityMap: Record<string, MoloMoloOptionKey> = {
       [0]: "Standard",
       [1]: "Medium",
       [2]: "VIP",
@@ -152,7 +154,7 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
   }
 
   formatPeriodicity(value: string): string {
-    const periodicityMap: Record<string, string> = {
+    const periodicityMap: Record<string, PeriodicityLifeKey> = {
       [0]: "WEEKLY",
       [1]: "MONTHLY",
       [2]: "QUARTERLY",
@@ -211,9 +213,7 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
         .setquoteID(quotesQuoteData?.quoteID?.toString())
         .setBuypolicyDocuments(this.buypolicyDocuments)
         .setSaveQuoteReqObj(quotesQuoteData)
-        .setinputMoloMoloSubscription(
-          inputMoloMoloSubscription as unknown as SubscriptionData,
-        )
+        .setinputMoloMoloSubscription(inputMoloMoloSubscription)
         .build();
 
     this.quoteBuyServiceService.sycapayPaymentValueFrmForms =
@@ -318,7 +318,7 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
     formData: any,
     beneficiaries: SubscriptionBeneficiaryData[],
     payment: any,
-  ) {
+  ): SubscriptionData {
     // Filter out beneficiaries with any empty string value
     const validBeneficiaries = beneficiaries.every(
       (obj) => !Object.values(obj).some((value) => value === ""),
@@ -334,16 +334,21 @@ export class MoloMoloPaymentFormsComponent implements OnInit, OnChanges {
     const molomoloInsuredForms = this.subscriptionMoloMoloForms
       .get("moloMoloInsuredForms")
       ?.getRawValue();
+    const emailExistForm = this.subscriptionMoloMoloForms
+      ?.get("emailExistForm")
+      ?.getRawValue();
+
     return {
       subscriptionType: "AGENT",
       representativeAgentCode: this.agentProfile.codedp,
-      option,
-      periodicite: periodicity,
+      option: option as MoloMoloOptionKey,
+      periodicite: periodicity as PeriodicityLifeKey,
       dateEffet: this.viewQuotesQuoteData?.effectiveDate,
       contributionAmount: this.viewQuotesQuoteData?.deathPremium,
       insuredFirstName: molomoloInsuredForms.firstname,
       insuredLastName: molomoloInsuredForms.lastname,
       insuredPhone: molomoloInsuredForms.phone,
+      customerEmail: emailExistForm.email,
       typeBeneficiaire: formData.beneficiaryForms.beneficiaryType,
       sign: formData.sommaryForms.sign,
       beneficiaries: validBeneficiaries,

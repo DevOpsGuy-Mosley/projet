@@ -167,6 +167,7 @@
   }
   .btndisabled {
     background: var(--Primary-Sanlam-Blue, #c1d0db) !important;
+    color: #ffffff !important;
   }
 
   @media (max-width: 600px) {
@@ -271,5 +272,6 @@
   }
   .btndisabled {
     background: var(--Primary-Sanlam-Blue, #97b8b8) !important;
+    color: #ffffff !important;
   }
 }
