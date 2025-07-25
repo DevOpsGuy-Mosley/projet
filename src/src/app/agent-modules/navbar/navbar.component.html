@@ -131,7 +131,7 @@
           <a
             (click)="onMenuClecked()"
             mat-list-item
-            [routerLink]="pathChapChap.realise"
+            [routerLink]="pathChapChap.motorcycle"
             routerLinkActive="list-item-active"
             class="list-item-child">
             {{ "Souscriptions_chap_chap" | translate }}
@@ -204,17 +204,25 @@
                   src="assets\images\menu_payment.svg"
                   alt="payment"
                   style="margin-right: 15px" />
-                {{ "Souscriptions_chap_chap" | translate }}
+                {{ "Chap Chap" | translate }}
               </a>
             </mat-panel-title>
           </mat-expansion-panel-header>
           <a
             (click)="onMenuClecked()"
             mat-list-item
-            [routerLink]="pathChapChap.realise"
+            [routerLink]="pathChapChap.motorcycle"
             routerLinkActive="list-item-active"
             class="list-item-child">
-            {{ "chap_chap_create_souscription" | translate }}
+            {{ "chap_chap_assurance_moto" | translate }}
+          </a>
+          <a
+            (click)="onMenuClecked()"
+            mat-list-item
+            [routerLink]="pathChapChap.auto"
+            routerLinkActive="list-item-active"
+            class="list-item-child">
+            {{ "chap_chap_assurance_auto" | translate }}
           </a>
           <a
             (click)="onMenuClecked()"
@@ -222,7 +230,7 @@
             [routerLink]="pathChapChap.contracts"
             routerLinkActive="list-item-active"
             class="list-item-child">
-            {{ "ChapChapContracts" | translate }}
+            {{ "chap_chap_contracts" | translate }}
           </a>
         </mat-expansion-panel>
       </mat-accordion>

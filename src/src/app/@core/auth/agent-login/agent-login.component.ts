@@ -142,7 +142,7 @@ export class AgentLoginComponent implements OnInit {
     ) {
       this.router.navigate(["/Mandataire/Leads"]);
     } else if (role === Role.CHAP_CHAP) {
-      this.router.navigate(["/Payment/ChapChap"]);
+      this.router.navigate(["/AgentSales"]);
     }
   }
   translateErrorsMessage(value: string) {

@@ -19,7 +19,6 @@ import { MatStepperModule } from "@angular/material/stepper";
 import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
 import { HttpClientTestingModule } from "@angular/common/http/testing";
 import { DatePipe } from "@angular/common";
-import { RouterTestingModule } from "@angular/router/testing";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatDividerModule } from "@angular/material/divider";
 import { MatFormFieldModule } from "@angular/material/form-field";
@@ -84,7 +83,7 @@ describe("ChapChapPaymentComponent", () => {
         BrowserAnimationsModule,
         HttpClientTestingModule,
         MatStepperModule,
-        RouterTestingModule,
+
         MatSelectModule,
         MatCheckboxModule,
         MatDividerModule,

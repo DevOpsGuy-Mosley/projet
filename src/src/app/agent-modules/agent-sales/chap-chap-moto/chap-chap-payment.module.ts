@@ -21,10 +21,8 @@ import { MatChipsModule } from "@angular/material/chips";
 import { CdkAccordionModule } from "@angular/cdk/accordion";
 import { SharedModule } from "&app/@shares/share.module";
 import { MessageService } from "primeng/api";
-import { CheckedValableAcountModaleComponent } from "./checked-valable-acount-modale/checked-valable-acount-modale.component";
-import { ChapChapContractsComponent } from "./chap-chap-contracts/chap-chap-contracts.component";
-import { MatTableModule } from "@angular/material/table";
-import { TableModule } from "primeng/table";
+import { CheckedValableAcountModaleComponent } from "../checked-valable-acount-modale/checked-valable-acount-modale.component";
+
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { MatSelectModule } from "@angular/material/select";
 
@@ -34,7 +32,6 @@ import { MatSelectModule } from "@angular/material/select";
     SubscriptionFormsContentComponent,
     PaymentFormsContentComponent,
     CheckedValableAcountModaleComponent,
-    ChapChapContractsComponent,
   ],
   imports: [
     CommonModule,
@@ -50,17 +47,9 @@ import { MatSelectModule } from "@angular/material/select";
     CdkAccordionModule,
     MatDialogModule,
     HttpClientModule,
-    TableModule,
-    MatTableModule,
+
     MatSelectModule,
     SharedModule,
-    TranslateModule.forChild({
-      loader: {
-        provide: TranslateLoader,
-        useFactory: HttpLoaderFactory,
-        deps: [HttpClient],
-      },
-    }),
     TranslateModule.forRoot({
       loader: {
         provide: TranslateLoader,
