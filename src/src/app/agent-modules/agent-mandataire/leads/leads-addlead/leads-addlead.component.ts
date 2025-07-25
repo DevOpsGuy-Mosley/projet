@@ -207,6 +207,7 @@ export class LeadsAddleadComponent implements OnInit {
       this.datepipe.transform(this.leadAddForm.value.datedob, "yyyy-MM-dd") ??
       "";
     this.CustomerService.setDob(dob);
+    console.log("this.addleadInfo.emailID", this.addleadInfo.emailID);
 
     if (this.addleadInfo.emailID !== "") {
       this.checkCustomerEmailValidators(this.addleadInfo.emailID);
