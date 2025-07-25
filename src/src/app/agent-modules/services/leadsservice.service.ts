@@ -16,7 +16,7 @@ import {
   leadValidateOtpresp,
 } from "../models/LeadsDS";
 import { ApiService } from "&app/@core/services/api.service";
-import { BehaviorSubject, Observable, map, tap } from "rxjs";
+import { BehaviorSubject, Observable, catchError, map, tap } from "rxjs";
 import { formatToStandartDate } from "&app/@core/utils/format-date";
 import { DatePipe } from "@angular/common";
 
@@ -81,10 +81,23 @@ export class LeadsserviceService {
     );
   }
 
-  AddLeads(vlue: AddleadInfo) {
-    const urls = environment.serverUrl + "api/customer/AddLead";
-    const response = this.http.post<AddleadResp>(urls, vlue);
-    return response;
+  addLeads(addleadInfo: AddleadInfo) {
+    return this.apiService
+      ._post<
+        AddleadInfo,
+        AddleadResp
+      >(`${this.customerEndpoint}/AddLead`, addleadInfo)
+      .pipe(
+        map((response) => {
+          console.error("AddLead response", response);
+          return response;
+        }),
+        tap((addleadResp) => this.setLeadsData(addleadResp)),
+        catchError((error) => {
+          console.error("AddLead failed catchError", error);
+          return error; // Properly wrap the error in an observable
+        }),
+      );
   }
 
   UpdateLeads(vlue: AddleadInfo) {
