@@ -1099,6 +1099,7 @@
   "email_required": "L'e-mail est obligatoire",
   "email_in_use": "Cet email existe déjà sur un autre compte",
   "customer_create_email_exist": "Impossible de créer ce client : cet email est déjà utilisé par un autre client.",
+  "lead_create_email_exist": "Impossible de créer ce prospect : cet email est déjà utilisé par un autre prospect.",
   "phone_number_warning": "Veuillez saisir le numéro téléphone à 10 chiffres",
   "allow_only_number_warning": "Veuillez saisir que des  chiffres ici",
   "form_gender_warning": "Veuillez sélectionner le sexe",

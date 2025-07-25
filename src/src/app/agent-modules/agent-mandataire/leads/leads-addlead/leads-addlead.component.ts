@@ -5,12 +5,11 @@ import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { MARITAL_STATUS } from "&app/agent-modules/constants";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { ProductsService } from "&app/agent-modules/services/products.service";
-import { Subject, takeUntil } from "rxjs";
+import { debounceTime, Subject, takeUntil } from "rxjs";
 import { customerStatus } from "&app/@core/utils/status";
 import { Status } from "&app/@shares";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { IndividualConfig, ToastrService } from "ngx-toastr";
-// import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
 import { filterProducts } from "&app/@core/utils/filter-products";
 import { getDateFormatString } from "&app/@core/utils/format-date";
 import { AddleadInfo, AddleadResp } from "&app/agent-modules/models";
@@ -19,6 +18,8 @@ import { LeadsserviceService } from "&app/agent-modules/services/leadsservice.se
 import { MatDialogRef } from "@angular/material/dialog";
 import { PATH_LEAD } from "&app/@core/utils";
 import { Router } from "@angular/router";
+import { CommonToasterService } from "&app/@core/services/toaster/common-toaster.service";
+import { HttpErrorResponse } from "@angular/common/http";
 
 @Component({
   selector: "app-leads-addlead",
@@ -81,10 +82,10 @@ export class LeadsAddleadComponent implements OnInit {
     public validateDateOfBirthService: ValidateDateOfBirthService,
     private productsService: ProductsService,
     private toastr: ToastrService,
-    // private emailValidatorsService: EmailValidatorsService,
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
     private router: Router,
+    private commonToasterService: CommonToasterService,
   ) {
     this.handleLeadAddForm();
     this.dateAdapter.setLocale("en-GB");
@@ -94,6 +95,21 @@ export class LeadsAddleadComponent implements OnInit {
     this.getProducts();
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
+    this.handledFormChange();
+  }
+
+  handledFormChange() {
+    const emailControl = this.leadAddForm.get("txtmail");
+
+    emailControl.valueChanges.pipe(debounceTime(300)).subscribe((value) => {
+      if (value !== "") {
+        emailControl.setValidators([Validators.required, Validators.email]);
+      } else {
+        emailControl.clearValidators();
+      }
+
+      emailControl.updateValueAndValidity({ onlySelf: true });
+    });
   }
 
   handleStatusTrackBy: TrackByFunction<{ label: string; value: string }> = (
@@ -191,31 +207,67 @@ export class LeadsAddleadComponent implements OnInit {
       this.datepipe.transform(this.leadAddForm.value.datedob, "yyyy-MM-dd") ??
       "";
     this.CustomerService.setDob(dob);
+    console.log("this.addleadInfo.emailID", this.addleadInfo.emailID);
 
-    this.leadsservice.AddLeads(this.addleadInfo).subscribe({
-      next: async (data) => {
+    if (this.addleadInfo.emailID !== "") {
+      this.checkCustomerEmailValidators(this.addleadInfo.emailID);
+    } else {
+      this.addleadInfo.emailID = `${this.leadAddForm.value.txtPhoneNo}@noreplySACI.com`;
+      this.handleCreateLeads();
+    }
+  }
+
+  checkCustomerEmailValidators(email: string): void {
+    this.leadsservice.uniqueEmailValidators(email).subscribe({
+      next: () => {
+        this.isSubmitedLoading = false;
+        this.handleCreateLeads();
+      },
+      error: () => {
+        this.isSubmitedLoading = false;
+        this.handleclaimRequestErrors();
+      },
+    });
+  }
+
+  handleclaimRequestErrors() {
+    this.commonToasterService.showToast({
+      messageKey: "lead_create_email_exist",
+      title: "Information ! ",
+      type: "warning",
+    });
+  }
+
+  handleCreateLeads() {
+    this.leadsservice.addLeads(this.addleadInfo).subscribe({
+      next: (data: any) => {
         this.addleadResp = data;
         this.isSubmitedLoading = false;
+
         if (this.addleadResp.apistatus) {
           this.leadsservice.setLeadsData(this.addleadResp);
           this.onCancel();
         }
       },
-      error: (error: { errorrMessage: string; status: number }) => {
+      error: (error: HttpErrorResponse) => {
         this.isSubmitedLoading = false;
+        console.error("AddLeads error", error);
+
+        const errorMessage = error?.error?.message || "Unknown error occurred";
+
         if (error.status === 404) {
           const timeIc = {
             timeOut: 5000,
             closeButton: true,
           } as IndividualConfig;
+
           this.toastr.show(
-            error.errorrMessage,
+            errorMessage,
             `Erreur: ${error.status}`,
             timeIc,
             "toast-warning",
           );
         }
-        this.isSubmitedLoading = false;
       },
     });
   }

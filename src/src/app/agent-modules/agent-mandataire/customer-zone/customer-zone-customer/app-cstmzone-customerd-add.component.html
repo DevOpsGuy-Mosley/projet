@@ -132,7 +132,8 @@
             matInput
             placeholder="type here"
             type="email"
-            formControlName="email" />
+            formControlName="email"
+            required />
           <mat-error *ngIf="emailErrors">
             {{ emailErrors | translate }}
           </mat-error>

@@ -9,7 +9,7 @@ import { CountryModel } from "&app/agent-modules/models/country.model";
 import { ProductsItem } from "&app/agent-modules/models/products.model";
 import { CountriesService } from "&app/agent-modules/services/countries.service";
 import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
-// import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
+import { EmailValidatorsService } from "&app/agent-modules/services/email-validators.service";
 import { ProductsService } from "&app/agent-modules/services/products.service";
 import { DatePipe } from "@angular/common";
 import {
@@ -58,7 +58,7 @@ export class CustomerZoneCustomerAddComponent
     private countriesService: CountriesService,
     private customerService: CustomerServiceService,
     public validateDateOfBirthService: ValidateDateOfBirthService,
-    // private emailValidatorsService: EmailValidatorsService,
+    private emailValidatorsService: EmailValidatorsService,
     private customerServiceService: CustomerServiceService,
     private commonToasterService: CommonToasterService,
 
@@ -233,15 +233,15 @@ export class CustomerZoneCustomerAddComponent
       ],
       email: [
         "",
-        // {
-        //   validators: [Validators.required, Validators.email],
-        //   asyncValidators: [
-        //     this.emailValidatorsService.customerEmailValidators.bind(
-        //       this.emailValidatorsService,
-        //     ),
-        //   ],
-        //   updateOn: "blur",
-        // },
+        {
+          validators: [Validators.required, Validators.email],
+          asyncValidators: [
+            this.emailValidatorsService.customerEmailValidators.bind(
+              this.emailValidatorsService,
+            ),
+          ],
+          updateOn: "blur",
+        },
       ],
       matrimonialstatus: ["", Validators.required],
       idCardType: ["", Validators.required],
