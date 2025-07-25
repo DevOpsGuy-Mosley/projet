@@ -1723,5 +1723,6 @@
   "recommended": "recommandé",
   "vehicle_payload": "Charge utile (en tonnes)",
   "charge_utile_warning_message": "La charge utile maximale autorisée est de 7,5 tonnes.",
-  "annual_premium_from": "Prime annuelle à partir de"
+  "annual_premium_from": "Prime annuelle à partir de",
+  "firstname_lastname__email_placeholder": "Récherchez par: Nom/Prénom/Email"
 }
