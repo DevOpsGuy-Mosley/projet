@@ -123,8 +123,11 @@ export class PaymentProcessModalesComponent implements OnInit {
     this.getChapChapContratNumber.subscriptionProductType = Number(productType);
 
     this.checkChapChapPaymentData.subscriptionProductType = Number(productType);
+
     this.paymentNumber = paymentNumber;
     if (this.data.paymentmethodeData) {
+      const { isOrange, isWave, isMoov, isMtn } = this.data.paymentmethodeData;
+      this.isOrange = isOrange;
       this.isWave = isWave;
       this.isMoov = isMoov;
       this.isMtn = isMtn;
@@ -172,7 +175,6 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   onStartOrangePayment(data: { otp: string }) {
     this.otpOrange = data;
-    console.log("OTP received:", this.otpOrange);
     this.startMobilePayment();
     this.isStartOrangePayment = true;
   }
@@ -197,7 +199,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     }
 
     if (this.isOrange) {
-      this.startPaymentData.otp = this.otpOrange?.otp as unknown as number;
+      this.startPaymentData.otp = Number(this.otpOrange?.otp);
     }
   }
 

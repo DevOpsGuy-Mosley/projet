@@ -35,6 +35,7 @@ import {
 import { handlerPolicyDetailsFormat } from "&app/@core/utils/handler-policy-details-format";
 import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { Observable } from "rxjs";
 
 @Component({
   selector: "app-policy-mngpolicy",
@@ -176,18 +177,10 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.getAgentPolicy();
   }
 
-  getAgentPolicy() {
-    this.basicLoaderService.handleBundleLoading(true);
-    this.agentpoliciesservice
-      .getAgentPolicy(this.getagentPolicyReq)
-      .subscribe((data) => {
-        if (data) {
-          if (data) {
-            this.handlerPolicyDetailsFormats(data);
-            this.basicLoaderService.handleBundleLoading(false);
-          }
-        }
-      });
+  getAgentPolicy(): void {
+    this.fetchAgentPolicy(() =>
+      this.agentpoliciesservice.getAgentPolicy(this.getagentPolicyReq),
+    );
   }
 
   getAgentPolicyByStore(): void {

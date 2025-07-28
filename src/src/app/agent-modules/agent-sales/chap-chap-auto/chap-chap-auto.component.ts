@@ -11,7 +11,6 @@ import { TranslateModule, TranslateService } from "@ngx-translate/core";
 import {
   AutoChapChapAssistance,
   AutoChapChapCotationResp,
-  AutoChapChapFormulas,
   AutoSubscriptionSteperForms,
   ChapChapAutoType,
 } from "../models/chap-chap-auto.modules";
@@ -138,59 +137,6 @@ export class ChapChapAutoComponent {
       }),
       paymentForms: this.fb.group({
         autoChapChapAssistance: [this.autoChapChapAssistance],
-        paymentTelephoneNumber: [
-          "",
-          [
-            Validators.required,
-            Validators.pattern("^[0-9]*$"),
-            Validators.minLength(10),
-            Validators.maxLength(10),
-          ],
-        ],
-        paymentMethod: ["", Validators.required],
-        conditionsTermsAccepted: [false, Validators.required],
-        exactInformationAccepted: [false, Validators.required],
-        numberSeats: [0, Validators.required],
-        dateFirstCirculation: [new Date(), Validators.required],
-        toitPanoramique: [false, Validators.required],
-        protectionGPS: [false, Validators.required],
-        registrationNo: [
-          "",
-          [
-            Validators.required,
-            Validators.pattern(
-              /^([A-Z]{2}-\d{4}-[A-Z]{2}|\d{4}[A-Z]{2}\d{2})$/,
-            ),
-          ],
-        ],
-        autoChapChapType: [ChapChapAutoType.CAT401, Validators.required],
-        newValue: ["", [Validators.required, nonZeroAmountValidator()]],
-        marketValue: ["", [Validators.required, nonZeroAmountValidator()]],
-        marke: ["", Validators.required],
-        model: ["", Validators.required],
-        chargeUtile: [""],
-        tracteurRoutier: [false],
-        remorqueAssocie: [false],
-      }),
-
-      ownerInformationForm: this.fb.group({
-        firstname: ["", Validators.required],
-        lastname: ["", Validators.required],
-        profession: [Profession.DEFAULT, Validators.required],
-        ownerContact: [
-          "",
-          [
-            Validators.required,
-            Validators.pattern("^[0-9]*$"),
-            Validators.minLength(10),
-            Validators.maxLength(10),
-          ],
-        ],
-        contractDuration: [PERIODICITY.DEFAULT, Validators.required],
-        effectiveDate: [new Date(), Validators.required],
-      }),
-      paymentForms: this.fb.group({
-        autoChapChapAssistance: [null],
         paymentTelephoneNumber: [
           "",
           [
