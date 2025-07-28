@@ -22,7 +22,7 @@ export class CommonToasterService {
 
     this.toastr.show(
       this.handleMessage(toast.messageKey),
-      toast.title,
+      this.handleMessage(toast.title),
       timeIc,
       "toast-" + toast.type,
     );
