@@ -1,4 +1,4 @@
-<div class="payment-by-orange-process-body">
+<div class="payment-by-orange-process-body p-4">
   <div class="otp-content" *ngIf="isAcceptOrangePayment">
     <h5 clas="orange-paiement-header">
       {{ "orange_paiement_header" | translate }}
@@ -15,7 +15,7 @@
           <input
             matInput
             class="color"
-            type="number"
+            type="text"
             id="otp"
             name="otp"
             ngModel
