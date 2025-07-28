@@ -20,13 +20,11 @@ export class PaymentByOrangeProcessComponent implements OnChanges {
   @Input() invalidOTP: boolean;
   isInvalidOTP = false;
   iscurrentSubmited = false;
-
   isAcceptOrangePayment = false;
 
   ngOnChanges(changes: SimpleChanges): void {
     this.iscurrentSubmited = changes.isSubmited?.currentValue;
     this.isInvalidOTP = changes.invalidOTP?.currentValue;
-    console.log("changes.isSubmited", changes.isSubmited);
   }
 
   onAcceptOrangePayment() {

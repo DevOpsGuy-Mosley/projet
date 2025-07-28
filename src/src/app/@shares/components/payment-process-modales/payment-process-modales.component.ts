@@ -175,6 +175,7 @@ export class PaymentProcessModalesComponent implements OnInit {
 
   onStartOrangePayment(data: { otp: string }) {
     this.otpOrange = data;
+    console.log("OTP received:", this.otpOrange);
     this.startMobilePayment();
     this.isStartOrangePayment = true;
   }
@@ -199,7 +200,7 @@ export class PaymentProcessModalesComponent implements OnInit {
     }
 
     if (this.isOrange) {
-      this.startPaymentData.otp = Number(this.otpOrange?.otp);
+      this.startPaymentData.otp = this.otpOrange?.otp as unknown as number;
     }
   }
 
