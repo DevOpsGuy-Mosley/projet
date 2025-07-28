@@ -207,7 +207,6 @@ export class LeadsAddleadComponent implements OnInit {
       this.datepipe.transform(this.leadAddForm.value.datedob, "yyyy-MM-dd") ??
       "";
     this.CustomerService.setDob(dob);
-    console.log("this.addleadInfo.emailID", this.addleadInfo.emailID);
 
     if (this.addleadInfo.emailID !== "") {
       this.checkCustomerEmailValidators(this.addleadInfo.emailID);
@@ -225,15 +224,20 @@ export class LeadsAddleadComponent implements OnInit {
       },
       error: () => {
         this.isSubmitedLoading = false;
-        this.handleclaimRequestErrors();
+        if (!this.leadAddForm.value.txtmail) {
+          this.handleclaimRequestErrors(
+            "lead_create_email_exist",
+            "Information ! ",
+          );
+        }
       },
     });
   }
 
-  handleclaimRequestErrors() {
+  handleclaimRequestErrors(messageKey: string, title: string): void {
     this.commonToasterService.showToast({
-      messageKey: "lead_create_email_exist",
-      title: "Information ! ",
+      messageKey: messageKey,
+      title: title,
       type: "warning",
     });
   }
@@ -252,10 +256,13 @@ export class LeadsAddleadComponent implements OnInit {
       error: (error: HttpErrorResponse) => {
         this.isSubmitedLoading = false;
         console.error("AddLeads error", error);
-
+        this.handleclaimRequestErrors(
+          "lead_create_phone_no_exist",
+          "errors_lead_create_phone_no_exist_title",
+        );
         const errorMessage = error?.error?.message || "Unknown error occurred";
 
-        if (error.status === 404) {
+        if (error?.status === 404) {
           const timeIc = {
             timeOut: 5000,
             closeButton: true,

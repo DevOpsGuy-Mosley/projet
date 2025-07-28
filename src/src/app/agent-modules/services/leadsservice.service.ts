@@ -89,12 +89,10 @@ export class LeadsserviceService {
       >(`${this.customerEndpoint}/AddLead`, addleadInfo)
       .pipe(
         map((response) => {
-          console.error("AddLead response", response);
           return response;
         }),
         tap((addleadResp) => this.setLeadsData(addleadResp)),
         catchError((error) => {
-          console.error("AddLead failed catchError", error);
           return error; // Properly wrap the error in an observable
         }),
       );
