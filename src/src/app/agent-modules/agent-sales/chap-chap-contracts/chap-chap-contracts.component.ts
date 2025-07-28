@@ -104,34 +104,6 @@ export class ChapChapContractsComponent implements OnInit {
     this.filterPoliciesDetails();
   }
 
-<<<<<<< HEAD:src/src/app/agent-modules/chap-chap-payment/chap-chap-contracts/chap-chap-contracts.component.ts
-  handlePoliciesToTableData(policyDetails: PolicyDetails) {
-    const status =
-      policyDetails.policyStatus.label === PolicyStatusEnum.ACTIF
-        ? "act"
-        : policyDetails.policyStatus.label === PolicyStatusEnum.UNDERWRITTEN
-          ? "mature"
-          : PolicyStatusEnum.RENEWALS
-            ? "renew"
-            : "";
-    const newData = {
-      id: policyDetails.id ?? 0,
-      contractNumber: policyDetails.contractNumber ?? "",
-      dateOfEffect: (policyDetails.dateEndEffect as string) ?? "",
-      dateEndEffect: (policyDetails.dateOfEffect as string) ?? "",
-      idDiapazon: policyDetails.customer.idDiapazon,
-      nonLifeProduct: policyDetails.nonLifeProduct,
-      productModelCode: policyDetails.productModel.code,
-      status: status,
-      expiration: (policyDetails.expiration as string) ?? "",
-      productModel: policyDetails.productModel.label ?? "",
-      fullname: `${policyDetails.customer.firstname}  ${policyDetails.customer.lastname}`,
-      firstname: policyDetails.customer.firstname ?? "",
-      lastname: policyDetails.customer.lastname ?? "",
-      birthdate: (policyDetails.customer.birthdate as string) ?? "",
-      phone: policyDetails.customer.phone ?? "",
-      email: policyDetails.customer.email ?? "",
-=======
   private setPolicyDetailsTable(tableData: any): void {
     this.policyDetailsToTable = tableData;
   }
@@ -170,7 +142,6 @@ export class ChapChapContractsComponent implements OnInit {
       [PolicyStatusEnum.ACTIF]: "act",
       [PolicyStatusEnum.UNDERWRITTEN]: "mature",
       [PolicyStatusEnum.RENEWALS]: "renew",
->>>>>>> bf4e2400 (feat(config): restructuring chap-chap architecture):src/src/app/agent-modules/agent-sales/chap-chap-contracts/chap-chap-contracts.component.ts
     };
 
     const status = statusMap[policyStatus.label as PolicyStatusEnum] ?? "";
@@ -218,16 +189,6 @@ export class ChapChapContractsComponent implements OnInit {
     this.handleCardsData();
   }
 
-<<<<<<< HEAD:src/src/app/agent-modules/chap-chap-payment/chap-chap-contracts/chap-chap-contracts.component.ts
-  handleCardsData() {
-    this.cardsData.forEach((value) => {
-      if (value.type === PolicyStatusEnum.ACTIF) {
-        value.value = this.activecount;
-      } else if (value.type === PolicyStatusEnum.RENEWALS) {
-        value.value = this.renewalcount;
-      } else if (value.type === PolicyStatusEnum.UNDERWRITTEN) {
-        value.value = this.maturecount;
-=======
   handleCardsData(): void {
     this.cardsData.forEach((card) => {
       switch (card.type) {
@@ -240,7 +201,6 @@ export class ChapChapContractsComponent implements OnInit {
         case PolicyStatusEnum.UNDERWRITTEN:
           card.value = this.maturecount;
           break;
->>>>>>> bf4e2400 (feat(config): restructuring chap-chap architecture):src/src/app/agent-modules/agent-sales/chap-chap-contracts/chap-chap-contracts.component.ts
       }
     });
   }
