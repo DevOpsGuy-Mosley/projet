@@ -1,4 +1,4 @@
-<div class="chap-chap-auto mt-4 redesign">
+<div class="chap-chap-auto mt-3 redesign">
   <mat-horizontal-stepper
     class="mat-horizontal-stepper stepper-refronte agent-stepper-container"
     id="horizontal-stepper"
@@ -41,7 +41,7 @@
         id="quote-save-stepper"
         formGroupName="ownerInformationForm"
         [stepControl]="subscriptionChapChapForms.get('ownerInformationForm')!">
-        <h6 class="state-label mb-5">{{ "step" | translate }} 2/3</h6>
+        <h6 class="state-label mb-4">{{ "step" | translate }} 2/3</h6>
         <app-owner-information-form
           (handleAfterCalculate)="handleAfterCalculate($event)"
           [isPrivateCar]="isPrivateCar"
@@ -53,7 +53,7 @@
         id="quote-save-stepper"
         formGroupName="paymentForms"
         [stepControl]="subscriptionChapChapForms.get('paymentForms')!">
-        <h6 class="state-label mb-5">{{ "step" | translate }} 3/3</h6>
+        <h6 class="state-label mb-4">{{ "step" | translate }} 3/3</h6>
         <app-auto-chap-chap-payment-forms
           [subscriptionChapChapForms]="
             subscriptionChapChapForms

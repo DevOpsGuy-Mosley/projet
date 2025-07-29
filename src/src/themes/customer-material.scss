@@ -730,6 +730,8 @@ input::-webkit-inner-spin-button {
     display: flex;
     align-items: center;
     height: 1px !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
   }
 
   .mat-step-icon {
@@ -763,6 +765,7 @@ input::-webkit-inner-spin-button {
     background-color: #ffff;
     width: 100%;
     margin-bottom: 24px;
+    border-radius: 8px !important;
   }
 }
 
