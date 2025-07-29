@@ -51,30 +51,6 @@
       </mat-step>
       <mat-step
         id="quote-save-stepper"
-        formGroupName="ownerInformationForm"
-        [stepControl]="subscriptionChapChapForms.get('ownerInformationForm')!">
-        <h6 class="state-label mb-5">{{ "step" | translate }} 2/3</h6>
-        <app-owner-information-form
-          (handleAfterCalculate)="handleAfterCalculate($event)"
-          [isPrivateCar]="isPrivateCar"
-          [subscriptionChapChapForms]="
-            subscriptionChapChapForms
-          "></app-owner-information-form>
-      </mat-step>
-      <mat-step
-        id="quote-save-stepper"
-        formGroupName="ownerInformationForm"
-        [stepControl]="subscriptionChapChapForms.get('ownerInformationForm')!">
-        <h6 class="state-label mb-5">{{ "step" | translate }} 2/3</h6>
-        <app-owner-information-form
-          (handleAfterCalculate)="handleAfterCalculate($event)"
-          [isPrivateCar]="isPrivateCar"
-          [subscriptionChapChapForms]="
-            subscriptionChapChapForms
-          "></app-owner-information-form>
-      </mat-step>
-      <mat-step
-        id="quote-save-stepper"
         formGroupName="paymentForms"
         [stepControl]="subscriptionChapChapForms.get('paymentForms')!">
         <h6 class="state-label mb-5">{{ "step" | translate }} 3/3</h6>

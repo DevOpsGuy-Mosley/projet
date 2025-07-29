@@ -154,6 +154,7 @@
         }
       </div>
     </div>
+
     <div class="form-group-container">
       <div
         class="row form-group-content m-0 flex-fill mt-4"
@@ -218,119 +219,6 @@
           <app-mobile-payment-method-views
             [isValideNumber]="!!paymentTelephoneNumberErrors"
             [isRetrocommissionNumberValid]="isRetrocommissionNumberValid"
-            [phoneNumber]="
-              this.subscriptionChapChapForms
-                ?.get('paymentForms')
-                ?.get('paymentTelephoneNumber').value
-            "
-            (paymentmethodeSelected)="
-              paymentmethodeSelected($event)
-            "></app-mobile-payment-method-views>
-        </div>
-
-        <div class="row m-0 flex-fill justify-content-start mt-5 button-group">
-          <div
-            class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
-            <button
-              mat-stroked-button
-              color="primary"
-              id="previousbtnview"
-              matStepperPrevious
-              class="p-4 previous-btn-view">
-              {{ "previs" | translate }}
-            </button>
-          </div>
-          <div
-            class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
-            <button
-              mat-flat-button
-              matStepperNext
-              [disabled]="isInvalidFroms()"
-              [ngClass]="{
-                btndisabled: isInvalidFroms(),
-              }"
-              color="primary"
-              (click)="onSubmitToBuy()"
-              class="new-btn-pay p-4">
-              {{ "btn_pay" | translate }}
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="payment-method-container mt-4" formGroupName="paymentForms">
-      <div
-        class="row header-container m-0 flex-fill"
-        style="background-color: transparent">
-        <h5 id="title" class="title my-4">
-          {{ "auto_chap_chap_garantees_title" | translate }}
-        </h5>
-      </div>
-    </div>
-    <div class="form-group-container">
-      <div
-        class="row form-group-content m-0 flex-fill mt-4"
-        formGroupName="paymentForms">
-        <h5 id="title" class="title">
-          {{ "information_be_provided" | translate }}
-        </h5>
-      </div>
-
-      <div class="section-gorup m-0 flex-fill">
-        <section
-          class="section row m-0 flex-fill"
-          style="background-color: transparent"
-          formGroupName="paymentForms">
-          <div class="checkbox-container col-sm-12 col-md-12 col-lg-6 mt-4">
-            <mat-checkbox
-              class="mat-checkbox col-12"
-              formControlName="exactInformationAccepted"
-              appearance="fill">
-              {{ "hv_prvd" | translate
-              }}<a (click)="linkCorrectInfo()"
-                ><u class="terms"> {{ "correct_info" | translate }}</u></a
-              >
-            </mat-checkbox>
-          </div>
-
-          <div class="checkbox-container col-sm-12 col-md-12 col-lg-6 mt-4">
-            <mat-checkbox
-              class="mat-checkbox col-12"
-              formControlName="conditionsTermsAccepted"
-              #checkaccept>
-              {{ "acpt_trms" | translate
-              }}<a (click)="linkTerms()"
-                ><u class="terms"> {{ "terms" | translate }}</u></a
-              >
-            </mat-checkbox>
-          </div>
-        </section>
-      </div>
-
-      <div class="payment-method-container mt-4" formGroupName="paymentForms">
-        <div
-          class="col-sm-12 col-md-12 col-lg-6 mt-4 d-flex flex-column form-group">
-          <mat-label class="label mb-2" for="paymentTelephoneNumber">{{
-            "payment_number" | translate
-          }}</mat-label>
-          <mat-form-field class="mat-form-field" appearance="outline">
-            <input
-              matInput
-              type="text"
-              placeholder="{{ 'type_here' | translate }}"
-              maxlength="10"
-              minlength="10"
-              formControlName="paymentTelephoneNumber" />
-            <mat-error *ngIf="paymentTelephoneNumberErrors">
-              {{ paymentTelephoneNumberErrors | translate }}
-            </mat-error>
-          </mat-form-field>
-        </div>
-
-        <div class="method-container mb-3">
-          <app-mobile-payment-method-views
-            [isValideNumber]="!!paymentTelephoneNumberErrors"
             [phoneNumber]="
               this.subscriptionChapChapForms
                 ?.get('paymentForms')
