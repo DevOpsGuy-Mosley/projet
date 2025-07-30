@@ -33,13 +33,9 @@ import {
 } from "@angular/core";
 import { AbstractControl, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
-import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
-import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
 import { CustomerInfos } from "&app/@shares";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
 import { CotationMotorcycleDto } from "&app/agent-modules/agent-sales/models/chap-chap.model";
-import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { MatDialog } from "@angular/material/dialog";
 import {
   removeFormControlValidators,
@@ -248,13 +244,10 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
     private datepipe: DatePipe,
     private QuoteCalcAutoService: NonlifeQuoteCalcAutoService,
     private dateAdapter: DateAdapter<Date>,
-    private customerServiceService: CustomerServiceService,
     private basicLoaderService: BasicLoaderService,
     public dialog: MatDialog,
     private _adapter: DateAdapter<any>,
-    private quoteServiceService: QuoteServiceService,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
-    private _dialogService: DialogService,
     private cdr: ChangeDetectorRef,
   ) {
     this.dateAdapter.setLocale("en-GB");
@@ -719,7 +712,12 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
       this.setEnergyDetails(autoSubscriptionForms);
       this.setLegalQuality(autoSubscriptionForms);
       this.setAdditionalDetails(autoSubscriptionForms);
-      this.checkCustomerEmailValidators();
+
+      if (this.quotationselection === "1") {
+        this.handleAutoQuoteCalc();
+      } else if (this.quotationselection === "2") {
+        this.handleMotorCycleQuoteCalc();
+      }
     }
   }
 
@@ -835,42 +833,6 @@ export class QuoteGetquoteAutoSubscriptionComponent implements AfterViewInit {
 
   private formatDate(date: Date, format: string): string {
     return this.datepipe.transform(date, format) || "";
-  }
-
-  checkCustomerEmailValidators() {
-    this.customerServiceService
-      .uniqueCustomerEmailValidators(this.customer?.emailID ?? "")
-      .subscribe((data) => {
-        if (data?.exists) {
-          if (this.quotationselection === "1") {
-            this.handleAutoQuoteCalc();
-          } else if (this.quotationselection === "2") {
-            this.handleMotorCycleQuoteCalc();
-          }
-        } else {
-          this.handledEditLeadToCustomerComponent();
-        }
-      });
-  }
-
-  handledEditLeadToCustomerComponent() {
-    const dialogRef = this._dialogService.showDialog(
-      EditLeadToCustomerComponent,
-      { email: this.customer.emailID },
-    );
-
-    dialogRef.afterClosed().subscribe((value) => {
-      if (value.isUpdateData) {
-        this.quoteServiceService.newSimulationEmail = value.email;
-        if (this.quotationselection === "1") {
-          this.handleAutoQuoteCalc(value?.email);
-        } else if (this.quotationselection === "2") {
-          this.handleMotorCycleQuoteCalc(value?.email);
-        }
-      } else {
-        this.isSubmitedLoading = false;
-      }
-    });
   }
 
   handleAutoQuoteCalc(email?: string) {

@@ -162,10 +162,20 @@ export class QuoteCreatingConditionsDialogComponent
     this.customerService
       .getCustomersByStore()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe(async (data) => {
-        this.customerList = data;
-        this.handleCustomerAutocompletion();
-        this.basicLoaderService.handleBundleLoading(false);
+      .subscribe({
+        next: async (data) => {
+          this.customerList = data;
+
+          console.log("Customer List: ", this.customerList);
+          this.handleCustomerAutocompletion();
+
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+        error: (err) => {
+          // Optionally log error
+          console.error("Failed to fetch customer list", err);
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
   }
 
