@@ -45,8 +45,6 @@ import {
   SaveQoutAuto,
 } from "&app/agent-modules/services/save-quote-builder.service";
 import { DatePipe } from "@angular/common";
-import { CustomerServiceService } from "&app/agent-modules/services/customer-service.service";
-import { EditLeadToCustomerComponent } from "../edit-lead-to-customer/edit-lead-to-customer.component";
 
 @Component({
   selector: "app-quote-getquote-auto-viewquote",
@@ -547,7 +545,6 @@ export class QuoteGetquoteAutoViewquoteComponent {
     private quoteServiceService: QuoteServiceService,
     private basicLoaderService: BasicLoaderService,
     public formateNumbeService: FormateNumbeService,
-    private customerServiceService: CustomerServiceService,
     private _dialogService: DialogService,
     private datepipe: DatePipe,
   ) {}
@@ -868,30 +865,8 @@ export class QuoteGetquoteAutoViewquoteComponent {
 
   saveQuote() {
     this.isSubmitedLoading = true;
-    this.checkCustomerEmailValidators();
-  }
-
-  checkCustomerEmailValidators() {
     const customerEmail = this.getCustomerEmail();
 
-    this.customerServiceService
-      .uniqueCustomerEmailValidators(this.customer?.emailID ?? "")
-      .subscribe({
-        next: (data) => {
-          if (data?.exists) {
-            this.saveQuoteByType(customerEmail);
-          } else {
-            this.handleEditLeadToCustomer(customerEmail);
-          }
-        },
-        error: () => {
-          this.isSubmitedLoading = false;
-          // Optionally show an error message to the user
-        },
-      });
-  }
-
-  private saveQuoteByType(customerEmail: string) {
     if (this.isAutoCalculate) {
       this.saveQuoteAutoData = this.prepareAutoQuotationRequest();
       this.handleQuotationSave(() =>
@@ -905,22 +880,6 @@ export class QuoteGetquoteAutoViewquoteComponent {
         ),
       );
     }
-  }
-
-  private handleEditLeadToCustomer(customerEmail: string) {
-    const dialogRef = this._dialogService.showDialog(
-      EditLeadToCustomerComponent,
-      { email: this.customer.emailID },
-    );
-
-    dialogRef.afterClosed().subscribe((value) => {
-      if (value?.isUpdateData) {
-        this.quoteServiceService.newSimulationEmail = value.email;
-        this.saveQuoteByType(customerEmail);
-      } else {
-        this.isSubmitedLoading = false;
-      }
-    });
   }
 
   private getCustomerEmail(): string {
