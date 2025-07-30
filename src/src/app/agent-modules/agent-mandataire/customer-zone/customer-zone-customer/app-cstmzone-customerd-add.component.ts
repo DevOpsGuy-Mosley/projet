@@ -23,7 +23,7 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { DateAdapter, MAT_DATE_LOCALE } from "@angular/material/core";
 import { Router } from "@angular/router";
 
-import { debounceTime, Subject, takeUntil } from "rxjs";
+import { Subject, takeUntil } from "rxjs";
 
 @Component({
   selector: "app-cstmzone-customerd-add",
@@ -67,7 +67,6 @@ export class CustomerZoneCustomerAddComponent
     private router: Router,
   ) {
     this.handleForm();
-    this.handledFormChange();
   }
   ngAfterViewInit() {
     this._locale = "fr";
@@ -82,20 +81,6 @@ export class CustomerZoneCustomerAddComponent
 
     this._locale = "fr";
     this._adapter.setLocale(this._locale);
-  }
-
-  handledFormChange() {
-    const emailControl = this.newCustomerForm.get("email");
-
-    emailControl.valueChanges.pipe(debounceTime(300)).subscribe((value) => {
-      if (value !== "") {
-        emailControl.setValidators([Validators.required, Validators.email]);
-      } else {
-        emailControl.clearValidators();
-      }
-
-      emailControl.updateValueAndValidity({ onlySelf: true });
-    });
   }
 
   getProducts() {
@@ -143,11 +128,7 @@ export class CustomerZoneCustomerAddComponent
 
     newCustomerValue.accountNumber = newCustomerValue.accountNumber ?? "0";
 
-    if (newCustomerValue.email !== "") {
-      this.checkCustomerEmailValidators(newCustomerValue);
-    } else {
-      this.handleCreateCustomer(newCustomerValue);
-    }
+    this.handleCreateCustomer(newCustomerValue);
   }
 
   checkCustomerEmailValidators(formValue: CustomerDTO): void {
