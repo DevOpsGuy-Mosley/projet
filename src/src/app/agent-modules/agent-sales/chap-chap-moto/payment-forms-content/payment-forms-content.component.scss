@@ -176,7 +176,14 @@
 
     .form-group {
       .unvalible-phoneNumber {
-        font-family: "AllianzNeo-Light";
+        background-color: white !important;
+        color: rgb(255 96 0);
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-size: 15px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 17px;
+        border: none;
       }
     }
   }

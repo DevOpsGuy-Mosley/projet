@@ -1209,7 +1209,7 @@
   "payment_methods": "Moyens de paiement",
   "Lead_to_customer": "Veuillez transformer ce prospect en client , avant la validation",
   "minimum_duration_contract": "La durée minimale du contrat est de",
-  "incorrect_payment_errorMessage": "Le numéro renseigné ne correspond pas aux exigences du mode de paiement choisi.",
+  "incorrect_payment_errorMessage": "Le numéro de téléphone saisi ne correspond pas au mode de paiement sélectionné. Veuillez saisir un numéro valide ou choisir un autre mode de paiement compatible.",
   "orange_paiement_header": "Renseigner OTP",
   "orange_paiement_message": "Merci de renseigner le numéro otp que vous avez généré afin de poursuivre la transaction",
   "orange_paiement_accept_header": "Info Client Orange",

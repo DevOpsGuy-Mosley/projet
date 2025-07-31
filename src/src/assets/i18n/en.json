@@ -1217,7 +1217,7 @@
   "payment_methods": "payment methods",
   "Lead_to_customer": "Please convert this prospect into a customer, before validation",
   "minimum_duration_contract": "Minimum duration of the contract is",
-  "incorrect_payment_errorMessage": "The number is not compatible with the selected payment type.",
+  "incorrect_payment_errorMessage": "The phone number entered does not match the selected payment method. Please enter a valid number or choose another compatible payment method.",
   "orange_paiement_header": "Please enter OTP",
   "orange_paiement_message": "Please enter the otp number you generated in order to continue the transaction.",
   "otp_orange_field_warning": "Please enter the Orange OTP",

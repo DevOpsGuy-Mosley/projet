@@ -220,11 +220,12 @@ export class AutoChapChapPaymentFormsComponent {
     premiumTotalPayer: number,
     selectedAssistance: AutoChapChapAssistance | null,
   ): number {
-    const assistanceMttc = selectedAssistance?.mttc ?? 0;
-    const total = premiumTotalPayer + assistanceMttc;
+    let total = 0;
+    let assistanceMttc = 0;
+    assistanceMttc = selectedAssistance?.mttc ?? 0;
+    total = premiumTotalPayer + assistanceMttc;
 
     this.formulaAmounts[formula] = total;
-    console.log("Formula Amounts: ", this.formulaAmounts[formula]);
     return total;
   }
 
@@ -353,11 +354,14 @@ export class AutoChapChapPaymentFormsComponent {
   }
 
   onSubmitToBuy() {
-    this.currentFormulas.premiumTotalPayer =
-      this.formulaAmounts[this.selectedFormula] || 0;
+    // Create a shallow copy of currentFormulas and override premiumTotalPayer
+    const startSaveBeforPaymentFormulas = {
+      ...this.currentFormulas,
+      premiumTotalPayer: this.formulaAmounts[this.selectedFormula] || 0,
+    };
     const startSaveBeforPaymentData = {
       annexeQuotationMotor: this.annexeQuotationMotor,
-      formula: this.currentFormulas,
+      formula: startSaveBeforPaymentFormulas,
     };
 
     this.chapChapAutoService
@@ -385,7 +389,7 @@ export class AutoChapChapPaymentFormsComponent {
     const paymentProcessData: PaymentProcessData = {
       paymentNumber: paymentForms.paymentTelephoneNumber,
       fullName: `${ownerInformationForm.firstname} ${ownerInformationForm.lastname}`,
-      premiumTotalPayer: this.totalAmount,
+      premiumTotalPayer: this.formulaAmounts[this.selectedFormula] || 0,
       numeroCotation: this.annexeQuotationMotor.cotationNumber,
       response: response.details,
       productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_AUTO,

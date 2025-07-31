@@ -197,7 +197,7 @@
 
       <div class="payment-method-container mt-4" formGroupName="paymentForms">
         <div
-          class="col-sm-12 col-md-12 col-lg-6 mt-4 d-flex flex-column form-group">
+          class="col-sm-12 col-md-12 col-lg-6 my-4 d-flex flex-column form-group">
           <mat-label class="label mb-2" for="paymentTelephoneNumber">{{
             "payment_number" | translate
           }}</mat-label>
@@ -212,6 +212,12 @@
             <mat-error *ngIf="paymentTelephoneNumberErrors">
               {{ paymentTelephoneNumberErrors | translate }}
             </mat-error>
+            <div
+              *ngIf="isMethodeSelected && !isValideNumber && !isWaveSelected"
+              class="p-1 mt-2 mb-3 alert alert-danger unvalible-phoneNumber"
+              role="alert">
+              {{ "incorrect_payment_errorMessage" | translate }}!!
+            </div>
           </mat-form-field>
         </div>
 
