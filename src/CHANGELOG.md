@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.76.7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.76.6...v1.76.7) (2025-07-31)
+
+
+### Bug Fixes
+
+* **aut-chap-chap:** fixing auto chap-chap payment ([53fed33](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/53fed3312e1c78b7195c0ec02e1184dc750c857e))
+
 ### [1.76.6](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.76.5...v1.76.6) (2025-07-30)
 
 ### [1.76.5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.76.4...v1.76.5) (2025-07-30)
