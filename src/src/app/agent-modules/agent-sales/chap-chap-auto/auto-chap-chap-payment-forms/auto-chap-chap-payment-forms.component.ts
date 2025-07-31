@@ -106,7 +106,6 @@ export class AutoChapChapPaymentFormsComponent {
     cotationResp: AutoChapChapCotationResp,
   ) {
     this.autoChapChapCotationResp = cotationResp;
-    console.log("autoChapChapCotationResp", this.autoChapChapCotationResp);
     this.annexeQuotationMotor =
       this.autoChapChapCotationResp.annexeQuotationMotor;
     const formules = cotationResp?.offer?.formules;
@@ -173,12 +172,22 @@ export class AutoChapChapPaymentFormsComponent {
     this.totalAmount = this.currentFormulas?.premiumTotalPayer;
     this.autoChapChapGaranties = this.currentFormulas?.garanties;
     this.autoChapChapAssistance = this.currentFormulas?.assistance;
-    console.log("currentFormulas==>>", this.currentFormulas);
 
     if (this.autoChapChapAssistance?.length) {
       const defaultAssistance = this.autoChapChapAssistance[0];
       this.setSelectedAssistance(defaultAssistance);
     }
+
+    this.subscriptionChapChapForms
+      .get("paymentForms.autoChapChapAssistance")
+      .valueChanges.subscribe((assistance: AutoChapChapAssistance) => {
+        this.autoChapChapAssistanceSelected = assistance;
+        this.getFormulaAmount(
+          this.selectedFormula,
+          this.currentFormulas.premiumTotalPayer,
+          assistance,
+        );
+      });
   }
 
   setSelectedAssistance(assistance: AutoChapChapAssistance): void {
@@ -196,10 +205,9 @@ export class AutoChapChapPaymentFormsComponent {
   }
 
   initializeDefaultFormulaAmounts() {
-    this.formulasFormatedPosition.forEach((formula) => {
-      const defaultAssistance = formula.assistance?.[0] ?? null;
-
-      this.formulaAmounts[formula.formula] = this.getFormulaAmount(
+    this.formulasFormatedPosition.forEach((formula, index) => {
+      const defaultAssistance = formula.assistance?.[index] ?? null;
+      this.getFormulaAmount(
         formula.formula,
         formula.premiumTotalPayer,
         defaultAssistance,
@@ -216,6 +224,7 @@ export class AutoChapChapPaymentFormsComponent {
     const total = premiumTotalPayer + assistanceMttc;
 
     this.formulaAmounts[formula] = total;
+    console.log("Formula Amounts: ", this.formulaAmounts[formula]);
     return total;
   }
 
@@ -259,11 +268,6 @@ export class AutoChapChapPaymentFormsComponent {
     premiumTotalPayer: number,
   ) {
     this.autoChapChapAssistanceSelected = assistance.value;
-    console.log(
-      "autoChapChapAssistanceSelected==>>",
-      this.autoChapChapAssistanceSelected,
-    );
-
     this.formulaAmounts[formula] = this.getFormulaAmount(
       formula,
       premiumTotalPayer,
@@ -275,8 +279,6 @@ export class AutoChapChapPaymentFormsComponent {
     );
 
     this.assistanceType = assistance.value.id;
-
-    console.log("currentFormulas==>>", this.currentFormulas);
   }
   getSelectedFormulaAmount(formula: string, premiumTotalPayer: number) {
     if (!this.currentFormulas || !this.autoChapChapAssistanceSelected)
@@ -351,8 +353,8 @@ export class AutoChapChapPaymentFormsComponent {
   }
 
   onSubmitToBuy() {
-    console.log();
-
+    this.currentFormulas.premiumTotalPayer =
+      this.formulaAmounts[this.selectedFormula] || 0;
     const startSaveBeforPaymentData = {
       annexeQuotationMotor: this.annexeQuotationMotor,
       formula: this.currentFormulas,
