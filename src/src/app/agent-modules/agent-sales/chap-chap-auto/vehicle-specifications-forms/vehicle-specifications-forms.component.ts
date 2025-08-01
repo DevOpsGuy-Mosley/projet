@@ -111,7 +111,8 @@ export class VehicleSpecificationsComponent
   agentDtls: UserModule;
   numbersSeat: { value: number; label: string }[] = [];
 
-  private autoValueSubscription: Subscription | undefined;
+  private autoValueSubscription?: Subscription;
+  private marketValueSanitizeSubscription?: Subscription;
 
   constructor(
     private uploadFilesService: UploadFilesService,
@@ -142,7 +143,8 @@ export class VehicleSpecificationsComponent
 
   ngOnInit(): void {
     this.handleNumberSeatGenerated();
-    this.applyFieldAutoValueValidators();
+    this.initAutoValueValidation();
+    this.initMarketValueSanitization();
   }
 
   ngAfterViewInit(): void {
@@ -207,8 +209,12 @@ export class VehicleSpecificationsComponent
     payementMethod: { make: string; model: string[] },
   ) => payementMethod.make;
 
-  applyFieldAutoValueValidators(): void {
-    // Set initial validators for newValue and marketValue
+  private initAutoValueValidation(): void {
+    this.setInitialAutoValueValidators();
+    this.subscribeToAutoValueChanges();
+  }
+
+  private setInitialAutoValueValidators(): void {
     this.setFieldValidator("newValue", [
       Validators.required,
       this.chapChapAutoValidatorService.venalValueValidator(),
@@ -217,34 +223,53 @@ export class VehicleSpecificationsComponent
       Validators.required,
       this.chapChapAutoValidatorService.venalValueValidator(),
     ]);
+  }
 
-    // Unsubscribe previous subscription if exists
+  private subscribeToAutoValueChanges(): void {
     this.autoValueSubscription?.unsubscribe();
-
-    const newValueControl = this.subscriptionChapChapForms
-      ?.get("vehicleSpecificationsForm")
-      ?.get("newValue");
-
+    const newValueControl = this.getFormControl("newValue");
     if (newValueControl) {
       this.autoValueSubscription = newValueControl.valueChanges.subscribe(
         (newValue) => {
-          // If newValue is empty, only require marketValue
-          if (newValue === null || newValue === undefined || newValue === "") {
-            this.setFieldValidator("marketValue", [Validators.required]);
-            return;
-          }
-          // Otherwise, require marketValue and apply custom validator
-          const numericValue = Number(newValue);
-          this.setFieldValidator("marketValue", [
-            Validators.required,
-            this.chapChapAutoValidatorService.marketValueValidator(
-              numericValue,
-            ),
-          ]);
+          this.sanitizeAutoValueInput(newValueControl, newValue);
+          this.updateMarketValueValidators(newValue);
         },
       );
     }
   }
+
+  private sanitizeAutoValueInput(control: AbstractControl, value: any): void {
+    if (isNaN(Number(value)) && typeof value === "string") {
+      const sanitized = value.replace(/\s/g, "");
+      if (sanitized !== value) {
+        control.setValue(sanitized);
+      }
+    }
+  }
+
+  private updateMarketValueValidators(newValue: any): void {
+    if (newValue === null || newValue === undefined || newValue === "") {
+      this.setFieldValidator("marketValue", [Validators.required]);
+    } else {
+      const numericValue = Number(newValue);
+      this.setFieldValidator("marketValue", [
+        Validators.required,
+        this.chapChapAutoValidatorService.marketValueValidator(numericValue),
+      ]);
+    }
+  }
+
+  private initMarketValueSanitization(): void {
+    this.marketValueSanitizeSubscription?.unsubscribe();
+    const marketValueControl = this.getFormControl("marketValue");
+    if (marketValueControl) {
+      this.marketValueSanitizeSubscription =
+        marketValueControl.valueChanges.subscribe((marketValue) => {
+          this.sanitizeAutoValueInput(marketValueControl, marketValue);
+        });
+    }
+  }
+
   private setFieldValidator(
     controlName: string,
     validators: ValidatorFn[],
@@ -252,7 +277,7 @@ export class VehicleSpecificationsComponent
     const control = this.getFormControl(controlName);
     if (control) {
       control.setValidators(Validators.compose(validators));
-      control.updateValueAndValidity();
+      control.updateValueAndValidity({ emitEvent: false });
     }
   }
 
@@ -504,5 +529,6 @@ export class VehicleSpecificationsComponent
 
   ngOnDestroy(): void {
     this.autoValueSubscription?.unsubscribe();
+    this.marketValueSanitizeSubscription?.unsubscribe();
   }
 }

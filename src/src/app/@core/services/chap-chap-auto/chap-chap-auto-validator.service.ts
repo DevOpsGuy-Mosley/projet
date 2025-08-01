@@ -12,7 +12,7 @@ export class ChapChapAutoValidatorService {
 
       const amountValue = Number(amount);
 
-      if (!isNumberValue(amountValue)) {
+      if (!isNumberValue(amountValue) || isNaN(amountValue)) {
         return { inValideNumber: true };
       }
 
@@ -23,10 +23,9 @@ export class ChapChapAutoValidatorService {
   marketValueValidator(venalValue: number): ValidatorFn {
     return (control: AbstractControl): ValidationErrors | null => {
       const marketValueControValue: string = control?.value?.replace(/\s/g, "");
-      console.log("venalValue ===>>", venalValue);
       const marketValue = Number(marketValueControValue);
 
-      if (!isNumberValue(marketValue)) {
+      if (!isNumberValue(marketValue) || isNaN(marketValue)) {
         return { inValideNumber: true };
       }
 
