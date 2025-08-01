@@ -4,6 +4,7 @@ import {
   EventEmitter,
   Input,
   OnChanges,
+  OnDestroy,
   OnInit,
   Output,
   SimpleChanges,
@@ -52,6 +53,7 @@ import { OcrDataType, OcrDataVehicle } from "&app/@shares/models/ocr.model";
 import { OcrAgentService } from "&app/@core/services/ocr-agent/ocr-agent.service";
 import { NewEnergy } from "&app/agent-modules/models/commonDS";
 import { ChapChapAutoValidatorService } from "&app/@core/services/chap-chap-auto/chap-chap-auto-validator.service";
+import { Subscription } from "rxjs";
 
 @Component({
   selector: "app-vehicle-specifications-forms",
@@ -79,7 +81,7 @@ import { ChapChapAutoValidatorService } from "&app/@core/services/chap-chap-auto
   styleUrl: "./vehicle-specifications-forms.component.scss",
 })
 export class VehicleSpecificationsComponent
-  implements OnInit, AfterViewInit, OnChanges
+  implements OnInit, AfterViewInit, OnChanges, OnDestroy
 {
   @Input() subscriptionChapChapForms: FormGroup<AutoSubscriptionSteperForms>;
   @Input() isPrivateCar: boolean;
@@ -108,6 +110,8 @@ export class VehicleSpecificationsComponent
   vehicleDetails: Vehicle[] = [];
   agentDtls: UserModule;
   numbersSeat: { value: number; label: string }[] = [];
+
+  private autoValueSubscription: Subscription | undefined;
 
   constructor(
     private uploadFilesService: UploadFilesService,
@@ -204,6 +208,7 @@ export class VehicleSpecificationsComponent
   ) => payementMethod.make;
 
   applyFieldAutoValueValidators(): void {
+    // Set initial validators for newValue and marketValue
     this.setFieldValidator("newValue", [
       Validators.required,
       this.chapChapAutoValidatorService.venalValueValidator(),
@@ -212,8 +217,34 @@ export class VehicleSpecificationsComponent
       Validators.required,
       this.chapChapAutoValidatorService.venalValueValidator(),
     ]);
-  }
 
+    // Unsubscribe previous subscription if exists
+    this.autoValueSubscription?.unsubscribe();
+
+    const newValueControl = this.subscriptionChapChapForms
+      ?.get("vehicleSpecificationsForm")
+      ?.get("newValue");
+
+    if (newValueControl) {
+      this.autoValueSubscription = newValueControl.valueChanges.subscribe(
+        (newValue) => {
+          // If newValue is empty, only require marketValue
+          if (newValue === null || newValue === undefined || newValue === "") {
+            this.setFieldValidator("marketValue", [Validators.required]);
+            return;
+          }
+          // Otherwise, require marketValue and apply custom validator
+          const numericValue = Number(newValue);
+          this.setFieldValidator("marketValue", [
+            Validators.required,
+            this.chapChapAutoValidatorService.marketValueValidator(
+              numericValue,
+            ),
+          ]);
+        },
+      );
+    }
+  }
   private setFieldValidator(
     controlName: string,
     validators: ValidatorFn[],
@@ -409,6 +440,8 @@ export class VehicleSpecificationsComponent
         return "invalid_amount_value_errors";
       } else if (field?.errors?.["inValideNumber"]) {
         return "inValide_number_errors";
+      } else if (field?.errors?.["incorrectMarketValue"]) {
+        return "incorrect_marketvalue_errors";
       } else {
         return "req_field";
       }
@@ -421,22 +454,12 @@ export class VehicleSpecificationsComponent
     this.hasGPSProtection = event.checked;
     const value = this.hasGPSProtection ? "OUI" : "NON";
     console.log("hasGPSProtection ===>>", value);
-
-    //  this.subscriptionChapChapForms
-    //   ?.get("vehicleSpecificationsForm").patchValue({
-    //   protectionGPS: value,
-    // });
   }
 
   onChangeToitPanoramique(event: MatSlideToggleChange) {
     this.hasToitPanoramique = event.checked;
     const value = this.hasToitPanoramique ? "OUI" : "NON";
     console.log("hasToitPanoramique ===>>", value);
-
-    // this.subscriptionChapChapForms
-    //   ?.get("vehicleSpecificationsForm").patchValue({
-    //   toitPanoramique: value,
-    // });
   }
 
   getformContainerColClass() {
@@ -477,5 +500,9 @@ export class VehicleSpecificationsComponent
         ?.get("vehicleSpecificationsForm")
         ?.disable();
     }
+  }
+
+  ngOnDestroy(): void {
+    this.autoValueSubscription?.unsubscribe();
   }
 }

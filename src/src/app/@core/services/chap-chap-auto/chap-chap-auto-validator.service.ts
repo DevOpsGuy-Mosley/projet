@@ -20,4 +20,22 @@ export class ChapChapAutoValidatorService {
       return isInValid ? { invalidAmountValue: true } : null;
     };
   }
+  marketValueValidator(venalValue: number): ValidatorFn {
+    return (control: AbstractControl): ValidationErrors | null => {
+      const marketValueControValue: string = control?.value?.replace(/\s/g, "");
+      console.log("venalValue ===>>", venalValue);
+      const marketValue = Number(marketValueControValue);
+
+      if (!isNumberValue(marketValue)) {
+        return { inValideNumber: true };
+      }
+
+      if (venalValue && venalValue < marketValue) {
+        return { incorrectMarketValue: true };
+      }
+
+      const isInValid = marketValue < 1000000 || marketValue > 75000000;
+      return isInValid ? { invalidAmountValue: true } : null;
+    };
+  }
 }
