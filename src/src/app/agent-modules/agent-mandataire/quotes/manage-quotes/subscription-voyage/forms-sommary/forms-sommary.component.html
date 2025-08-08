@@ -221,16 +221,24 @@
       *ngIf="this.signselection === '2'">
       <div class="row m-0 flex-fill" style="background-color: transparent">
         <mat-form-field class="col-lg-3" appearance="fill">
-          <mat-label> {{ "upload_sgn" | translate }}</mat-label>
           <mat-toolbar>
-            <input matInput [value]="this.signfilename" readonly name="File" />
-            <img src="assets/images/upload.svg" alt="upload" />
+            <img
+                id="product-voyage-image"
+                mat-card-image
+                src="assets\images\upload.svg"
+                alt="upload"
+                width="30" />
+            <input matInput 
+            [value]="this.signfilename"
+             readonly name="File" 
+              accept=".jng, .jpeg, .jpg, .pdf"
+                capture="environment" />
           </mat-toolbar>
           <input
             type="file"
             accept=".jng, .jpeg, .jpg, .pdf"
             #uploadControl
-            id="fileControlInput"
+             class="fileControlInput"
             (change)="signuploadChange($event)" />
         </mat-form-field>
       </div>

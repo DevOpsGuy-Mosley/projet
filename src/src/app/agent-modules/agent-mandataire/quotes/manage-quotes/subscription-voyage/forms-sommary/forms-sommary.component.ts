@@ -1,4 +1,4 @@
-import { uploadFile } from "&app/@core/utils/upload-file";
+import { uploadFileByAsync } from "&app/@core/utils/upload-file";
 import { Files } from "&app/agent-modules/models/subscriptionDS";
 
 import {
@@ -66,7 +66,9 @@ export class FormsSommaryComponent {
     if (data) {
       this.signValue = this.signaturePad?.toDataURL(imageType, quality);
       this.isAccepted = false;
+      this.upload = false;
       this.signed = true;
+
       this.subscriptionSteperForms.get("formsSummary").patchValue({
         sign: this.signValue,
       });
@@ -104,13 +106,20 @@ export class FormsSommaryComponent {
     return undefined;
   }
 
-  signuploadChange(event: Event) {
-    const tempfile: Files = uploadFile(event);
-
-    this.idfile = tempfile;
-    this.tempfile = tempfile;
-    this.signfilename = this.tempfile.name;
-    this.upload = true;
+  async signuploadChange(event: Event) {
+    try {
+      const tempfile: Files = await uploadFileByAsync(event);
+      this.idfile = tempfile;
+      this.tempfile = tempfile;
+      this.signfilename = this.tempfile.name;
+      this.upload = true;
+      this.signed = false;
+      this.subscriptionSteperForms.get("formsSummary").patchValue({
+        sign: this.tempfile.content,
+      });
+    } catch (err) {
+      console.error("File upload failed:", err);
+    }
   }
 
   chkaccept(checkaccept: MatCheckbox) {
