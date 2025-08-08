@@ -108,7 +108,9 @@
         </div>
       </div>
 
-      <div class="row flex-fill my-0" style="background-color: transparent">
+      <div
+        class="row flex-fill my-0 last-form-group-container"
+        style="background-color: transparent">
         <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
           <mat-label>{{ "mdl" | translate }}</mat-label>
           <mat-form-field
@@ -181,7 +183,7 @@
       </div>
 
       <div
-        class="row sgci-button-group forms-group-button mb-5 mt-5 flex-fill justify-content-end">
+        class="row sgci-button-group forms-group-button mt-5 flex-fill justify-content-end">
         <button
           [ngClass]="{ 'valid-form': isValidForm() }"
           [disabled]="this.chapChapForms?.get('subscriptionForms')?.invalid"
