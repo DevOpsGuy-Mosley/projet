@@ -2,7 +2,7 @@ import { ApiService } from "&app/@core/services/api.service";
 import {
   ChapChapSaveBeforPaymentResp,
   SaveBeforePaymentChapChapMotorDto,
-} from "&app/agent-modules/models/chap-chap.model";
+} from "&app/agent-modules/agent-sales/models/chap-chap.model";
 import { Injectable } from "@angular/core";
 import { map } from "rxjs";
 
@@ -13,7 +13,7 @@ export class SubscriptionService {
   endPoint = "api/Subscription";
   constructor(private apiService: ApiService) {}
 
-  postSaveBeforePaymentChapChapMotor(data: SaveBeforePaymentChapChapMotorDto) {
+  saveBeforePaymentChapChapMotorcyle(data: SaveBeforePaymentChapChapMotorDto) {
     return this.apiService
       ._post<
         SaveBeforePaymentChapChapMotorDto,

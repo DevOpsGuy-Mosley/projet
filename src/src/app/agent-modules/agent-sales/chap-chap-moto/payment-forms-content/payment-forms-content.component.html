@@ -140,14 +140,11 @@
       </div>
     </div>
 
-    <mat-divider class="my-2"></mat-divider>
+    <mat-divider class="my-4"></mat-divider>
 
-    <div class="column form-group flex-fill mb-1">
-      <mat-form-field
-        class="col-lg-3"
-        appearance="fill"
-        formGroupName="paymentForms">
-        <mat-label>{{ "payment_number" | translate }}</mat-label>
+    <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+      <mat-label>{{ "payment_number" | translate }}</mat-label>
+      <mat-form-field appearance="outline" formGroupName="paymentForms">
         <input
           matInput
           type="text"
@@ -164,32 +161,43 @@
         {{ "incorrect_payment_errorMessage" | translate }}!!
       </div>
     </div>
-    <app-payment-methode-view
-      [isValideNumber]="!!paymentNumberErrors"
-      [isRetrocommissionNumberValid]="!isRetrocommissionNumberValid"
-      (getpaymentmethodeData)="getpaymentmethodeData($event)"
-      [phoneNumber]="
-        chapChapForms.get('paymentForms').get('paymentNumber').value
-      "></app-payment-methode-view>
+
+    <div class="mobile-payment-method-views-container">
+      <app-mobile-payment-method-views
+        [isValideNumber]="!!paymentNumberErrors"
+        [phoneNumber]="
+          chapChapForms.get('paymentForms').get('paymentNumber').value
+        "
+        [isRetrocommissionNumberValid]="isRetrocommissionNumberValid"
+        (paymentmethodeSelected)="
+          getpaymentmethodeData($event)
+        "></app-mobile-payment-method-views>
+    </div>
 
     <div
-      class="row forms-group-button gap-4 mb-5 mt-5 flex-fill justify-content-end">
-      <button
-        mat-stroked-button
-        color="primary"
-        matStepperPrevious
-        class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
-        {{ "previs" | translate }}
-      </button>
-      <button
-        [ngClass]="{ 'valid-form': isValidForm() }"
-        [disabled]="!isValidForm()"
-        mat-flat-button
-        color="primary"
-        class="order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-1"
-        (click)="onSubmitPayment()">
-        {{ "btn_pay" | translate }}
-      </button>
+      class="row sgci-button-group forms-group-button g-5 flex-fill justify-content-end mt-5">
+      <div
+        class="button-container new-btn-previews-container order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-22 col-lg-6 mb-3">
+        <button
+          mat-stroked-button
+          color="primary"
+          matStepperPrevious
+          class="new-btn-previews p-4 col-lg-12">
+          {{ "previs" | translate }}
+        </button>
+      </div>
+      <div
+        class="order-sm-first new-btn-pay-container order-md-last order-lg-last col-sm-12 col-md-12 col-lg-6">
+        <button
+          [ngClass]="{ 'valid-form': isValidForm() }"
+          [disabled]="!isValidForm()"
+          mat-flat-button
+          color="primary"
+          class="new-btn-next p-4 col-lg-12"
+          (click)="onSubmitPayment()">
+          {{ "btn_pay" | translate }}
+        </button>
+      </div>
     </div>
   </form>
 </div>

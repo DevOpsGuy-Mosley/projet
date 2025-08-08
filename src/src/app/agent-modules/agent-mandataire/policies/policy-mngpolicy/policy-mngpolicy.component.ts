@@ -35,6 +35,7 @@ import {
 import { handlerPolicyDetailsFormat } from "&app/@core/utils/handler-policy-details-format";
 import { MatDialog } from "@angular/material/dialog";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
+import { Observable } from "rxjs";
 
 @Component({
   selector: "app-policy-mngpolicy",
@@ -176,99 +177,124 @@ export class PolicyMngpolicyComponent implements OnInit {
     this.getAgentPolicy();
   }
 
-  getAgentPolicy() {
-    this.basicLoaderService.handleBundleLoading(true);
-    this.agentpoliciesservice
-      .getAgentPolicy(this.getagentPolicyReq)
-      .subscribe((data) => {
-        if (data) {
-          if (data) {
-            this.handlerPolicyDetailsFormats(data);
-            this.basicLoaderService.handleBundleLoading(false);
-          }
-        }
-      });
+  getAgentPolicy(): void {
+    this.fetchAgentPolicy(() =>
+      this.agentpoliciesservice.getAgentPolicy(this.getagentPolicyReq),
+    );
   }
 
-  getAgentPolicyByStore() {
-    this.agentpoliciesservice.getAgentPolicyByStore().subscribe((data) => {
-      if (data) {
-        this.handlerPolicyDetailsFormats(data);
-      }
+  getAgentPolicyByStore(): void {
+    this.fetchAgentPolicy(() =>
+      this.agentpoliciesservice.getAgentPolicyByStore(),
+    );
+  }
+
+  /**
+   * Generic handler for fetching and processing policy data
+   */
+  private fetchAgentPolicy(apiCall: () => Observable<string>): void {
+    this.basicLoaderService.handleBundleLoading(true);
+
+    apiCall().subscribe({
+      next: (data) => {
+        if (data) {
+          this.processPolicyData(data);
+        }
+      },
+      complete: () => this.basicLoaderService.handleBundleLoading(false),
+      error: () => this.basicLoaderService.handleBundleLoading(false),
     });
   }
 
-  handlerPolicyDetailsFormats(data: string) {
-    const { PoliciesToTableData, policyDetailsList } =
-      handlerPolicyDetailsFormat(data, this.datepipe);
-    this.policyDetailsToTable = PoliciesToTableData;
+  /**
+   * Transforms and stores policy details
+   */
+  private processPolicyData(data: string): void {
+    const { policyDetailsList } = handlerPolicyDetailsFormat(
+      data,
+      this.datepipe,
+    );
 
-    this.policyDetailsList = policyDetailsList;
-
-    this.activecount = this.policyDetailsList.length;
-    this.policyDetailsList = this.policyDetailsList.sort(
+    this.policyDetailsToTable = [];
+    this.policyDetailsList = [...policyDetailsList].sort(
       (a, b) => Number(b.id) - Number(a.id),
     );
-    this.policyDetailsNewList = this.policyDetailsList;
+    this.policyDetailsNewList = [...this.policyDetailsList];
+    this.activecount = this.policyDetailsList.length;
 
-    this.policyDetailsList.forEach((value) => {
-      this.handlePoliciesToTableData(value);
-    });
-
+    this.policyDetailsList.forEach((policy) => this.addPolicyToTable(policy));
     this.filterPoliciesDetails();
   }
 
-  handlePoliciesToTableData(policyDetails: PolicyDetails) {
-    const status =
-      policyDetails.policyStatus.label === PolicyStatusEnum.ACTIF
-        ? "act"
-        : policyDetails.policyStatus.label === PolicyStatusEnum.UNDERWRITTEN
-          ? "mature"
-          : PolicyStatusEnum.RENEWALS
-            ? "renew"
-            : "";
-    const newData = {
-      id: policyDetails.id ?? 0,
-      contractNumber: policyDetails?.contractNumber ?? "",
-      dateOfEffect: (policyDetails?.dateEndEffect as string) ?? "",
-      dateEndEffect: (policyDetails?.dateOfEffect as string) ?? "",
-      idDiapazon: policyDetails?.customer?.idDiapazon,
-      nonLifeProduct: policyDetails?.nonLifeProduct,
-      productModelCode: policyDetails?.productModel?.code,
+  /**
+   * Adds a policy to the table if it doesn't already exist
+   */
+  private addPolicyToTable(policy: PolicyDetails): void {
+    const status = this.mapStatus(policy.policyStatus.label);
+
+    const newData: PolicyDetailsToTableData = {
+      id: policy.id ?? 0,
+      contractNumber: policy.contractNumber ?? "",
+      dateOfEffect: policy.dateEndEffect ?? "",
+      dateEndEffect: policy.dateOfEffect ?? "",
+      idDiapazon: policy.customer?.idDiapazon,
+      nonLifeProduct: policy.nonLifeProduct,
+      productModelCode: policy.productModel?.code,
       status: status,
-      expiration: (policyDetails?.expiration as string) ?? "",
-      productModel: policyDetails?.productModel?.label ?? "",
-      fullname: `${policyDetails?.customer?.firstname} ${policyDetails?.customer?.lastname}`,
-      firstname: policyDetails?.customer?.firstname ?? "",
-      lastname: policyDetails?.customer?.lastname ?? "",
-      birthdate: (policyDetails?.customer?.birthdate as string) ?? "",
-      phone: policyDetails?.customer?.phone ?? "",
-      email: policyDetails?.customer?.email ?? "",
+      expiration: policy.expiration ?? "",
+      productModel: policy.productModel?.label ?? "",
+      fullname: `${policy.customer?.firstname} ${policy.customer?.lastname}`,
+      firstname: policy.customer?.firstname ?? "",
+      lastname: policy.customer?.lastname ?? "",
+      birthdate: (policy.customer?.birthdate as string) ?? "",
+      phone: policy.customer?.phone ?? "",
+      email: policy.customer?.email ?? "",
     };
 
-    this.policyDetailsToTable = [...this.policyDetailsToTable, ...[newData]];
+    const exists = this.policyDetailsToTable.some(
+      (item) => item.contractNumber === newData.contractNumber,
+    );
+
+    if (!exists) {
+      this.policyDetailsToTable.push(newData);
+    }
   }
 
-  filterPoliciesDetails() {
-    const contractActif = this.policyDetailsList.filter(
-      (policy) => policy.policyStatus.label === PolicyStatusEnum.ACTIF,
-    );
+  /**
+   * Maps policy status to internal display format
+   */
+  private mapStatus(label: string): string {
+    switch (label) {
+      case PolicyStatusEnum.ACTIF:
+        return "act";
+      case PolicyStatusEnum.UNDERWRITTEN:
+        return "mature";
+      case PolicyStatusEnum.RENEWALS:
+        return "renew";
+      default:
+        return "";
+    }
+  }
 
-    const nextRenewals = this.policyDetailsList.filter(
-      (policy) => policy.policyStatus.label === PolicyStatusEnum.RENEWALS,
-    );
+  /**
+   * Filters policy list into status categories and updates counters
+   */
+  private filterPoliciesDetails(): void {
+    const isStatus = (status: string) => (p: PolicyDetails) =>
+      p.policyStatus.label === status;
 
-    const contractUnderWritten = this.policyDetailsList.filter(
-      (policy) => policy.policyStatus.label === PolicyStatusEnum.UNDERWRITTEN,
-    );
-
-    this.activecount = contractActif.length;
-    this.renewalcount = nextRenewals.length;
-    this.maturecount = contractUnderWritten.length;
+    this.activecount = this.policyDetailsList.filter(
+      isStatus(PolicyStatusEnum.ACTIF),
+    ).length;
+    this.renewalcount = this.policyDetailsList.filter(
+      isStatus(PolicyStatusEnum.RENEWALS),
+    ).length;
+    this.maturecount = this.policyDetailsList.filter(
+      isStatus(PolicyStatusEnum.UNDERWRITTEN),
+    ).length;
 
     this.handleCardsData();
   }
-
   handleCardsData() {
     this.cardsData.map((value) => {
       if (value.type === PolicyStatusEnum.ACTIF) {

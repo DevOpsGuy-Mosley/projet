@@ -53,3 +53,49 @@ export interface ProductShare {
   productName: string;
   ProductCode: string;
 }
+
+export enum NewEnergy {
+  DIESEL = "GASOLINE",
+  FUEL = "FUEL",
+  DEFAULT = "",
+}
+
+export enum DirectQuestionFr {
+  NON = "NON",
+  OUI = "OUI",
+  DEFAULT = "",
+}
+
+export enum Energy {
+  DIESEL = "DIESEL",
+  FULL = "FULL",
+  DEFAULT = "",
+}
+
+export enum Profession {
+  OFFICIAL = "OFFICIAL",
+  RELIGIOUS = "RELIGIOUS",
+  OTHERS = "OTHERS",
+  COMPANY = "COMPANY",
+  DEFAULT = "",
+}
+
+export enum PERIODICITY {
+  WEEKLY = "WEEKLY",
+  MONTHLY = "MONTHLY",
+  QUARTERLY = "QUARTERLY",
+  BIANNUAL = "BIANNUAL",
+  YEARLY = "YEARLY",
+  DEFAULT = "",
+}
+
+export enum TypeClient {
+  NEW_CUSTOMER = "NEW_CUSTOMER",
+}
+export enum Seniority {
+  ZERO_YEAR = "ZERO_YEAR",
+}
+
+export enum TypeSouscription {
+  AGENT = "AGENT",
+}

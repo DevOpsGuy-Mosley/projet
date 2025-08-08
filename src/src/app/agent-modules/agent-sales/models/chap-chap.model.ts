@@ -1,6 +1,6 @@
 import { PaymentMethodeType } from "&app/@shares/constants";
-import { InputsMotorcycleDto } from "./NonLifeQuoteDs";
-import { Errors } from "./commonDS";
+import { InputsMotorcycleDto } from "../../models/NonLifeQuoteDs";
+import { Errors } from "../../models/commonDS";
 
 export interface CotationMotorcycleDto {
   periodicity?: string;

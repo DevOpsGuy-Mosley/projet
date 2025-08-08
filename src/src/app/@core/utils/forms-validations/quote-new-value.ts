@@ -15,6 +15,22 @@ export function newValueValidator(): ValidatorFn {
     return isInValid ? { invalidNewValueAmountValue: true } : null;
   };
 }
+export function chargeUtileValidator(): ValidatorFn {
+  return (control: AbstractControl): ValidationErrors | null => {
+    if (control?.value !== "") {
+      const value: number = Number(control?.value);
+
+      if (!isNumberValue(value)) {
+        return { inValideNumber: true };
+      }
+      const isInValid = value > 7.5;
+
+      return isInValid ? { invalidValue: true } : null;
+    }
+
+    return null;
+  };
+}
 
 export function isnNewValueComparedToMarketvalueValidator(
   newvalFormControlValue: string,

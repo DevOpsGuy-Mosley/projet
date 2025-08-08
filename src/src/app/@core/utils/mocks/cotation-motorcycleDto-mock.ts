@@ -1,7 +1,7 @@
 import {
   CotationMotorcycleDto,
   CotationMotorcycleResp,
-} from "&app/agent-modules/models/chap-chap.model";
+} from "&app/agent-modules/agent-sales/models/chap-chap.model";
 
 export const cotationMotorcycleDtoMockData: CotationMotorcycleDto = {
   customerEmail: "Kouamejustin01@gmail.com",

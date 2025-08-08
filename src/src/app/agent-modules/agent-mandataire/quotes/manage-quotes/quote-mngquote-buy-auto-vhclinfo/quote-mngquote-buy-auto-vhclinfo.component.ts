@@ -221,7 +221,7 @@ export class QuoteMngquoteBuyAutoVhclinfoComponent implements OnInit {
 
   vehicleList() {
     this.infoservice
-      .VehicleList(this.getVechDetailsParam)
+      .vehicleList(this.getVechDetailsParam)
       .subscribe(async (data: VechDetails) => {
         this.vechDetails = data;
         if (this.vechDetails.apistatus) {

@@ -1,0 +1,269 @@
+<div class="auto-chap-chap-payment-forms">
+  <form
+    class="auto-chap-chap-payment-forms-container"
+    style="background-color: transparent"
+    [formGroup]="subscriptionChapChapForms">
+    <div class="auto-chap-chap-garantees mb-4">
+      <div
+        class="row header-container m-0 flex-fill"
+        style="background-color: transparent">
+        <h5 id="title" class="title my-4">
+          {{ "auto_chap_chap_garantees_title" | translate }}
+        </h5>
+      </div>
+
+      <div
+        class="row card-container m-0 flex-fill garanties-container my-4 mt-3 p-2">
+        @for (
+          formulaValue of formulasFormatedPosition;
+          track formulaValue.formula;
+          let idx = $index
+        ) {
+          <mat-card
+            class="card mb-3"
+            [ngClass]="{
+              'card-selected': isSelectedFormula(formulaValue.formula),
+            }"
+            (click)="onFormularchecked(formulaValue.formula)"
+            appearance="outlined">
+            <mat-card-header class="mat-card-header">
+              <mat-card-title class="mat-card-title">
+                <div class="d-flex mat-card-container container-fluid">
+                  <div class="p-2 w-100 mat-card-content">
+                    {{ formulaValue.formula | translate }}
+
+                    <span
+                      *ngIf="
+                        isHighestPremium(formulasFormatedPosition, formulaValue)
+                      "
+                      class="recommended"
+                      >{{ "recommended" | translate }}</span
+                    >
+                  </div>
+                  <div class="p-2 flex-shrink-1 justify-content-end">
+                    <mat-icon
+                      (click)="openFormular(isSelectedFormulasArrowDown)"
+                      *ngIf="!isSelectedFormulasArrowDown"
+                      >keyboard_arrow_down</mat-icon
+                    >
+                    <mat-icon
+                      (click)="openFormular(isSelectedFormulasArrowDown)"
+                      *ngIf="isSelectedFormulasArrowDown"
+                      >keyboard_arrow_up</mat-icon
+                    >
+                  </div>
+                </div>
+              </mat-card-title>
+            </mat-card-header>
+            <mat-card-content class="mat-card-content">
+              <h6 class="subtitle">
+                <div class="d-flex subtitle-container">
+                  <div class="p-2 w-100 periodicity">
+                    {{ annexeQuotationMotor.periodicity | translate }}
+                  </div>
+                  <div class="p-2 flex-shrink-1 amount-container">
+                    <label class="amount-content">
+                      {{
+                        formateNumbeService.formatCurrency(
+                          formulaAmounts[formulaValue.formula] ??
+                            getFormulaAmount(
+                              formulaValue.formula,
+                              formulaValue.premiumTotalPayer,
+                              formulaValue.assistance[0]
+                            )
+                        )
+                      }}
+                    </label>
+                  </div>
+                </div>
+              </h6>
+
+              <div
+                class="col-sm-12 col-md-6 col-lg-4 d-flex types-ssistance-container flex-column form-group">
+                <mat-label class="label mb-2">{{
+                  "assist_type" | translate
+                }}</mat-label>
+
+                <mat-form-field
+                  appearance="outline"
+                  formGroupName="paymentForms"
+                  class="mat-form-field">
+                  <mat-select
+                    formControlName="autoChapChapAssistance"
+                    (selectionChange)="
+                      onCheckedTypesAssistance(
+                        $event,
+                        formulaValue.formula,
+                        formulaValue.premiumTotalPayer
+                      )
+                    "
+                    [placeholder]="'select_field_placeholder' | translate">
+                    <ng-container
+                      *ngIf="
+                        formulaValue.assistance?.length;
+                        else noAssistances
+                      ">
+                      <mat-option
+                        *ngFor="
+                          let assistance of formulaValue.assistance;
+                          trackBy: trackByAssistanceId
+                        "
+                        [value]="assistance">
+                        {{ assistance.assistance | translate }}
+                      </mat-option>
+                    </ng-container>
+
+                    <ng-template #noAssistances>
+                      <div>{{ "empty_assistance_formulas" | translate }}</div>
+                    </ng-template>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <br />
+              @if (
+                selectedFormula === formulaValue.formula &&
+                isSelectedFormulasArrowDown
+              ) {
+                <div
+                  class="gurantees-include col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+                  <h5 class="label">{{ "gurant_incld" | translate }}</h5>
+                  <section class="section gurantees-include-section">
+                    @for (
+                      newGaranties of autoChapChapGaranties;
+                      track newGaranties.id;
+                      let idx = $index
+                    ) {
+                      <ul
+                        data-testId="question-risks-covered-list"
+                        class="d-flex flex-column gap-3 ps-4">
+                        <li id="basic-guarantees">
+                          {{ newGaranties.garantie | translate }}
+                        </li>
+                      </ul>
+                    } @empty {
+                      <div>{{ "empty_guarantee" | translate }}</div>
+                    }
+                  </section>
+                </div>
+              }
+            </mat-card-content>
+          </mat-card>
+        } @empty {
+          <div>{{ "empty_assistance_formulas" | translate }}</div>
+        }
+      </div>
+    </div>
+
+    <div class="form-group-container">
+      <div
+        class="row form-group-content m-0 flex-fill mt-4"
+        formGroupName="paymentForms">
+        <h5 id="title" class="title">
+          {{ "information_be_provided" | translate }}
+        </h5>
+      </div>
+
+      <div class="section-gorup m-0 flex-fill">
+        <section
+          class="section row m-0 flex-fill"
+          style="background-color: transparent"
+          formGroupName="paymentForms">
+          <div class="checkbox-container col-sm-12 col-md-12 col-lg-6 mt-4">
+            <mat-checkbox
+              class="mat-checkbox col-12"
+              formControlName="exactInformationAccepted"
+              appearance="fill">
+              {{ "hv_prvd" | translate
+              }}<a (click)="linkCorrectInfo()"
+                ><u class="terms"> {{ "correct_info" | translate }}</u></a
+              >
+            </mat-checkbox>
+          </div>
+
+          <div class="checkbox-container col-sm-12 col-md-12 col-lg-6 mt-4">
+            <mat-checkbox
+              class="mat-checkbox col-12"
+              formControlName="conditionsTermsAccepted"
+              #checkaccept>
+              {{ "acpt_trms" | translate
+              }}<a (click)="linkTerms()"
+                ><u class="terms"> {{ "terms" | translate }}</u></a
+              >
+            </mat-checkbox>
+          </div>
+        </section>
+      </div>
+
+      <div class="payment-method-container mt-4" formGroupName="paymentForms">
+        <div
+          class="col-sm-12 col-md-12 col-lg-6 my-4 d-flex flex-column form-group">
+          <mat-label class="label mb-2" for="paymentTelephoneNumber">{{
+            "payment_number" | translate
+          }}</mat-label>
+          <mat-form-field class="mat-form-field" appearance="outline">
+            <input
+              matInput
+              type="text"
+              placeholder="{{ 'type_here' | translate }}"
+              maxlength="10"
+              minlength="10"
+              formControlName="paymentTelephoneNumber" />
+            <mat-error *ngIf="paymentTelephoneNumberErrors">
+              {{ paymentTelephoneNumberErrors | translate }}
+            </mat-error>
+            <div
+              *ngIf="isMethodeSelected && !isValideNumber && !isWaveSelected"
+              class="p-1 mt-2 mb-3 alert alert-danger unvalible-phoneNumber"
+              role="alert">
+              {{ "incorrect_payment_errorMessage" | translate }}!!
+            </div>
+          </mat-form-field>
+        </div>
+
+        <div class="method-container mb-3">
+          <app-mobile-payment-method-views
+            [isValideNumber]="!!paymentTelephoneNumberErrors"
+            [isRetrocommissionNumberValid]="isRetrocommissionNumberValid"
+            [phoneNumber]="
+              this.subscriptionChapChapForms
+                ?.get('paymentForms')
+                ?.get('paymentTelephoneNumber').value
+            "
+            (paymentmethodeSelected)="
+              paymentmethodeSelected($event)
+            "></app-mobile-payment-method-views>
+        </div>
+
+        <div class="row m-0 flex-fill justify-content-start mt-5 button-group">
+          <div
+            class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+            <button
+              mat-stroked-button
+              color="primary"
+              id="previousbtnview"
+              matStepperPrevious
+              class="p-4 previous-btn-view">
+              {{ "previs" | translate }}
+            </button>
+          </div>
+          <div
+            class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-6 gap-2 d-flex flex-column form-group">
+            <button
+              mat-flat-button
+              matStepperNext
+              [disabled]="isInvalidFroms()"
+              [ngClass]="{
+                btndisabled: isInvalidFroms(),
+              }"
+              color="primary"
+              (click)="onSubmitToBuy()"
+              class="new-btn-pay p-4">
+              {{ "btn_pay" | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

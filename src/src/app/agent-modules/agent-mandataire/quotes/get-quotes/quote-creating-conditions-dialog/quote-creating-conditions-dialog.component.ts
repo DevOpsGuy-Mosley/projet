@@ -4,6 +4,7 @@ import { translateCalendar } from "&app/@core/utils/translate-calendar";
 import { CustomerShareService } from "&app/@shares";
 
 import { CustomerInfos, UserModule } from "&app/@shares/models/user-modules";
+import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import {
   CustomerDetails,
   SouscriberType,
@@ -57,6 +58,8 @@ export class QuoteCreatingConditionsDialogComponent
     public dialogRef: MatDialogRef<QuoteCreatingConditionsDialogComponent>,
     private translationService: TranslationService,
     private cdr: ChangeDetectorRef,
+    private basicLoaderService: BasicLoaderService,
+
     private _adapter: DateAdapter<any>,
     @Inject(MAT_DATE_LOCALE) public _locale: string,
   ) {
@@ -155,12 +158,24 @@ export class QuoteCreatingConditionsDialogComponent
   }
 
   getCustomerList() {
+    this.basicLoaderService.handleBundleLoading(true);
     this.customerService
       .getCustomersByStore()
       .pipe(takeUntil(this.unsubscribe))
-      .subscribe(async (data) => {
-        this.customerList = data;
-        this.handleCustomerAutocompletion();
+      .subscribe({
+        next: async (data) => {
+          this.customerList = data;
+
+          console.log("Customer List: ", this.customerList);
+          this.handleCustomerAutocompletion();
+
+          this.basicLoaderService.handleBundleLoading(false);
+        },
+        error: (err) => {
+          // Optionally log error
+          console.error("Failed to fetch customer list", err);
+          this.basicLoaderService.handleBundleLoading(false);
+        },
       });
   }
 

@@ -1217,7 +1217,7 @@
   "payment_methods": "payment methods",
   "Lead_to_customer": "Please convert this prospect into a customer, before validation",
   "minimum_duration_contract": "Minimum duration of the contract is",
-  "incorrect_payment_errorMessage": "The number is not compatible with the selected payment type.",
+  "incorrect_payment_errorMessage": "The phone number entered does not match the selected payment method. Please enter a valid number or choose another compatible payment method.",
   "orange_paiement_header": "Please enter OTP",
   "orange_paiement_message": "Please enter the otp number you generated in order to continue the transaction.",
   "otp_orange_field_warning": "Please enter the Orange OTP",
@@ -1354,7 +1354,7 @@
   "active-status": "Actif",
   "renew-status": "Renewal",
   "mature-status": "Mature",
-  "contrat_generation_in_progress": "Contrat generation in progress",
+  "contrat_generation_in_progress": "Contrat generation in progress ...",
   "invalid_otp_message": "Your OTP code is incorrect! Please enter the correct OTP",
   "quote-getquote-voyage": "AZ Assurance Voyage",
   "departure_date": "Departure date",
@@ -1486,6 +1486,8 @@
   "vtc_auto": "Is your vehicle a VTC ?",
   "has_toit_panoramique": "Is your vehicle equipped with a panoramic roof ?",
   "has_GPS_protection": "Is your vehicle equipped with GPS protection?",
+  "tracteur_routier": "Is the vehicle equipped with a road tractor?",
+  "remorque_associe": "Is the vehicle associated with the trailer ?",
   "ipt_field_label": "Please estimate your total permanent disability",
   "subscription_request": "Sorry!",
   "request_for_VTC_contract": "We would like to inform you that we do not have any offers for transport vehicles (VTC). For further information, please contact your Service Center.",
@@ -1502,6 +1504,7 @@
   "AddLead": "Add Lead",
   "EditCustomer": "Edit Customer",
   "invalid_amount_value_errors": "The Market Value must be between 1,000,000 FCFA and 75,000,000 FCFA. Please correct your entry.",
+  "invalid_amount_new_value_auto_chap_chap_errors": "Replacement value must be between 1,000,000 FCFA and 75,000,000 FCFA. Please correct your entry.",
 
   "inValide_number_errors": "Please enter a valid number.",
   "travel_destination_warning_message": "Travel destination is required",
@@ -1732,5 +1735,6 @@
   "firstname_lastname__email_placeholder": "Search by: Last name/First name/Email",
   "EditLead": "Edit Lead",
   "lead_create_phone_no_exist": "This phone number is already linked to another prospect. Please enter an email address or change the number.",
-  "errors_lead_create_phone_no_exist_title": "Error: number already in use."
+  "errors_lead_create_phone_no_exist_title": "Error: number already in use.",
+  "incorrect_marketvalue_errors": "Market value must not be less than replacement value. Please correct your entry."
 }

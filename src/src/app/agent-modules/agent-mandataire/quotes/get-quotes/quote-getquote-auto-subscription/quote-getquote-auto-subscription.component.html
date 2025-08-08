@@ -390,7 +390,8 @@
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="newvalFormControl" />
+          formControlName="newvalFormControl"
+          required />
         <mat-error class="mb-sm-4" *ngIf="newvalFormControlErrors">
           {{ newvalFormControlErrors | translate }}
         </mat-error>
@@ -406,7 +407,8 @@
         <input
           matInput
           placeholder="{{ 'type_here' | translate }}"
-          formControlName="marktvalFormControl" />
+          formControlName="marktvalFormControl"
+          required />
         <mat-error class="mb-sm-5" *ngIf="marktvalFormControlErrors">
           {{ marktvalFormControlErrors | translate }}
         </mat-error>

@@ -32,19 +32,19 @@ export class FaqNameListComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.infoservice.GetFaqInfo(this.faqListParam).subscribe(async (data) => {
+    this.infoservice.getFaqInfo(this.faqListParam).subscribe(async (data) => {
       this.faqDetailsRep = data;
       if (this.faqDetailsRep.apistatus) {
         this.faqTypeInfoList = this.faqDetailsRep.faqMaster.faqTypeInfoList;
 
-        this.infoservice.fn_gSetFaqItems(
+        this.infoservice.setFaqItems(
           JSON.stringify(this.faqDetailsRep.faqMaster.faqTypeInfoList),
         );
       }
     });
   }
   btnFaqname(faqName: string) {
-    this.infoservice.fn_gSetFaqName(faqName);
+    this.infoservice.setFaqName(faqName);
     this.router.navigate([PATH_FAQ.FAQDetails]);
   }
 }

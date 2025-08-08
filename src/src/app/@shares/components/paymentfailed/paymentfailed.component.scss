@@ -4,8 +4,15 @@
 
   h4 {
     justify-content: center;
-    color: #cf7831;
+    color: #ef4444;
+    text-align: center;
+    font-family: "AllianzNeo-Light", sans-serif;
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 40px; /* 111.111% */
   }
+
   .paiement-failed-content {
     h5 {
       justify-content: center;
@@ -14,20 +21,58 @@
       justify-content: center;
     }
     .paiment-failed-message {
-      p {
-        justify-content: center;
+      padding-left: 24px !important;
+      padding-right: 24px !important;
+      .failed-paiment-messages-container {
+        color: #4b5563;
+        text-align: center;
+        font-family: "AllianzNeo-Light", sans-serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 30px; /* 166.667% */
+        color: #4b5563;
       }
     }
   }
+
+  .contact-infos {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    .contact-infos-content {
+      color: #4b5563;
+      font-family: "AllianzNeo-Light", sans-serif;
+      font-size: 18px;
+      font-style: normal;
+      font-weight: 400;
+      line-height: 28px;
+      margin-bottom: 24px;
+    }
+  }
   .button-content {
-    .button-close,
-    .button-retry {
-      font-family: "AllianzNeo-Light";
-      height: 33px !important;
+    .btn {
+      display: flex;
+
+      height: 60px;
+      padding: 17.18px 47.766px 14.82px 48px;
       justify-content: center;
-      font-size: 12px;
-      background-color: #017d8c;
-      color: #fff;
+      align-items: center;
+      flex-shrink: 0;
+      font-family: "AllianzNeo-Light", sans-serif;
+      border-radius: 12px;
+      border: 0px solid #e5e7eb;
+      background: var(--Primary-Sanlam-Blue, #0075c9);
+      box-shadow:
+        0px 4px 6px 0px rgba(0, 0, 0, 0.1),
+        0px 10px 15px 0px rgba(0, 0, 0, 0.1);
+    }
+    .btn-return {
+      border: 1px solid #0075c9 !important;
+      color: #0075c9 !important;
+      background: var(--Primary-Sanlam-Blue, #e5e7eb) !important;
+      box-shadow:
+        0px 4px 6px 0px rgba(0, 0, 0, 0.1),
+        0px 10px 15px 0px rgba(0, 0, 0, 0.1);
     }
   }
 }

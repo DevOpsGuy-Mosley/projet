@@ -2,7 +2,7 @@ import { ThousandsSeparatorModule } from "&app/@core/directives/thousands-separa
 import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { changeDateSeparator } from "&app/@core/utils/format-date";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
-import { Payment } from "&app/agent-modules/models/chap-chap.model";
+import { Payment } from "&app/agent-modules/agent-sales/models/chap-chap.model";
 import {
   BuypolicyDocuments,
   Driving,

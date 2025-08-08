@@ -85,6 +85,15 @@
       color: rgba(0, 0, 0, 0.87);
     }
   }
+  .form-group {
+    .form-group-field {
+      .last-form-group-container {
+        @media (max-width: 600px) {
+          margin-bottom: 2em !important;
+        }
+      }
+    }
+  }
 }
 
 .valid-form {

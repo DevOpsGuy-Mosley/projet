@@ -38,7 +38,7 @@ import { CustomerServiceService } from "&app/agent-modules/services/customer-ser
 import { CustomerInfos } from "&app/@shares";
 import { BasicLoaderService } from "&app/@shares/services/basic-loaders/basic-loader.service";
 import { QuoteServiceService } from "&app/agent-modules/services/quote-service.service";
-import { CotationMotorcycleDto } from "&app/agent-modules/models/chap-chap.model";
+import { CotationMotorcycleDto } from "&app/agent-modules/agent-sales/models/chap-chap.model";
 import { DialogService } from "&app/@shares/services/dialog/dialog.service";
 import { MatDialog } from "@angular/material/dialog";
 import {

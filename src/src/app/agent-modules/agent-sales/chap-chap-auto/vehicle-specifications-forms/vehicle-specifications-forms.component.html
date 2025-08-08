@@ -1,0 +1,460 @@
+<div
+  id="subscription-forms"
+  class="subscription-forms mt-4 mb-5"
+  [formGroup]="subscriptionChapChapForms">
+  <div class="row subscription-forms-container m-0 flex-fill">
+    <div
+      class="row download-form-group form-group m-0 flex-fill justify-content-center form-group-container">
+      <div
+        class="col-sm-12 col-md-12 col-lg-6 gap-0 d-flex flex-column uploadfile-container">
+        <mat-label id="scan-vehicle-registration-doc" class="label mb-3">{{
+          "scan_your_vehicle_registration_document" | translate
+        }}</mat-label>
+
+        <mat-form-field
+          [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
+          appearance="outline"
+          class="uploadfile-content">
+          <mat-toolbar
+            [ngClass]="isCalculateSubmitted ? 'readonly-input' : ''"
+            class="mat-toolbar gap-3">
+            <img
+              id="icon-scan"
+              mat-card-image
+              src="assets/images/icons/icon-scan.svg"
+              alt="icon-scan"
+              width="40"
+              style="padding-right: 10px" />
+
+            <input
+              matInput
+              value="{{ scanVehicleRegistrationDoc | translate }}"
+              readonly
+              [readonly]="isCalculateSubmitted"
+              name="File"
+              accept=".jng, .jpeg, .jpg, .pdf"
+              capture="environment"
+              multiple />
+          </mat-toolbar>
+
+          <input
+            type="file"
+            [readonly]="isCalculateSubmitted"
+            [disabled]="isCalculateSubmitted"
+            [ngClass]="isCalculateSubmitted ? 'readonly-input' : ''"
+            accept=".jng, .jpeg, .jpg, .pdf"
+            capture="environment"
+            #uploadControl
+            (change)="handleDownloadVehicleRegistrationDoc($event)"
+            class="fileControlInput" />
+        </mat-form-field>
+      </div>
+    </div>
+    <div class="row form-group-container m-0 flex-fill mt-4">
+      <h5 id="title" class="title text-center mb-5">
+        {{ "vehicle_specifications" | translate }}
+      </h5>
+      <div
+        class="col-sm-12 col-md-12 col-lg-6 mb-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column"
+        formGroupName="vehicleSpecificationsForm">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "fuel_energie" | translate
+          }}<span class="no-star">*</span></mat-label
+        >
+
+        <mat-radio-group aria-label="Select an option" formControlName="energy">
+          <mat-chip-set
+            aria-label="Fish selection"
+            class="mat-chip-set-refronte row">
+            <mat-chip
+              value="Yes"
+              class="mat-chip text-center col-sm-12 col-md-6 col-lg-6 p-4">
+              <mat-radio-button value="FUEL">
+                {{ "fuel_essence" | translate }}
+              </mat-radio-button>
+            </mat-chip>
+            <mat-chip
+              value="No"
+              class="mat-chip text-center col-sm-12 col-md-6 col-lg-6 p-4">
+              <mat-radio-button value="GASOLINE">
+                {{ "gas" | translate }}
+              </mat-radio-button>
+            </mat-chip>
+          </mat-chip-set>
+        </mat-radio-group>
+      </div>
+
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2"
+          >{{ "Vehicle_registration_number" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="vehicleSpecificationsForm">
+          <input
+            matInput
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="registrationNo" />
+          <mat-error
+            id="markt-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="registrationNoErrors">
+            {{ registrationNoErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2"
+          >{{ "tax" | translate }} <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
+          formGroupName="vehicleSpecificationsForm">
+          <mat-select
+            class="list_style"
+            id="fiscalPower"
+            matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            formControlName="fiscalPower">
+            <mat-option class="list_style" value="1">1</mat-option>
+            <mat-option class="list_style" value="2">2</mat-option>
+            <mat-option class="list_style" value="3">3</mat-option>
+            <mat-option class="list_style" value="4">4</mat-option>
+            <mat-option class="list_style" value="5">5</mat-option>
+            <mat-option class="list_style" value="6">6</mat-option>
+            <mat-option class="list_style" value="7">7</mat-option>
+            <mat-option class="list_style" value="8">8</mat-option>
+            <mat-option class="list_style" value="9">9</mat-option>
+            <mat-option class="list_style" value="10">10</mat-option>
+            <mat-option class="list_style" value="11">11</mat-option>
+            <mat-option class="list_style" value="12">{{
+              "12more" | translate
+            }}</mat-option>
+
+            <mat-error class="mat-error" *ngIf="fiscalPowerErrors">
+              {{ fiscalPowerErrors | translate }}
+            </mat-error>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2"
+          >{{ "no_seat" | translate }} <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
+          formGroupName="vehicleSpecificationsForm">
+          <mat-select
+            class="list_style"
+            id="numberSeats"
+            matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            formControlName="numberSeats">
+            @for (option of numbersSeat; track option.value; let idx = $index) {
+              <mat-option class="list_style" [value]="option.value">{{
+                option.label
+              }}</mat-option>
+            }
+          </mat-select>
+
+          <mat-error class="mat-error" *ngIf="numberSeatsErrors">
+            {{ numberSeatsErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2"
+          >{{ "first_circulation_date" | translate
+          }}<span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="vehicleSpecificationsForm">
+          <input
+            [ngClass]="isCalculateSubmitted ? 'readonly-input' : ''"
+            matInput
+            (click)="pickerdob2.open()"
+            (keydown)="(false)"
+            autocomplete="off"
+            [matDatepicker]="pickerdob2"
+            placeholder="dd/mm/YYYY"
+            [max]="maxiDate"
+            formControlName="dateFirstCirculation" />
+          <mat-datepicker-toggle matSuffix [for]="pickerdob2">
+          </mat-datepicker-toggle>
+          <mat-datepicker #pickerdob2></mat-datepicker>
+
+          <mat-error class="mat-error" *ngIf="dateFirstCirculationErrors">
+            {{ dateFirstCirculationErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2"
+          >{{ "mke" | translate }}<span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="vehicleSpecificationsForm">
+          <input
+            matInput
+            type="text"
+            placeholder="{{ 'Select_brand' | translate }}"
+            aria-label="marke"
+            formControlName="marke"
+            [matAutocomplete]="auto" />
+          <mat-autocomplete autoActiveFirstOption #auto="matAutocomplete">
+            <mat-option
+              *ngFor="
+                let option of filteredOptions | async;
+                trackBy: vehiculeDetailsTrackBy
+              "
+              value="{{ option?.make }} ">
+              {{ option?.make }}
+            </mat-option>
+          </mat-autocomplete>
+          <mat-error
+            id="markt-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="makeErrors">
+            {{ makeErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <mat-label class="label mb-2"
+          >{{ "mdl" | translate }}<span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="vehicleSpecificationsForm">
+          <input matInput placeholder="ex: Serie 3" formControlName="model" />
+          <mat-error
+            id="model-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="modelErrors">
+            {{ modelErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      @if (!isPrivateCar) {
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+          <mat-label class="label mb-2"
+            >{{ "vehicle_payload" | translate }}
+            <span class="no-star">*</span></mat-label
+          >
+          <mat-form-field
+            appearance="outline"
+            class="mat-form-field"
+            formGroupName="vehicleSpecificationsForm">
+            <input
+              type="number"
+              matInput
+              placeholder="Ex:7.5"
+              formControlName="chargeUtile" />
+            <mat-error class="mat-error" *ngIf="chargeUtileErrors">
+              {{ chargeUtileErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+      }
+
+      <div
+        class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
+        [ngClass]="{ 'has-newval-control-errors': newValueErrors }">
+        <mat-label class="label mb-2"
+          >{{ "new_val" | translate }}<span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          [ngClass]="isCalculateSubmitted ? 'readonly-form-field' : ''"
+          class="mat-form-field"
+          formGroupName="vehicleSpecificationsForm">
+          <input
+            appThousandsSeparator
+            matInput
+            maxlength="9"
+            placeholder="Ex:1 000 000"
+            formControlName="newValue" />
+          <mat-error
+            id="new-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="newValueErrors">
+            {{ newValueErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
+        [ngClass]="{
+          'has-markt-venal-control-errors': marktvalFormControlErrors,
+        }">
+        <mat-label class="label mb-2"
+          >{{ "markt_val" | translate
+          }}<span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+          formGroupName="vehicleSpecificationsForm">
+          <input
+            matInput
+            appThousandsSeparator
+            placeholder="Ex:1 000 000"
+            maxlength="9"
+            formControlName="marketValue" />
+          <mat-error
+            id="markt-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="marktvalFormControlErrors">
+            {{ marktvalFormControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group slide-toggle-form-group">
+        <div class="row m-0 flex-fill mt-4">
+          <div
+            class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
+            formGroupName="vehicleSpecificationsForm">
+            <mat-label class="label mb-2">{{
+              "has_toit_panoramique" | translate
+            }}</mat-label>
+            <mat-slide-toggle
+              (change)="onChangeToitPanoramique($event)"
+              formControlName="toitPanoramique">
+              {{ "yes" | translate }}
+            </mat-slide-toggle>
+          </div>
+
+          <div
+            class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
+            formGroupName="vehicleSpecificationsForm">
+            <mat-label class="label mb-2">{{
+              "has_GPS_protection" | translate
+            }}</mat-label>
+            <mat-slide-toggle
+              (change)="onChangeHasGPSProtection($event)"
+              formControlName="protectionGPS">
+              {{ "yes" | translate }}
+            </mat-slide-toggle>
+          </div>
+        </div>
+      </div>
+      @if (!isPrivateCar) {
+        <div
+          class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group slide-toggle-form-group">
+          <div class="row m-0 flex-fill mt-4 is-no-private-car">
+            <div
+              class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
+              formGroupName="vehicleSpecificationsForm">
+              <mat-label class="label mb-2">{{
+                "tracteur_routier" | translate
+              }}</mat-label>
+              <mat-slide-toggle formControlName="tracteurRoutier">
+                {{ "yes" | translate }}
+              </mat-slide-toggle>
+            </div>
+
+            <div
+              class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group"
+              formGroupName="vehicleSpecificationsForm">
+              <mat-label class="label mb-2">{{
+                "remorque_associe" | translate
+              }}</mat-label>
+              <mat-slide-toggle formControlName="remorqueAssocie">
+                {{ "yes" | translate }}
+              </mat-slide-toggle>
+            </div>
+          </div>
+        </div>
+      }
+
+      <div
+        class="row m-0 flex-fill justify-content-end button-group sgci-button-group gap-4 mt-5">
+        <button
+          mat-flat-button
+          matStepperNext
+          [disabled]="
+            subscriptionChapChapForms?.get('vehicleSpecificationsForm')?.invalid
+          "
+          [ngClass]="{
+            btndisabled: subscriptionChapChapForms?.get(
+              'vehicleSpecificationsForm'
+            )?.invalid,
+          }"
+          color="primary"
+          type="button"
+          class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-3">
+          {{ "next" | translate }}
+        </button>
+      </div>
+    </div>
+
+    @if (isSubmited) {
+      <div id="calculate-result" class="col-md-4 calculate-result">
+        <h5 class="title">{{ "premiums_and_warranties" | translate }}</h5>
+        <p class="amount">10 172 F CFA</p>
+
+        <div class="guarantees-included-details">
+          <ul class="d-flex flex-column gap-0 liste-container">
+            <li id="auto-list-conten" class="list-content">
+              <mat-icon class="mat-icon">check_circle </mat-icon>
+              <span>{{ "chap_chap_auto_guaranty_01" | translate }} </span>
+            </li>
+
+            <li id="auto-list-conten" class="list-content">
+              <mat-icon class="mat-icon">check_circle </mat-icon>
+              <span>{{ "chap_chap_auto_guaranty_02" | translate }}</span>
+            </li>
+            <li id="auto-list-conten" class="list-content">
+              <mat-icon class="mat-icon">check_circle </mat-icon>
+              <span>{{ "chap_chap_auto_guaranty_03" | translate }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div
+          class="row m-0 flex-fill d-flex justify-content-end sgci-button-group button-group mt-5 gap-4">
+          <button
+            mat-flat-button
+            matStepperNext
+            id=""
+            color="primary"
+            type="button"
+            (click)="onSubscribe()"
+            class="next-button col-sm-12 col-md-12 col-lg-12 p-3 button">
+            {{ "subscribe" | translate }}
+          </button>
+          <button
+            mat-stroked-button
+            color="primary"
+            matStepperPrevious
+            [disabled]="!isCalculateSubmitted"
+            (click)="onModify()"
+            class="previs-button button col-sm-12 col-md-12 col-lg-12 p-3">
+            {{ "modify" | translate }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+</div>

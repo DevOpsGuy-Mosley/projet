@@ -6,58 +6,180 @@
           <div class="w-100">
             <div class="d-flex content">
               <div class="d-flex align-items-center">
-                <mat-icon>drive_eta</mat-icon>
+                <img
+                  id="moto-cycle-icon"
+                  mat-card-image
+                  src="assets\images\icons\moto-cycle-icon.svg"
+                  alt="moto-cycle-icon"
+                  width="40"
+                  style="padding-right: 10px" />
               </div>
 
-              <div class="flex-fill header-infos">
-                <div class="flex-fill title">Chap Chap Auto</div>
-                <mat-chip-set aria-label="Chihuahua traits">
-                  <mat-chip>Assurance Auto</mat-chip>
+              <div class="flex-fill header-infos gap-3">
+                <div id="moto-title" class="flex-fill title">Moto</div>
+                <mat-chip-set class="subtitle" aria-label="Chihuahua traits">
+                  <mat-chip id="subtitle-moto" class="subtitle-content"
+                    >Assurance 2/3 Roues</mat-chip
+                  >
                 </mat-chip-set>
               </div>
             </div>
           </div>
-          <div class="p-2 flex-shrink-1">
-            <span>
-              {{ "Populaire" }}
-            </span>
-          </div>
         </div>
-
-        <mat-card-content>
-          <p>
-            The Chihuahua is a Mexican breed of toy dog. It is named for the
-            Mexican state of Chihuahua and is among the smallest of all dog
-            breeds. It is usually kept as a companion animal or for showing.
+        <mat-card-content class="mat-card-content mt-4">
+          <p
+            id="chap_chap_moto_content_subtext"
+            class="mat-card-content-subtitle">
+            {{ "chap_chap_moto_content_subtext" | translate }}
           </p>
+          <div class="guarantees-included">
+            <h5 class="guarantees-included-title">
+              <mat-icon class="mat-icon"> beenhere</mat-icon>
+              <span>{{ "covers_included" | translate }}: </span>
+            </h5>
+            <div class="guarantees-included-details">
+              <ul
+                id="moto-guarantees-included-details"
+                class="d-flex flex-column gap-0 liste-container mb-5">
+                <li
+                  id="moto-list-conten"
+                  class="list-content"
+                  id="moto-list-conten">
+                  <mat-icon class="mat-icon">check_circle </mat-icon>
+                  <span> {{ "chap_chap_moto_guaranty_01" | translate }} </span>
+                </li>
+                <li class="list-content" id="moto-list-conten">
+                  <mat-icon class="mat-icon">check_circle </mat-icon>
+                  <span>{{ "chap_chap_moto_guaranty_02" | translate }}</span>
+                </li>
+              </ul>
+              <p class="more-list">{{ "other_guarantees" | translate }}</p>
+            </div>
+          </div>
         </mat-card-content>
+        <hr />
         <mat-card-footer class="mat-card-footer">
-          <mat-chip-set aria-label="Chihuahua traits">
-            <mat-chip>charming</mat-chip>
-            <mat-chip>graceful</mat-chip>
-            <mat-chip>sassy</mat-chip>
-          </mat-chip-set>
+          <div class="d-flex header-footer">
+            <div class="flex-grow-1">
+              <p class="label">{{ "yearly_bonus" | translate }}</p>
+              <h5 class="amount">8 000 CFA</h5>
+            </div>
+
+            <div class="flex-right">
+              <p class="flex-right-text">Souscription</p>
+              <p class="flex-right-icon-content">
+                <mat-icon id="query-builder" class="mat-icon"
+                  >query_builder</mat-icon
+                >
+                <span>5 min</span>
+              </p>
+            </div>
+          </div>
+          <div class="row d-flex justify-content-center button-group">
+            <button
+              mat-flat-button
+              color="primary"
+              id="btn-subscription"
+              [routerLink]="['/AgentSales/ChapChapMoto']"
+              class="btn btn-subscription col-sm-12 col-md-12 col-lg-12 p-3">
+              <img
+                src="assets/images/icons/writing-files-icon.svg"
+                alt="simulate-rate-img"
+                width="16" />
+              <span> {{ "subscribe" | translate }} </span>
+            </button>
+          </div>
         </mat-card-footer>
       </mat-card>
     </div>
     <div class="col-sm-12 col-md-6 col-lg-4 mat-card-container">
       <mat-card class="mat-card" appearance="outlined">
-        <mat-card-header>
-          <mat-card-title>Chap Chap Moto</mat-card-title>
-        </mat-card-header>
-        <mat-card-content>
-          <p>
-            The Chihuahua is a Mexican breed of toy dog. It is named for the
-            Mexican state of Chihuahua and is among the smallest of all dog
-            breeds. It is usually kept as a companion animal or for showing.
+        <div class="d-flex mat-card-header">
+          <div class="w-100">
+            <div class="d-flex content">
+              <div class="d-flex align-items-center">
+                <img
+                  id="car-icon"
+                  mat-card-image
+                  src="assets\images\icons\car-icon.svg"
+                  alt="car-icon"
+                  width="40"
+                  style="padding-right: 10px" />
+              </div>
+
+              <div class="flex-fill header-infos gap-3">
+                <div id="auto-title" class="flex-fill title">Auto</div>
+                <mat-chip-set class="subtitle" aria-label="Chihuahua traits">
+                  <mat-chip id="subtitle-auto" class="subtitle-content"
+                    >Assurance Auto</mat-chip
+                  >
+                </mat-chip-set>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <mat-card-content class="mat-card-content mt-4">
+          <p
+            id="chap_chap_auto_content_subtext"
+            class="mat-card-content-subtitle">
+            {{ "chap_chap_auto_content_subtext" | translate }}
           </p>
+          <div class="guarantees-included">
+            <h5 class="guarantees-included-title">
+              <mat-icon class="mat-icon"> beenhere</mat-icon>
+              <span>{{ "covers_included" | translate }}: </span>
+            </h5>
+            <div class="guarantees-included-details">
+              <ul class="d-flex flex-column gap-0 liste-container">
+                <li id="auto-list-conten" class="list-content">
+                  <mat-icon class="mat-icon">check_circle </mat-icon>
+                  <span>{{ "chap_chap_auto_guaranty_01" | translate }} </span>
+                </li>
+
+                <li id="auto-list-conten" class="list-content">
+                  <mat-icon class="mat-icon">check_circle </mat-icon>
+                  <span>{{ "chap_chap_auto_guaranty_02" | translate }}</span>
+                </li>
+                <li id="auto-list-conten" class="list-content">
+                  <mat-icon class="mat-icon">check_circle </mat-icon>
+                  <span>{{ "chap_chap_auto_guaranty_03" | translate }}</span>
+                </li>
+              </ul>
+              <p class="more-list">{{ "other_guarantees" | translate }}</p>
+            </div>
+          </div>
         </mat-card-content>
+        <hr />
         <mat-card-footer class="mat-card-footer">
-          <mat-chip-set aria-label="Chihuahua traits">
-            <mat-chip>charming</mat-chip>
-            <mat-chip>graceful</mat-chip>
-            <mat-chip>sassy</mat-chip>
-          </mat-chip-set>
+          <div class="d-flex header-footer">
+            <div class="flex-grow-1">
+              <p class="label">{{ "annual_premium_from" | translate }}</p>
+              <h5 class="amount">9 000 FCFA</h5>
+            </div>
+
+            <div class="flex-right">
+              <p class="flex-right-text">Souscription</p>
+              <p class="flex-right-icon-content">
+                <mat-icon class="mat-icon">query_builder</mat-icon>
+                <span>5 min</span>
+              </p>
+            </div>
+          </div>
+          <div class="row d-flex justify-content-center button-group">
+            <button
+              mat-flat-button
+              color="primary"
+              id="btn-auto-subscription"
+              [routerLink]="['/AgentSales/ChapChapAuto']"
+              class="btn btn-subscription col-sm-12 col-md-12 col-lg-12 p-3">
+              <img
+                src="assets/images/icons/writing-files-icon.svg"
+                alt="simulate-rate-img"
+                width="16" />
+              <span> Souscrire </span>
+            </button>
+          </div>
         </mat-card-footer>
       </mat-card>
     </div>

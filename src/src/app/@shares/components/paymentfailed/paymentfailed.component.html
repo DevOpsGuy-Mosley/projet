@@ -1,45 +1,71 @@
 <div
   class="paiement-failed-body d-flex flex-column mb-3 justify-content-center gap-4">
-  <h4 class="d-flex align-items-center">
-    {{ "paiement_failed_header" | translate }}
-  </h4>
-
   <div
-    class="paiement-failed-content d-flex flex-column mb-3 justify-content-center gap-4">
-    <h5 class="d-flex align-items-center">
-      {{ "reload_message" | translate }}
-    </h5>
-    <p class="d-flex align-items-center">
+    class="paiement-failed-content d-flex flex-column mb-3 justify-content-center gap-2">
+    <p class="d-flex align-items-center pt-3">
       <img
         class="d-flex align-items-center"
         height="80"
         width="100"
-        src="assets/images/payment_failed.png"
-        alt="Orange money" />
+        src="assets/images/icons/error-icon.svg"
+        alt="error-icon" />
     </p>
+
+    <h4 class="d-flex align-items-center">
+      {{ "payment_failure" | translate }}
+    </h4>
+
     <div class="paiment-failed-message">
-      <p class="d-flex align-items-center">
-        {{ "paiement_failed_message" | translate }}
-      </p>
-      <p class="d-flex align-items-center">
-        {{ "reload_message" | translate }}
-      </p>
+      <div
+        class="d-flex justify-content-center text-center failed-paiment-messages-container gap-3 my-2">
+        {{ "failed_paiment_messages" | translate }}
+      </div>
+    </div>
+  </div>
+  <div class="mt-2 contact-infos">
+    <div
+      class="d-flex contact-infos-content align-items-center justify-content-start gap-3 p-3">
+      <img
+        src="assets\images\icons\globe-to-address.svg"
+        alt="globe-to-address"
+        class="img-fluid" />
+      <a href="https://www.ci.Sanlamallianz.com" target="_blank" rel="noopener">
+        www.ci.Sanlamallianz.com
+      </a>
+    </div>
+    <div
+      class="d-flex contact-infos-content align-items-center justify-content-start gap-3 p-3">
+      <img
+        src="assets\images\icons\call-icon.svg"
+        alt="call-icon"
+        class="img-fluid" />
+
+      {{ contactAllianz[1] }}
+    </div>
+    <div
+      class="d-flex contact-infos-content align-items-center justify-content-start gap-3 p-3">
+      <img
+        src="assets\images\icons\email-icon.svg"
+        alt="email-icon"
+        class="img-fluid" />
+
+      <a>{{ emailAllianz }}</a>
     </div>
   </div>
   <div
-    class="row button-content m-0 mt-4 gap-3 justify-content-end orange-page-button-container">
+    class="row button-content m-0 mt-4 gap-3 justify-content-center orange-page-button-container">
     <button
       mat-stroked-button
       color="primary"
       (click)="goBack()"
-      class="btn order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-2 col-lg-1">
+      class="btn btn-return order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4">
       {{ "btn_return" | translate }}
     </button>
     <button
       mat-flat-button
       color="primary"
       (click)="onRetry()"
-      class="btn order-sm-first order-md-last order-lg-last col-sm-12 col-md-2 col-lg-2">
+      class="btn order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4">
       {{ "retry_btn" | translate }}
     </button>
   </div>

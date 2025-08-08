@@ -6,7 +6,10 @@ import { MotorsOverallConditionComponent } from "&app/@shares/components/motors-
 import { PaymentProcessModalesComponent } from "&app/@shares/components/payment-process-modales/payment-process-modales.component";
 import { SouscriptionMotorsCorrectInfosComponent } from "&app/@shares/components/souscription-motors-correct-infos/souscription-motors-correct-infos.component";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
-import { StartMobilePaymentDto } from "&app/@shares/models/sycapay";
+import {
+  PaymentProcessData,
+  StartMobilePaymentDto,
+} from "&app/@shares/models/sycapay";
 import {
   MotorTotalValuse,
   SUBSCRIPTION_PRODUCT_TYPE,
@@ -14,7 +17,7 @@ import {
 import {
   CotationMotorcycleResp,
   SaveBeforePaymentChapChapMotorDto,
-} from "&app/agent-modules/models/chap-chap.model";
+} from "&app/agent-modules/agent-sales/models/chap-chap.model";
 import { SubscriptionService } from "&app/agent-modules/services/chap-chap/subscription/subscription.service";
 import { DatePipe } from "@angular/common";
 import { AfterViewInit, Component, Input } from "@angular/core";
@@ -113,19 +116,22 @@ export class PaymentFormsContentComponent implements AfterViewInit {
   }
 
   onSubmitPayment() {
-    const formValues = this.chapChapForms.value;
-
+    const { paymentForms, subscriptionForms } = this.chapChapForms.value;
     this.subscriptionService
-      .postSaveBeforePaymentChapChapMotor(this.startSaveBeforPaymentData)
+      .saveBeforePaymentChapChapMotorcyle(this.startSaveBeforPaymentData)
       .subscribe({
         next: (response) => {
-          const paymentProcessData = {
-            formValues,
+          const paymentProcessData: PaymentProcessData = {
+            paymentNumber: paymentForms.paymentNumber,
+            fullName: subscriptionForms.fullname,
             premiumTotalPayer: this.cotationMotorcyclesResp.premiumTotalPayer,
             numeroCotation: this.cotationMotorcyclesResp.cotationNumber,
             response: response.details,
             productType: SUBSCRIPTION_PRODUCT_TYPE.CHAP_CHAP_MOTOCYCLE,
             paymentmethodeData: this.paymentmethodeData,
+            comPayer: 0,
+            customerID: 0,
+            quoteId: 0,
           };
 
           this.dialog.open(PaymentProcessModalesComponent, {

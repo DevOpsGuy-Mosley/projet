@@ -2,9 +2,10 @@
   .row {
     .mat-card-container {
       .mat-card {
-        padding: 10px;
-        border-radius: 10px;
-        border: 1px solid #0075c9;
+        border-radius: 12.75px;
+        border: 2px solid rgba(0, 0, 0, 0.1);
+        background: #fff;
+        padding: 21px;
 
         .mat-card-header {
           .flex-shrink-1 {
@@ -20,12 +21,143 @@
           .w-100 {
             .content {
               .header-infos {
+                .title {
+                  color: #0a0a0a;
+                  font-family: "AllianzNeo-Semibold", sans-serif !important;
+                  font-size: 15.8px;
+                  font-style: normal;
+                  font-weight: 400;
+                  line-height: 24.5px; /* 155.063% */
+                }
                 .subtitle {
-                  background-color: antiquewhite;
-                  border-radius: 2px;
-                  width: 10%;
+                  .subtitle-content {
+                    border-radius: 8px;
+                    border: 1px solid rgba(0, 0, 0, 0.1);
+                    background-color: #ffffff;
+                  }
                 }
               }
+            }
+          }
+        }
+        .mat-card-content {
+          .mat-card-content-subtitle {
+            color: #717182;
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-size: 12.3px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 17.5px; /* 142.276% */
+          }
+          .guarantees-included {
+            .guarantees-included-title {
+              color: #0a0a0a;
+              font-family: "AllianzNeo-Light", sans-serif;
+              font-size: 14px;
+              font-style: normal;
+              margin-bottom: 0;
+              font-weight: 500;
+              line-height: 21px; /* 150% */
+
+              .mat-icon {
+                font-size: 1.4em;
+                position: relative;
+                top: 0.5em;
+              }
+            }
+            .guarantees-included-details {
+              font-family: "AllianzNeo-Light", sans-serif;
+              .liste-container {
+                list-style-type: none;
+                padding-left: 0;
+                .list-content {
+                  .mat-icon {
+                    color: #00a63e;
+                    font-size: 1em;
+                    position: relative;
+                    top: 0.7em;
+                  }
+                  span {
+                    color: #0a0a0a;
+                    font-family: "AllianzNeo-Light", sans-serif;
+                    font-size: 12.3px;
+                    font-style: normal;
+                    font-weight: 400;
+                    line-height: 17.5px; /* 142.276% */
+                  }
+                }
+              }
+              .more-list {
+                color: #717182;
+                font-family: "AllianzNeo-Light", sans-serif;
+                font-size: 12.3px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 17.5px; /* 142.276% */
+              }
+            }
+          }
+        }
+        .mat-card-footer {
+          .header-footer {
+            .flex-grow-1 {
+              .label {
+                color: #717182;
+                font-family: "AllianzNeo-Light", sans-serif;
+                font-size: 12.3px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 17.5px; /* 142.276% */
+                margin-bottom: 0;
+              }
+              .amount {
+                color: #030213;
+                font-family: "AllianzNeo-Light", sans-serif;
+                font-size: 21px;
+                font-style: normal;
+                font-weight: 700;
+                line-height: 28px; /* 133.333% */
+              }
+            }
+            .flex-right {
+              .flex-right-text {
+                color: #717182;
+                text-align: right;
+                font-family: "AllianzNeo-Light", sans-serif;
+                font-size: 10.5px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 14px; /* 133.333% */
+                margin-bottom: 0;
+              }
+              .flex-right-icon-content {
+                color: #0a0a0a;
+                text-align: right;
+                font-family: "AllianzNeo-Light", sans-serif;
+                font-size: 10.5px;
+                font-style: normal;
+                font-weight: 400;
+                line-height: 14px; /* 133.333% */
+                .mat-icon {
+                  font-size: 1em;
+                  position: relative;
+                  top: 1.6em;
+                  right: 0.5em;
+                }
+              }
+            }
+          }
+          .button-group {
+            .btn-subscription {
+              border-radius: 6.75px;
+              background: var(--Primary-Sanlam-Blue, #0075c9);
+              color: #fff;
+              text-align: center;
+              font-family: "AllianzNeo-Light", sans-serif;
+              font-size: 13px;
+              font-style: normal;
+              font-weight: 400;
+              line-height: 17.5px; /* 142.276% */
             }
           }
         }

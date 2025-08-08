@@ -25,6 +25,7 @@ import { CheckedValableAcountModaleComponent } from "../checked-valable-acount-m
 
 import { MatAutocompleteModule } from "@angular/material/autocomplete";
 import { MatSelectModule } from "@angular/material/select";
+import { MobilePaymentMethodViewsComponent } from "../../../@shares/components/mobile-payment-method-views/mobile-payment-method-views.component";
 
 @NgModule({
   declarations: [
@@ -47,7 +48,6 @@ import { MatSelectModule } from "@angular/material/select";
     CdkAccordionModule,
     MatDialogModule,
     HttpClientModule,
-
     MatSelectModule,
     SharedModule,
     TranslateModule.forRoot({
@@ -57,6 +57,7 @@ import { MatSelectModule } from "@angular/material/select";
         deps: [HttpClient],
       },
     }),
+    MobilePaymentMethodViewsComponent,
   ],
   providers: [
     TranslationService,
