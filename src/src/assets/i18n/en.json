@@ -1406,6 +1406,7 @@
   "active_acount_warning": "This account cannot be found! Please make sure you enter the correct information.",
   "update_Customer_warning": "Impossible to update this client!! the email already exists",
   "assurance_mrh_subtitle": "Secure your home and belongings",
+  "assurance_pack_obseque_subtitle": "Cover up and enjoy yourself to the fullest—we're here for you!",
   "quote-getquote-mrh": "Multirisque Habitation",
   "quote-getquote-molo-molo": "Molo-Molo quote",
   "contract_duration_warning_message": "Please select the Contract duration",
@@ -1736,5 +1737,13 @@
   "EditLead": "Edit Lead",
   "lead_create_phone_no_exist": "This phone number is already linked to another prospect. Please enter an email address or change the number.",
   "errors_lead_create_phone_no_exist_title": "Error: number already in use.",
-  "incorrect_marketvalue_errors": "Market value must not be less than replacement value. Please correct your entry."
+  "incorrect_marketvalue_errors": "Market value must not be less than replacement value. Please correct your entry.",
+  "pack_obsceque_header_image_text": "You choose to ease the financial burden of funerals",
+  "assurance_pack_obsceque_subtile": "When faced with life's uncertainties, it is important to plan ahead. To protect your loved ones and ease the burden of funeral expenses, PACK OBSEQUES guarantees the payment of a lump sum in the event of death or permanent total disability.",
+  "first_pack_obsceque_guarantees": "Payment of a cash benefit to the main insured person, as applicable, to the beneficiaries or to the entitled parties, in the event of death or total and permanent disability.",
+  "second_pack_obsceque_guarantees": "Whole life coverage as long as the insured remains alive during the premium payment period.",
+  "what_are_different_options": "What are the different options ?",
+  "pack_obsceque_subscription_options_1": "BRONZE with a capital of 300,000 FCFA",
+  "pack_obsceque_subscription_options_2": "SILVER with a capital of 500,000 FCFA",
+  "pack_obsceque_subscription_options_3": "OR with a capital of 1,000,000 FCFA"
 }

@@ -1,0 +1,127 @@
+<div class="products-brochure-view-pack-obseque mt-5">
+  <div class="row m-0 flex-fill">
+    <div class="col-12 col-md-6 card-container">
+      <div class="card-content pb-4">
+        <img
+          mat-card-image
+          id="product-pack-obsceque-image"
+          src="assets\images\pack-obsceque-image.png"
+          alt="pack-obsceque-image"
+          width="100%"
+          style="padding: 1px; border-radius: 20px" />
+        <h2 class="title pt-4 p-3" id="assurance-pack-obsceque-title">
+          {{ "pack_obsceque_header_image_text" | translate }}
+        </h2>
+        <p class="subtitle p-3" id="assurance-pack-obsceque-subtile">
+          {{ "assurance_pack_obsceque_subtile" | translate }}
+        </p>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-6 accordion-block">
+      <div class="accordion-container">
+        <mat-accordion multi class="mat-accordion agent-mandataire-accordion">
+          <mat-expansion-panel class="color mat-expansion-panel">
+            <mat-expansion-panel-header
+              class="mat-expansion-panel-header mat-expansion-panel-header-items">
+              <mat-panel-title
+                id="what-are-guarantees"
+                class="question mat-panel-title">
+                {{ "what_are_guarantees" | translate }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-label class="label">
+           
+              <p id="first-pack-obsceque-guarantees-description">
+                {{ "first_pack_obsceque_guarantees" | translate }}
+              </p>
+
+              <br />
+             
+              <p id="second-pack-obsceque-guarantees-description">
+                {{ "second_pack_obsceque_guarantees" | translate }}
+              </p>
+            </mat-label>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion multi class="mat-accordion agent-mandataire-accordion">
+          <mat-expansion-panel class="color mat-expansion-panel">
+            <mat-expansion-panel-header
+              class="mat-expansion-panel-header mat-expansion-panel-header-items">
+              <mat-panel-title
+                id="who-can-subscribe-to-molo-molo"
+                class="question mat-panel-title">
+                {{ "what_are_different_options" | translate }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-label class="label">
+              <br />
+              <ul  id="subscription-options">
+                  <li class="mb-2">
+                    {{ "pack_obsceque_subscription_options_1" | translate }}
+                  </li>
+                  <li class="mb-2">
+                    {{ "pack_obsceque_subscription_options_2" | translate }}
+                  </li>
+                  <li class="mb-2">
+                    {{ "pack_obsceque_subscription_options_3" | translate }}
+                  </li>
+                </ul>   
+            </mat-label>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion multi class="mat-accordion agent-mandataire-accordion">
+          <mat-expansion-panel class="color mat-expansion-panel">
+            <mat-expansion-panel-header
+              class="mat-expansion-panel-header mat-expansion-panel-header-items">
+              <mat-panel-title
+                id="how-do-subscribe-molo-molo"
+                class="question mat-panel-title">
+                {{ "how_do_subscribe_molo_molo" | translate }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-label class="label">
+              <br />
+              <p id="how-do-subscribe-molo-molo-response">
+                {{ "how_do_subscribe_molo_molo_response" | translate }}
+              </p>
+            </mat-label>
+          </mat-expansion-panel>
+        </mat-accordion>
+
+        <mat-accordion multi class="mat-accordion agent-mandataire-accordion">
+          <mat-expansion-panel class="color mat-expansion-panel">
+            <mat-expansion-panel-header
+              class="mat-expansion-panel-header mat-expansion-panel-header-items">
+              <mat-panel-title
+                id="molo-molo-contract-enrolment-fee-question"
+                class="question mat-panel-title">
+                {{ "molo_molo__contract_enrolment_fee_question" | translate }}
+              </mat-panel-title>
+            </mat-expansion-panel-header>
+            <mat-label class="label">
+              <br />
+              <p id="molo-molo-contract-enrolment-fee-description">
+                {{ "molo_molo_contract_enrolment_fee_description" | translate }}
+              </p>
+            </mat-label>
+          </mat-expansion-panel>
+        </mat-accordion>
+      </div>
+
+      <div
+        class="button-group card-container d-flex justify-content-center ">
+        <button
+          id="get-quote-now"
+          class="btn-save get-quote-now p-4"
+          color="primary"
+          mat-button
+          (click)="onGetQuoteNow()">
+          {{ "get_quote_now" | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

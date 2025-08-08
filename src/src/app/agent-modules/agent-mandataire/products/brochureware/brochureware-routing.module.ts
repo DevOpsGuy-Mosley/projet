@@ -11,6 +11,7 @@ import { ProductBrochureViewAzsolidasComponent } from "./product-brochure-view-a
 import { ProductBrochureViewVoyageComponent } from "./product-brochure-view-voyage/product-brochure-view-voyage.component";
 import { ProductBrochureViewMrhComponent } from "./product-brochure-view-mrh/product-brochure-view-mrh.component";
 import { ProductBrochureViewMoloMoloComponent } from "./product-brochure-view-molo-molo/product-brochure-view-molo-molo.component";
+import { ProductsBrochureViewPackObsequeComponent } from "./products-brochure-view-pack-obseque/products-brochure-view-pack-obseque.component";
 
 export const routes: Routes = [
   {
@@ -53,6 +54,10 @@ export const routes: Routes = [
       {
         path: "product-brochure-view-molo-molo",
         component: ProductBrochureViewMoloMoloComponent,
+      },
+      {
+        path: "products-brochure-view-pack-obseque",
+        component: ProductsBrochureViewPackObsequeComponent,
       },
       {
         path: "quote-getquote-molo-molo",

@@ -1,0 +1,47 @@
+.products-brochure-view-pack-obseque {
+  .row {
+    .accordion-block {
+      .button-group {
+        .get-quote-now {
+          width: 100% !important;
+          background-color: #007bff !important;
+          border-radius: 8px;
+          text-align: center;
+          font-size: 16px !important;
+          font-style: normal;
+          font-weight: 500;
+          line-height: 0px !important;
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+
+          cursor: pointer;
+          transition: background-color 0.3s ease;
+
+          &:hover {
+            background-color: darken(#007bff, 10%);
+          }
+        }
+      }
+    }
+
+    .accordion-block {
+      .accordion-container {
+        .mat-accordion {
+          .mat-expansion-panel {
+            .label {
+              .ul {
+                li {
+                  color: #4b5563;
+                  font-size: 16px;
+                  font-style: normal;
+                  font-weight: 400;
+                  line-height: 130%; /* 20.8px */
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

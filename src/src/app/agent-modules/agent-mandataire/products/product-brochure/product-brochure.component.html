@@ -373,4 +373,40 @@
       </mat-card-actions>
     </mat-card>
   </div>
+  <div style="margin-top: 1em" class="col-lg-3 card-container">
+    <mat-card class="mat-card">
+      <img
+        id="assurance-pack-obseque-img"
+        mat-card-image
+        src="assets\images\pack-obsceque-image01.png"
+        alt="pack obsceque image"
+        width="100%"
+        height="110"
+        style="padding: 1px" />
+      <mat-card-title class="title" id="assurance-pack-obseque-title">
+        Pack Obsèques
+      </mat-card-title>
+      <mat-card-subtitle class="subtitle" id="assurance-pack-obseque-subtitle"
+        >{{ "assurance_pack_obseque_subtitle" | translate }}
+      </mat-card-subtitle>
+      <mat-card-actions class="mat-card-actions">
+        <button
+          id="assurance-pack-obseque-view-button"
+          class="btn"
+          mat-button
+          color="primary"
+          [routerLink]="['products-brochure-view-pack-obseque']">
+          {{ "view_prod" | translate }}
+        </button>
+        <button
+          id="assurance-pack-obseque-share-button"
+          class="btn"
+          color="primary"
+          mat-button
+          (click)="onShare('Pack-Obseque', '1658')">
+          {{ "share" | translate }}
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
 </div>

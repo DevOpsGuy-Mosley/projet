@@ -1400,6 +1400,7 @@
   "active_acount_warning": "Ce compte est introuvable ! Veuillez vous assurer que vous entrez les bonnes informations.",
   "update_Customer_warning": "Impossible de mettre à jour ce client!! L'email existe déjà",
   "assurance_mrh_subtitle": "Sécurisez votre maison et vos biens",
+  "assurance_pack_obseque_subtitle": "Couvrez-vous et profitez à fond, nous sommes à vos côtés !",
   "quote-getquote-mrh": "Multirisque Habitation",
   "quote-getquote-molo-molo": "Simulation Molo-Molo",
   "contract_duration_warning_message": "Veuillez selectioner la Durée du contract",
@@ -1728,5 +1729,13 @@
   "EditLead": "Modification du prospect",
   "lead_create_phone_no_exist": "Ce numéro de téléphone est déjà lié à un autre prospect. Merci de saisir une adresse e-mail ou de changer le numéro.",
   "errors_lead_create_phone_no_exist_title": "Erreur : numéro déjà utilisé.",
-  "incorrect_marketvalue_errors": "La valeur vénale ne doit pas être inférieure à la valeur à neuf. Veuillez corriger votre saisie."
+  "incorrect_marketvalue_errors": "La valeur vénale ne doit pas être inférieure à la valeur à neuf. Veuillez corriger votre saisie.",
+  "pack_obsceque_header_image_text": "Vous faites le choix d'alléger la charge financière des obsèques",
+  "assurance_pack_obsceque_subtile": "Face aux aléas de la vie, il faut être prévoyant. Pour préserver vos proches et alléger la charge des frais funéraires, PACK OBSEQUES assure le versement d'un capital en cas de décès ou IAD (Invalidité Absolue & Définitive). Ce capital est destiné à couvrir les frais d'obsèques et à soutenir financièrement vos proches dans cette période difficile.",
+  "first_pack_obsceque_guarantees": "Le versement d’une indemnité numéraire à l’assuré principal selon le cas, aux bénéficiaires ou aux ayants droits, en cas de décès ou IAD",
+  "second_pack_obsceque_guarantees": "La couverture d’une garantie vie entière tant que l’assuré reste vivant sur la période de paiement des primes",
+  "what_are_different_options": "Quelles sont les différentes options ?",
+  "pack_obsceque_subscription_options_1": "BRONZE avec un capital de 300 000 FCFA",
+  "pack_obsceque_subscription_options_2": "ARGENT avec un capital de 500 000 FCFA",
+  "pack_obsceque_subscription_options_3": "OU avec un capital de 1 000 000 FCFA"
 }
