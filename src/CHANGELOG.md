@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+### [1.76.15](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.76.14...v1.76.15) (2025-08-08)
+
+
+### Bug Fixes
+
+* **chap-chap:** fixing chap-chap motocycle anomalies fixing ([ad7afc7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/ad7afc7a597ceb4942600d503364a2f20c9e211f))
+* **voyage-subscription:** fixing voyage subscription sommary froma anomalies ([d19680a](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/d19680a69d483a13402a2fd1abe8ce011e23d01a))
+
 ### [1.76.14](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.76.13...v1.76.14) (2025-08-08)
 
 ### [1.76.13](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.76.12...v1.76.13) (2025-08-08)
