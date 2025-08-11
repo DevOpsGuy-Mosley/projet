@@ -1,22 +1,29 @@
-<div class="chap-chap-body container-fluid mt-5">
+<div class="chap-chap-body container-fluid">
   <form
-    class="form-container row"
+    class="form-container row form"
     id="chap-chap-forms"
     [formGroup]="chapChapForms">
-    <mat-horizontal-stepper linear #stepper class="form-stepper-container">
+    <mat-horizontal-stepper linear #stepper class="mat-horizontal-stepper stepper-refronte agent-stepper-container">
       <mat-step
+         class="stepper"
+        id="form-stepper"
         formGroupName="subscriptionForms"
         [stepControl]="chapChapForms.get('subscriptionForms')!"
-        label="{{ 'Sub_modl' | translate }}">
+      >
+        <h6 class="state-label mb-5">{{ "step" | translate }} 1/2</h6>
+        
         <app-subscription-forms-content
           [chapChapForms]="chapChapForms"
           (aftersubmit)="aftersubmit($event)"></app-subscription-forms-content>
       </mat-step>
 
       <mat-step
+        class="stepper"
+        id="form-stepper"
         formGroupName="paymentForms"
         [stepControl]="chapChapForms.get('paymentForms')!"
-        label="{{ 'payment' | translate }}">
+       >
+        <h6 class="state-label mb-4">{{ "step" | translate }} 2/2</h6>
         <app-payment-forms-content
           [isSubmited]="isSubmited"
           [chapChapForms]="chapChapForms"></app-payment-forms-content>

@@ -234,11 +234,15 @@ export class SubscriptionFormsContentComponent implements OnInit {
       .postChapChapCotation(this.cotationMotorcycleData)
       .subscribe((res) => {
         this.cotationData = res;
+        this.isSubmited = false;
+
         this.aftersubmit.emit(res);
       });
   }
 
-  isValidForm() {
-    return this.chapChapForms?.get("subscriptionForms")?.valid;
+  isInValidForm() {
+    return (
+      this.chapChapForms?.get("subscriptionForms")?.invalid || this.isSubmited
+    );
   }
 }

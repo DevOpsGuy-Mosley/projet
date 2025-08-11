@@ -7,9 +7,8 @@
     id="subscription-forms"
     [formGroup]="chapChapForms"
     class="form-group flex m-0 flex-fill flex-fill gap-5">
-    <div class="form-group-field flex m-0 flex-fill flex-fill gap-5">
-      <div class="row form-group flex-fill mb-0">
-        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+      <div class="row form-group-container flex-fill mb-0">
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column">
           <mat-label for="cubcapFormControl">{{
             "cub_cap" | translate
           }}</mat-label>
@@ -19,6 +18,7 @@
             <mat-select
               class="list_style"
               matNativeControl
+              placeholder="{{ 'select_field_placeholder' | translate }}"
               formControlName="cubcapFormControl">
               <mat-option
                 class="list_style"
@@ -33,7 +33,7 @@
           </mat-form-field>
         </div>
 
-        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column ">
           <mat-label for="contractDuration">{{
             "cont_length" | translate
           }}</mat-label>
@@ -60,7 +60,7 @@
             </mat-select>
           </mat-form-field>
         </div>
-        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column">
           <mat-label>{{ "rgstrn_no_orchassis" | translate }}</mat-label>
 
           <mat-form-field
@@ -78,7 +78,7 @@
           </mat-form-field>
         </div>
 
-        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column ">
           <mat-label>{{ "mke" | translate }}</mat-label>
           <mat-form-field
             formGroupName="subscriptionForms"
@@ -106,12 +106,7 @@
             </mat-error>
           </mat-form-field>
         </div>
-      </div>
-
-      <div
-        class="row flex-fill my-0 last-form-group-container"
-        style="background-color: transparent">
-        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column ">
           <mat-label>{{ "mdl" | translate }}</mat-label>
           <mat-form-field
             formGroupName="subscriptionForms"
@@ -126,7 +121,7 @@
             </mat-error>
           </mat-form-field>
         </div>
-        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column ">
           <mat-label for="fullName">{{
             "owners_fullname" | translate
           }}</mat-label>
@@ -144,7 +139,7 @@
           </mat-form-field>
         </div>
 
-        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column ">
           <mat-label for="ownerContact">{{
             "owner_contact" | translate
           }}</mat-label>
@@ -163,7 +158,7 @@
             </mat-error>
           </mat-form-field>
         </div>
-        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column ">
           <mat-label for="effDate">{{ "efft_date" | translate }}</mat-label>
           <mat-form-field
             formGroupName="subscriptionForms"
@@ -183,17 +178,15 @@
       </div>
 
       <div
-        class="row sgci-button-group forms-group-button mt-5 flex-fill justify-content-end">
+        class="row sgci-button-group forms-group-button flex-fill justify-content-end">
         <button
-          [ngClass]="{ 'valid-form': isValidForm() }"
-          [disabled]="this.chapChapForms?.get('subscriptionForms')?.invalid"
+          [ngClass]="{ 'btndisabled': isInValidForm() }"
+          [disabled]="isInValidForm()"
           mat-flat-button
           color="primary"
           class="next-button col-sm-12 col-md-12 col-lg-4 p-4 button"
           (click)="onSubmit()">
           {{ "calculate" | translate }}
         </button>
-      </div>
-    </div>
   </div>
 </div>

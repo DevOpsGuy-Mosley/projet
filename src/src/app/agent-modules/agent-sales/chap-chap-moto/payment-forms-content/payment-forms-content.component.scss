@@ -1,4 +1,5 @@
 .payment-forms-content {
+  background-color: transparent;
   form {
     .agreement-content {
       section {
@@ -113,6 +114,9 @@
     }
 
     .forms-group-button {
+      background-color: #ffffffff;
+      border-radius: 8px;
+      padding: 24px;
       .valid-form,
       .previousbtnview {
         color: #ffffff;
@@ -135,6 +139,12 @@
           }
           font-size: 12px;
         }
+        .new-btn-previews,
+        .new-btn-next {
+          @media (max-width: 900px) {
+            width: 100% !important;
+          }
+        }
       }
       .new-btn-pay-container {
         @media (max-width: 600px) {
@@ -149,6 +159,7 @@
         font-size: 12px;
         @media (max-width: 992px) {
           margin-top: 10% !important;
+          padding-bottom: 0px !important;
           width: 20% !important;
         }
 
@@ -224,12 +235,27 @@
     }
   }
   .prime-ttc-content {
+    font-family: "AllianzNeo-Bold" !important;
+    background-color: #ffffffff;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    padding: 24px;
     .mont-ttc {
       font-weight: 700;
       font-size: 24px;
       font-family: "AllianzNeo-Light";
       font-weight: 600;
       color: #0075c9;
+    }
+  }
+
+  .form-group {
+    .accordion-container,
+    .payment-container {
+      background-color: #ffffffff;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      padding-top: 24px;
     }
   }
 
