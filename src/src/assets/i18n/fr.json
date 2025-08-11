@@ -1732,10 +1732,15 @@
   "incorrect_marketvalue_errors": "La valeur vénale ne doit pas être inférieure à la valeur à neuf. Veuillez corriger votre saisie.",
   "pack_obsceque_header_image_text": "Vous faites le choix d'alléger la charge financière des obsèques",
   "assurance_pack_obsceque_subtile": "Face aux aléas de la vie, il faut être prévoyant. Pour préserver vos proches et alléger la charge des frais funéraires, PACK OBSEQUES assure le versement d'un capital en cas de décès ou IAD (Invalidité Absolue & Définitive). Ce capital est destiné à couvrir les frais d'obsèques et à soutenir financièrement vos proches dans cette période difficile.",
-  "first_pack_obsceque_guarantees": "Le versement d’une indemnité numéraire à l’assuré principal selon le cas, aux bénéficiaires ou aux ayants droits, en cas de décès ou IAD",
-  "second_pack_obsceque_guarantees": "La couverture d’une garantie vie entière tant que l’assuré reste vivant sur la période de paiement des primes",
+  "first_pack_obsceque_guarantees": "Le versement d'une indemnité numéraire à l'assuré principal selon le cas, aux bénéficiaires ou aux ayants droits, en cas de décès ou IAD",
+  "second_pack_obsceque_guarantees": "La couverture d'une garantie vie entière tant que l'assuré reste vivant sur la période de paiement des primes",
   "what_are_different_options": "Quelles sont les différentes options ?",
   "pack_obsceque_subscription_options_1": "BRONZE avec un capital de 300 000 FCFA",
   "pack_obsceque_subscription_options_2": "ARGENT avec un capital de 500 000 FCFA",
-  "pack_obsceque_subscription_options_3": "OU avec un capital de 1 000 000 FCFA"
+  "pack_obsceque_subscription_options_3": "OU avec un capital de 1 000 000 FCFA",
+  "who_can_subscribe_pack_obsceque_response": "Toute personne physique dont l'âge est compris entre 18 et 55 ans.",
+  "how_do_subscribe_question": "Comment souscrire ?",
+  "how_do_subscribe_pack_obsceque_response": "Faites une simulation via le bouton «Obtenez un devis dès maintenant» et souscrivez via diapazon en toute simplicité.",
+  "fromulas_question": "Quels sont les différentes formules ?",
+  "quote-getquote-pack-obseque": "Simulation Pack Obsèques"
 }

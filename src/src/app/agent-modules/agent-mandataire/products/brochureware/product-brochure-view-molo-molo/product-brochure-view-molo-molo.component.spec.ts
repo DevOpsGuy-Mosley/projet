@@ -223,7 +223,7 @@ describe("ProductBrochureViewMoloMoloComponent", () => {
     const navigateSpy = spyOn(router, "navigate"); // Spy on the Router's navigate method
     component.onGetQuoteNow(); // Call the method
     expect(navigateSpy).toHaveBeenCalledWith([
-      "/Mandataire/Quotes/GetQuote/quote-getquote-auto",
+      "/Mandataire/Products/Brochureware/quote-getquote-molo-molo",
     ]);
   });
 });

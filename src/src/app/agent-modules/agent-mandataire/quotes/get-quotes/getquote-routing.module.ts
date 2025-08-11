@@ -58,6 +58,13 @@ const routes: Routes = [
         loadChildren: () =>
           import("./molo-molo/molo-molo.module").then((m) => m.MoloMoloModule),
       },
+      {
+        path: "quote-getquote-pack-obseque",
+        loadChildren: () =>
+          import("./pack-obseque/pack-obseque.module").then(
+            (m) => m.PackObsequeModule,
+          ),
+      },
     ],
   },
 ];

@@ -31,13 +31,12 @@
               </mat-panel-title>
             </mat-expansion-panel-header>
             <mat-label class="label">
-           
               <p id="first-pack-obsceque-guarantees-description">
                 {{ "first_pack_obsceque_guarantees" | translate }}
               </p>
 
               <br />
-             
+
               <p id="second-pack-obsceque-guarantees-description">
                 {{ "second_pack_obsceque_guarantees" | translate }}
               </p>
@@ -50,24 +49,16 @@
             <mat-expansion-panel-header
               class="mat-expansion-panel-header mat-expansion-panel-header-items">
               <mat-panel-title
-                id="who-can-subscribe-to-molo-molo"
+                id="how-do-subscribe-pack-obsceque"
                 class="question mat-panel-title">
-                {{ "what_are_different_options" | translate }}
+                {{ "who_can_subscribe_question" | translate }}
               </mat-panel-title>
             </mat-expansion-panel-header>
             <mat-label class="label">
               <br />
-              <ul  id="subscription-options">
-                  <li class="mb-2">
-                    {{ "pack_obsceque_subscription_options_1" | translate }}
-                  </li>
-                  <li class="mb-2">
-                    {{ "pack_obsceque_subscription_options_2" | translate }}
-                  </li>
-                  <li class="mb-2">
-                    {{ "pack_obsceque_subscription_options_3" | translate }}
-                  </li>
-                </ul>   
+              <p id="how-do-subscribe-pack-obsceque-response">
+                {{ "who_can_subscribe_pack_obsceque_response" | translate }}
+              </p>
             </mat-label>
           </mat-expansion-panel>
         </mat-accordion>
@@ -77,15 +68,15 @@
             <mat-expansion-panel-header
               class="mat-expansion-panel-header mat-expansion-panel-header-items">
               <mat-panel-title
-                id="how-do-subscribe-molo-molo"
+                id="how-do-subscribe-pack-obsceque"
                 class="question mat-panel-title">
-                {{ "how_do_subscribe_molo_molo" | translate }}
+                {{ "how_do_subscribe_question" | translate }}
               </mat-panel-title>
             </mat-expansion-panel-header>
             <mat-label class="label">
               <br />
               <p id="how-do-subscribe-molo-molo-response">
-                {{ "how_do_subscribe_molo_molo_response" | translate }}
+                {{ "how_do_subscribe_pack_obsceque_response" | translate }}
               </p>
             </mat-label>
           </mat-expansion-panel>
@@ -96,23 +87,30 @@
             <mat-expansion-panel-header
               class="mat-expansion-panel-header mat-expansion-panel-header-items">
               <mat-panel-title
-                id="molo-molo-contract-enrolment-fee-question"
+                id="who-can-subscribe-to-molo-molo"
                 class="question mat-panel-title">
-                {{ "molo_molo__contract_enrolment_fee_question" | translate }}
+                {{ "fromulas_question" | translate }}
               </mat-panel-title>
             </mat-expansion-panel-header>
             <mat-label class="label">
               <br />
-              <p id="molo-molo-contract-enrolment-fee-description">
-                {{ "molo_molo_contract_enrolment_fee_description" | translate }}
-              </p>
+              <ul id="subscription-options">
+                <li class="mb-2">
+                  {{ "pack_obsceque_subscription_options_1" | translate }}
+                </li>
+                <li class="mb-2">
+                  {{ "pack_obsceque_subscription_options_2" | translate }}
+                </li>
+                <li class="mb-2">
+                  {{ "pack_obsceque_subscription_options_3" | translate }}
+                </li>
+              </ul>
             </mat-label>
           </mat-expansion-panel>
         </mat-accordion>
       </div>
 
-      <div
-        class="button-group card-container d-flex justify-content-center ">
+      <div class="button-group card-container d-flex justify-content-center">
         <button
           id="get-quote-now"
           class="btn-save get-quote-now p-4"

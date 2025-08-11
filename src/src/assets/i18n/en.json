@@ -1745,5 +1745,10 @@
   "what_are_different_options": "What are the different options ?",
   "pack_obsceque_subscription_options_1": "BRONZE with a capital of 300,000 FCFA",
   "pack_obsceque_subscription_options_2": "SILVER with a capital of 500,000 FCFA",
-  "pack_obsceque_subscription_options_3": "OR with a capital of 1,000,000 FCFA"
+  "pack_obsceque_subscription_options_3": "OR with a capital of 1,000,000 FCFA",
+  "who_can_subscribe_pack_obsceque_response": "Any individual between the ages of 18 and 55.",
+  "how_do_subscribe_question": "How do I subscribe ?",
+  "how_do_subscribe_pack_obsceque_response": "Run a simulation using the “Get a quote now” button and sign up easily via Diapazon.",
+  "fromulas_question": "What are the formulas ?",
+  "quote-getquote-pack-obseque": "Pack Obseques quote"
 }

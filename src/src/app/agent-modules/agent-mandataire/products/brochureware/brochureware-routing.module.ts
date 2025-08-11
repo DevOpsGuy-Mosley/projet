@@ -66,6 +66,13 @@ export const routes: Routes = [
             (m) => m.MoloMoloModule,
           ),
       },
+      {
+        path: "quote-getquote-pack-obseque",
+        loadChildren: () =>
+          import(
+            "../../quotes/get-quotes/pack-obseque/pack-obseque.module"
+          ).then((m) => m.PackObsequeModule),
+      },
     ],
   },
 ];
