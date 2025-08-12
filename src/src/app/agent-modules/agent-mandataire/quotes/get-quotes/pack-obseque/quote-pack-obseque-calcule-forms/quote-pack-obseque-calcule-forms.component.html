@@ -1,0 +1,202 @@
+<div
+  id="quote-calcule-form"
+  class="quote-calcule-form"
+  [formGroup]="quotePackObsequeForms">
+  <form [formGroup]="quotePackObsequeForms">
+    <h1 class="mb-5">Simulation</h1>
+    <div class="row m-0 flex-fill"  formGroupName="quoteCalculeForms">
+      <div
+        class="col-sm-12 col-md-6 col-lg-4 mb-3 d-flex flex-column form-group">
+        <mat-label
+          class="text-wrap mb-2 label d-flex justify-content-sm-start"
+          for="periodicity"
+          >{{ "periodcty" | translate }}
+          <span class="no-star">*</span>
+          </mat-label>
+        <mat-form-field
+          class="mat-form-field"
+          appearance="outline"
+          required
+         >
+          <mat-select
+            id="periodicity"
+            class="list_style"
+            matNativeControl
+            required
+           
+            placeholder="{{ 'payment_frequency_placeholder' | translate }}"
+            formControlName="periodicity">
+            @for (paymentFrequency of paymentFrequencies; track $index) {
+              <mat-option 
+                [value]="paymentFrequency.value">
+                {{ paymentFrequency.label | translate }}
+              </mat-option>
+            }
+          </mat-select>
+          <mat-error id="periodicity-rrors" *ngIf="periodicityErrors">
+            {{ periodicityErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+        <mat-label class="label mb-2"
+          >{{ "date_of_birth_insured" | translate
+          }}<span class="no-star">*</span>
+          </mat-label>
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+         >
+          <input
+            matInput
+            (click)="dateOfBirthInsured.open()"
+            (keydown)="(false)"
+            autocomplete="off"
+            [matDatepicker]="dateOfBirthInsured"
+            placeholder="dd/mm/YYYY"
+          [min]="validateDateOfBirthService.packObsequeDateOfBirthMinAsDate()"
+          [max]="validateDateOfBirthService.dateOfBirthMaxAsDAte()"
+            formControlName="dateOfBirthInsured" />
+          <mat-datepicker-toggle matSuffix [for]="dateOfBirthInsured">
+          </mat-datepicker-toggle>
+          <mat-datepicker #dateOfBirthInsured></mat-datepicker>
+
+          <mat-error class="mat-error" *ngIf="dateOfBirthInsuredErrors">
+            {{ dateOfBirthInsuredErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+        <mat-label class="label mb-2"
+          >{{ "insured_persons_number" | translate }}
+          <span class="no-star">*</span></mat-label
+        >
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+        >
+          <input
+            matInput
+            type="number"
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="insuredpersonsNumber" />
+          <mat-error
+            id="markt-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="insuredpersonsNumberErrors">
+            {{ insuredpersonsNumberErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-6 col-lg-4 mb-3 d-flex flex-column form-group m-0 flex-fill d-flex question justify-content-center flex-column"
+       >
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "has_add_spouse" | translate
+          }}<span class="no-star">*</span></mat-label
+        >
+
+        <mat-radio-group aria-label="Select an option" formControlName="hasAddSpouse">
+          <mat-chip-set
+            aria-label="Fish selection"
+            class="mat-chip-set-refronte row">
+            <mat-chip
+              value="Yes"
+              class="mat-chip text-center col-sm-12 col-md-6 col-lg-6 p-4">
+              <mat-radio-button value="OUI">
+               {{ "yes" | translate }}
+              </mat-radio-button>
+            </mat-chip>
+            <mat-chip
+              value="No"
+              class="mat-chip text-center col-sm-12 col-md-6 col-lg-6 p-4">
+              <mat-radio-button value="NON">
+                {{ "no" | translate }}
+              </mat-radio-button>
+            </mat-chip>
+          </mat-chip-set>
+          <mat-error
+            id="markt-value-errors"
+            class="mb-sm-4 mat-error"
+            *ngIf="hasAddSpouseErrors">
+            {{ hasAddSpouseErrors | translate }}
+          </mat-error>
+        </mat-radio-group>
+      </div>
+
+       <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+        <mat-label class="label mb-2">
+          {{ "spouse_date_of_birth" | translate}}
+          <span class="no-star">*</span>
+        </mat-label>
+        <mat-form-field
+          appearance="outline"
+          class="mat-form-field"
+         >
+          <input
+            matInput
+            (click)="dateOfBirthSpouse.open()"
+            (keydown)="(false)"
+            autocomplete="off"
+            [matDatepicker]="dateOfBirthSpouse"
+            placeholder="dd/mm/YYYY"
+           [max]="validateDateOfBirthService.dateOfBirthMaxAsDAte()"
+            formControlName="dateOfBirthSpouse" />
+          <mat-datepicker-toggle matSuffix [for]="dateOfBirthSpouse">
+          </mat-datepicker-toggle>
+          <mat-datepicker #dateOfBirthSpouse></mat-datepicker>
+
+          <mat-error class="mat-error" *ngIf="dateOfBirthSpouseErrors">
+            {{ dateOfBirthSpouseErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+        <mat-label class="label mb-2" for="effDate">{{
+          "efft_date" | translate
+        }}</mat-label>
+        <mat-form-field appearance="outline">
+          <input
+            matInput
+            (click)="dateEffect.open()"
+            autocomplete="off"
+            [matDatepicker]="dateEffect"
+            [min]="effectiveDateMinDate"
+            formControlName="dateEffect" />
+          <mat-datepicker-toggle matSuffix [for]="dateEffect">
+          </mat-datepicker-toggle>
+          <mat-datepicker #dateEffect></mat-datepicker>
+
+          <mat-error id="dateEffectErrors" *ngIf="dateEffectErrors">
+            {{ dateEffectErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+  </div>
+
+   <div
+      class="row m-0 flex-fill justify-content-end button-group sgci-button-group gap-4 mt-5">
+      <button
+        mat-flat-button
+        id="calculate-button"
+        [disabled]="
+          quotePackObsequeForms?.get('quoteCalculeForms')?.invalid
+        "
+        [ngClass]="{
+          btndisabled: quotePackObsequeForms?.get(
+            'quoteCalculeForms'
+          )?.invalid,
+        }"
+        (click)="onCalculate()"
+        color="primary"
+        type="button"
+        class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-3">
+        {{ "calculate" | translate }}
+      </button>
+    </div>
+  </form>
+</div>

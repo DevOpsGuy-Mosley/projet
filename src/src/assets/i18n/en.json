@@ -1750,5 +1750,15 @@
   "how_do_subscribe_question": "How do I subscribe ?",
   "how_do_subscribe_pack_obsceque_response": "Run a simulation using the “Get a quote now” button and sign up easily via Diapazon.",
   "fromulas_question": "What are the formulas ?",
-  "quote-getquote-pack-obseque": "Pack Obseques quote"
+  "quote-getquote-pack-obseque": "Pack Obseques quote",
+  "date_of_birth_insured": "Date of birth of the primary insured",
+  "date_of_birth_insured_warning_message": "Date of birth is required",
+  "insured_persons_number": "Number of insured persons",
+  "insured_persons_number_warning_message": "Please enter the number of insured persons",
+  "pack_obseque_birth_date_insured_max_warning_message": "The insured person's date of birth must be 18 years or older.",
+  "pack_obseque_birth_date_insured_min_warning_message": "The insured person's date of birth must be  55 years old or younger.",
+  "has_add_spouse": "Would you like to add your spouse?",
+  "has_add_spouse_warning_message": "Please select whether you want to add your spouse.",
+  "spouse_date_of_birth": "Spouse's date of birth",
+  "spouse_date_of_birth_warning_message": "Spouse's date of birth is required"
 }
