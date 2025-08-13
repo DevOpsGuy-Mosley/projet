@@ -1,0 +1,88 @@
+<div class="quote-pack-obseque-views">
+    
+     <form [formGroup]="quotePackObsequeForms" class="quote-pack-obseque-forms d-flex gap-4 flex-column">
+        <div  formGroupName="quoteSaveForms">
+            <h1 class="mb-5">{{"select_option" | translate}}</h1>
+            <mat-radio-group
+                class="options-container mat-radio-group-options-container"
+               formControlName="formulaOption"
+                aria-label="Select an option">
+                <div
+                    *ngFor="let option of options"
+                    class="option-card"
+                    [class.selected]="selectedOption === option.value">
+                    <mat-radio-button [checked]="selectedOption === option.value" 
+                    [value]="option" class="mat-radio-button"
+                     (change)="onOptionSelected(option)">
+                        <div class="option-content">
+                            <strong>{{ option.title }}</strong>
+                            <div>Capital : {{ formateNumbeService.formatCurrency(option.capital)  }} </div>
+                            <div>Prime : {{ formateNumbeService.formatCurrency(option.prime) }}</div>
+                        </div>
+                    </mat-radio-button>
+                </div>
+            </mat-radio-group>
+        </div>
+
+        <div class="quote-info-container mat-elevation-z1">
+            <div class="quote-info-row">
+                <div class="quote-info-item">
+                    <div class="label">{{ "periodcty" | translate }}</div>
+                    <div class="value">{{quoteCalcule?.periodicity | translate}}</div>
+                </div>
+                <div class="quote-info-item">
+                    <div class="label">{{ "date_of_birth_insured" | translate}}</div>
+                    <div class="value">{{quoteCalcule?.dateOfBirthInsured }} {{"years"| translate}}</div>
+                </div>
+                <div class="quote-info-item">
+                    <div class="label">{{ "spouse_date_of_birth" | translate }}</div>
+                    <div class="value">{{quoteCalcule?.dateOfBirthSpouse}} {{"years"| translate}}</div>
+                </div>
+                <div class="quote-info-item">
+                    <div class="label">{{"efft_date" | translate}}</div>
+                    <div class="value">{{quoteCalcule?.dateEffect}}</div>
+                </div>
+                <div class="quote-info-item">
+                <div class="label">Garanties souscrites</div>
+                <div class="value multiline">
+                    Paiement d'un capital défini en cas de décès des personnes assurées
+                </div>
+                </div>
+            </div>
+
+            <div class="quote-info-row">
+                <div class="quote-info-item">
+                <div class="label">{{ "insured_persons_number" | translate }}</div>
+                <div class="value">{{quoteCalcule?.insuredpersonsNumber}}</div>
+                </div>
+            </div>
+        </div>
+
+    <div class="row m-0 flex-fill justify-content-end mt-5 button-group">
+    <div
+      class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column form-group">
+      <button
+        mat-stroked-button
+        color="primary"
+        id="previousbtnview"
+        matStepperPrevious
+        class="p-3 previous-btn-view">
+        {{ "previs" | translate }}
+      </button>
+    </div>
+    <div
+      class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column btn-content form-group">
+      <button
+        mat-flat-button
+        color="primary"
+        type="submit"
+        id="savebtn"
+        [disabled]="quotePackObsequeForms?.invalid"
+        (click)="onSubmitSaveQuote()"
+        class="btn-save-quote p-3">
+        {{ "subscribe" | translate }}
+      </button>
+    </div>
+  </div>
+     </form>
+</div>

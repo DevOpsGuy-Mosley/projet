@@ -1,7 +1,6 @@
 <div class="pack-obseque redesign">
   <mat-horizontal-stepper
     class="mat-horizontal-stepper stepper-refronte agent-stepper-container"
-    linear
     #stepper>
     <form
       class="form-group-container"
@@ -24,8 +23,10 @@
         id="form-stepper"
         formGroupName="quoteCalculeForms"
         [stepControl]="quotePackObsequeForms.get('quoteCalculeForms')!">
-        <h6 class="state-label mb-5">{{ "step" | translate }} 1/2  </h6>
-       resultat de la cotation
+        <h6 class="state-label mb-5">{{ "step" | translate }} 2/2  </h6>
+       <app-quote-pack-obseque-views
+          [quotePackObsequeForms]="quotePackObsequeForms">
+        </app-quote-pack-obseque-views>
       </mat-step>
     </form>
   </mat-horizontal-stepper>

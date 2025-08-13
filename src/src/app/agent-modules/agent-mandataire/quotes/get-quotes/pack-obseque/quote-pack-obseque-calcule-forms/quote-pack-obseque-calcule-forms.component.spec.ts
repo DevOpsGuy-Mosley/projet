@@ -26,6 +26,8 @@ import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBi
 import { MatButtonModule } from "@angular/material/button";
 import { MatChipsModule } from "@angular/material/chips";
 import { By } from "@angular/platform-browser";
+import { PACK_OBSEQUE_OPTIONS } from "&app/@shares/constants/molo-molo";
+import { QuoteCalculeFormsData } from "&app/agent-modules/models/pack-obseque.module";
 // import { CustomDateAdapter } from "&app/@shares/mocks/CustomDateAdapterL";
 // import { CdkStepper } from "@angular/cdk/stepper";
 
@@ -74,6 +76,9 @@ describe("QuotePackObsequeCalculeFormsComponent", () => {
         insuredpersonsNumber: [0, Validators.required],
         dateOfBirthSpouse: [new Date()],
         hasAddSpouse: ["", Validators.required],
+      }),
+      quoteSaveForms: formBuilder.group({
+        formulaOption: [PACK_OBSEQUE_OPTIONS[1], Validators.required],
       }),
     });
 
@@ -272,7 +277,8 @@ describe("QuotePackObsequeCalculeFormsComponent", () => {
       spyOn(component.handleAfterCalculate, "emit");
       component.onCalculate();
       expect(component.handleAfterCalculate.emit).toHaveBeenCalledWith(
-        component.quotePackObsequeForms.value.quoteCalculeForms,
+        component.quotePackObsequeForms.value
+          .quoteCalculeForms as QuoteCalculeFormsData,
       );
     });
 
@@ -296,7 +302,8 @@ describe("QuotePackObsequeCalculeFormsComponent", () => {
       spyOn(component.handleAfterCalculate, "emit");
       component.onCalculate();
       expect(component.handleAfterCalculate.emit).toHaveBeenCalledWith(
-        component.quotePackObsequeForms.value.quoteCalculeForms,
+        component.quotePackObsequeForms.value
+          .quoteCalculeForms as QuoteCalculeFormsData,
       );
     });
   });

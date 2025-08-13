@@ -1,10 +1,12 @@
 /* eslint-disable prettier/prettier */
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { TranslationService } from "&app/@core/utils";
-import { QuotePackObsequeFormsSteperForms } from "&app/agent-modules/models/pack-obseque.module";
+import { PACK_OBSEQUE_OPTIONS } from "&app/@shares/constants/molo-molo";
+import { QuoteCalculeFormsData, QuotePackObsequeFormsSteperForms } from "&app/agent-modules/models/pack-obseque.module";
 import { Component, OnInit, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatStepper } from "@angular/material/stepper";
+import { QuotePackObsequeViewsComponent } from "./quote-pack-obseque-views/quote-pack-obseque-views.component";
 
 @Component({
   selector: "app-pack-obseque",
@@ -15,6 +17,11 @@ export class PackObsequeComponent implements OnInit {
   quotePackObsequeForms: FormGroup<QuotePackObsequeFormsSteperForms>;
   maxiDate: Date = new Date();
   @ViewChild("stepper") myStepper: MatStepper;
+
+  @ViewChild(QuotePackObsequeViewsComponent)
+    quotePackObsequeViewsComponent: QuotePackObsequeViewsComponent;
+  
+
 
   constructor(private fb: FormBuilder,   
       private translationService: TranslationService,
@@ -38,20 +45,21 @@ export class PackObsequeComponent implements OnInit {
         dateOfBirthSpouse : [new Date(this.validateDateOfBirthService.dateOfBirthMaxAsDAte())],
         hasAddSpouse: ["NON", Validators.required],
       }),
-    
+    quoteSaveForms: this.fb.group({
+        formulaOption: [PACK_OBSEQUE_OPTIONS[1], Validators.required],
+    })
     });
   }
 
 
-  handleAfterCalculate(event: unknown) {
-    console.log("Calculated Data:", event);
+  handleAfterCalculate(quoteCalcule: QuoteCalculeFormsData) {
+    console.log("Calculated Data:", quoteCalcule);
     // Handle the calculated data as needed
-
-    if (event) {
-     
-      setTimeout(() => {
-        this.myStepper.selectedIndex = 2;
-      }, 1);
-    }
+      if(quoteCalcule) {
+            this.quotePackObsequeViewsComponent.handledQuoteInfo(quoteCalcule);
+            setTimeout(() => {
+              this.myStepper.selectedIndex = 1;
+            }, 1);
+      }
   }
 }

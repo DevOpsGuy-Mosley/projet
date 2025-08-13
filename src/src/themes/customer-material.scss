@@ -500,6 +500,43 @@ input::-webkit-inner-spin-button {
     color: #0075c9;
   }
 }
+
+.mat-radio-group-options-container {
+  box-sizing: content-box !important;
+
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled
+    + .mdc-radio__background
+    .mdc-radio__inner-circle {
+    border-color: #0075c9 !important;
+  }
+
+  .mat-mdc-radio-button
+    .mdc-radio
+    .mdc-radio__native-control:enabled:checked
+    + .mdc-radio__background
+    .mdc-radio__outer-circle {
+    border-color: #0075c9 !important;
+  }
+
+  .mat-mdc-radio-button .mdc-radio {
+    padding: calc((var(--mdc-radio-state-layer-size) - 20px) / 2);
+    margin-left: 0;
+    margin-right: auto;
+    padding-left: 4px;
+    padding-right: 0;
+    order: 0;
+  }
+
+  .mdc-form-field {
+    display: flex;
+    align-items: center;
+    vertical-align: middle;
+    flex-direction: column-reverse;
+    justify-content: start;
+  }
+}
 .sgci-mat-radio-group {
   .mat-mdc-radio-button
     .mdc-radio

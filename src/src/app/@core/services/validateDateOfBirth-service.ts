@@ -49,4 +49,11 @@ export class ValidateDateOfBirthService {
       today.getDate(),
     );
   }
+
+  getAge(dateOfBirth: Date) {
+    const today = new Date();
+    const birthDate = new Date(dateOfBirth);
+    const age = today.getFullYear() - birthDate.getFullYear();
+    return age.toString();
+  }
 }

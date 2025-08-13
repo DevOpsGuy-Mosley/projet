@@ -1,6 +1,9 @@
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
 import { PAYMENT_FREQUENCY } from "&app/@shares/constants/molo-molo";
-import { QuotePackObsequeFormsSteperForms } from "&app/agent-modules/models/pack-obseque.module";
+import {
+  QuoteCalculeFormsData,
+  QuotePackObsequeFormsSteperForms,
+} from "&app/agent-modules/models/pack-obseque.module";
 import { CommonModule } from "@angular/common";
 import { Component, EventEmitter, Inject, Input, Output } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
@@ -15,6 +18,7 @@ import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatSelectModule } from "@angular/material/select";
+import { MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
@@ -31,6 +35,7 @@ import { TranslateModule } from "@ngx-translate/core";
     MatDatepickerModule,
     MatDatepickerModule,
     MatRadioModule,
+    MatStepperModule,
     MatChipsModule,
   ],
   templateUrl: "./quote-pack-obseque-calcule-forms.component.html",
@@ -42,8 +47,8 @@ export class QuotePackObsequeCalculeFormsComponent {
   effectiveDateMinDate: Date = new Date();
   paymentFrequencies = PAYMENT_FREQUENCY;
 
-  @Output() handleAfterCalculate: EventEmitter<unknown> =
-    new EventEmitter<unknown>();
+  @Output() handleAfterCalculate: EventEmitter<QuoteCalculeFormsData> =
+    new EventEmitter<QuoteCalculeFormsData>();
 
   constructor(
     private dateAdapter: DateAdapter<Date>,
@@ -140,7 +145,7 @@ export class QuotePackObsequeCalculeFormsComponent {
 
   onCalculate() {
     const formData = this.quotePackObsequeForms.value.quoteCalculeForms;
-    console.log("Form Data:", formData);
-    this.handleAfterCalculate.emit(formData);
+
+    this.handleAfterCalculate.emit(formData as QuoteCalculeFormsData);
   }
 }

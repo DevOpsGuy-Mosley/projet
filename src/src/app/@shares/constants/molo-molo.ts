@@ -271,3 +271,9 @@ export const RELATIONS_SHIP_CODE = [
   { value: RelationshipCode.Grandson, label: "g_son" },
   { value: RelationshipCode.Other, label: "Other" },
 ];
+
+export const PACK_OBSEQUE_OPTIONS = [
+  { value: 1, title: "Option 1", capital: 1000000, prime: 23360 },
+  { value: 2, title: "Option 2", capital: 500000, prime: 11680 },
+  { value: 3, title: "Option 3", capital: 300000, prime: 7010 },
+];

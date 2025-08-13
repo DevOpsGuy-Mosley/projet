@@ -1760,5 +1760,6 @@
   "has_add_spouse": "Would you like to add your spouse?",
   "has_add_spouse_warning_message": "Please select whether you want to add your spouse.",
   "spouse_date_of_birth": "Spouse's date of birth",
-  "spouse_date_of_birth_warning_message": "Spouse's date of birth is required"
+  "spouse_date_of_birth_warning_message": "Spouse's date of birth is required",
+  "select_option": "Select an option"
 }

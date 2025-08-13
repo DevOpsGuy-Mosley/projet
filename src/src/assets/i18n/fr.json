@@ -1752,5 +1752,6 @@
   "has_add_spouse": "Voulez-vous ajouter votre conjoint(e)?",
   "has_add_spouse_warning_message": "Veuillez répondre à cette question",
   "spouse_date_of_birth": "Date de naissance  conjoint(e)",
-  "spouse_date_of_birth_warning_message": "Date de naissance conjoint(e) est obligatoire"
+  "spouse_date_of_birth_warning_message": "Date de naissance conjoint(e) est obligatoire",
+  "select_option": "Sélectionner une option"
 }
