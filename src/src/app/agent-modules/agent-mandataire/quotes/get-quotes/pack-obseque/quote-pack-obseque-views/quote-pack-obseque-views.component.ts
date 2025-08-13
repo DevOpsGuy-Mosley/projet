@@ -1,6 +1,6 @@
+import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { FormateNumbeService } from "&app/@core/services/formte-number.service";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
-import { changeDateSeparator } from "&app/@core/utils/format-date";
 import { PACK_OBSEQUE_OPTIONS } from "&app/@shares/constants/molo-molo";
 import {
   QuoteCalcule,
@@ -8,16 +8,23 @@ import {
   QuoteOption,
   QuotePackObsequeFormsSteperForms,
 } from "&app/agent-modules/models/pack-obseque.module";
-import { CommonModule, DatePipe } from "@angular/common";
+import { CommonModule } from "@angular/common";
 import { Component, Input } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatRadioModule } from "@angular/material/radio";
+import { MatStepperModule } from "@angular/material/stepper";
 import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
   selector: "app-quote-pack-obseque-views",
   standalone: true,
-  imports: [TranslateModule, CommonModule, ReactiveFormsModule, MatRadioModule],
+  imports: [
+    TranslateModule,
+    CommonModule,
+    ReactiveFormsModule,
+    MatRadioModule,
+    MatStepperModule,
+  ],
   templateUrl: "./quote-pack-obseque-views.component.html",
   styleUrl: "./quote-pack-obseque-views.component.scss",
 })
@@ -26,11 +33,6 @@ export class QuotePackObsequeViewsComponent {
 
   selectedOption = 2;
 
-  mainAge = 24;
-  spouseAge = 22;
-  guarantees = `Paiement d'un capital défini en cas de décès des personnes assurées`;
-  insuredCount = 5;
-
   options = PACK_OBSEQUE_OPTIONS;
 
   quoteCalcule: QuoteCalcule;
@@ -38,25 +40,24 @@ export class QuotePackObsequeViewsComponent {
   constructor(
     public formateNumbeService: FormateNumbeService,
     private validateDateOfBirthService: ValidateDateOfBirthService,
-    private datepipe: DatePipe,
+    private datePipeTransformService: DatePipeTransformService,
   ) {}
 
   handledQuoteInfo(quoteCalculeForms: QuoteCalculeFormsData) {
     this.quoteCalcule = {
-      periodicity: quoteCalculeForms.periodicity,
+      periodicity: quoteCalculeForms?.periodicity,
       dateOfBirthInsured: this.validateDateOfBirthService.getAge(
-        quoteCalculeForms.dateOfBirthInsured,
+        quoteCalculeForms?.dateOfBirthInsured,
       ),
-      dateEffect: changeDateSeparator(
-        quoteCalculeForms.dateEffect,
-        this.datepipe,
+      dateEffect: this.datePipeTransformService.dateTransfom(
+        quoteCalculeForms?.dateEffect,
         "dd/MM/YYYY",
       ),
-      insuredpersonsNumber: quoteCalculeForms.insuredpersonsNumber,
+      insuredpersonsNumber: quoteCalculeForms?.insuredpersonsNumber,
       dateOfBirthSpouse: this.validateDateOfBirthService.getAge(
-        quoteCalculeForms.dateOfBirthSpouse,
+        quoteCalculeForms?.dateOfBirthSpouse,
       ),
-      hasAddSpouse: quoteCalculeForms.hasAddSpouse,
+      hasAddSpouse: quoteCalculeForms?.hasAddSpouse,
     };
   }
 
