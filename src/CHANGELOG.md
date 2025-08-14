@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.78.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.76.16...v1.78.0) (2025-08-14)
+
+
+### Features
+
+* **pack-obseque-bubscription:** subscriber forms implementation ([9d309d0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/9d309d0f6311c4a60465bcdafdeee5baf7e4892f))
+* **pack-obseque:** pack obseque brochure ([61060aa](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/61060aa0aeac4ac4212bac7802aeb9ee30051dfd))
+* **product-brochure-view-pack-obseque:** pack obseque brochure view testing ([4dce3fe](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/4dce3fea071f9f9bfd178ba73a485c8a3b582b3d))
+* **quote-pack-obseque-view:** design implementation ([062d942](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/062d94207b9453fecd9a676629074c1892190338))
+* **quote-pack-obseque:** calculate forms implementation completion ([97e54a7](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/97e54a72c423c746069ce8e9cb80319d157f8c4d))
+* **quote-pack-obseque:** pack obseque routing implementation ([daf037f](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/daf037faabaf88752573a65b48817fdf779d0fcc))
+
 ## [1.77.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.76.16...v1.77.0) (2025-08-14)
 
 
