@@ -1,4 +1,5 @@
 import { FormControl, FormGroup } from "@angular/forms";
+import { Files } from "./subscriptionDS";
 
 export interface QuotePackObsequeFormsSteperForms {
   quoteCalculeForms: FormGroup<QuoteCalculeForms>;
@@ -40,4 +41,19 @@ export interface QuoteOption {
   title: string;
   capital: number;
   prime: number;
+}
+
+export interface SubscriptionPackObsequeForms {
+  subscriberForms: FormGroup<SubscriberForms>;
+}
+
+export interface SubscriberForms {
+  identityDocType: FormControl<string>;
+  identityDoc: FormControl<Files>;
+  subscriberFullname: FormControl<string>;
+  subscriberPhone: FormControl<string>;
+  subscriberEmail: FormControl<string>;
+  subscriberPartNumber: FormControl<string>;
+  subscriberDateOfBirth: FormControl<string>;
+  subscriberProfesion: FormControl<string>;
 }

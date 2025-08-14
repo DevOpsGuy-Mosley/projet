@@ -3,9 +3,30 @@ import { CommonModule } from "@angular/common";
 
 import { SubscriptionPackObsequeRoutingModule } from "./subscription-pack-obseque-routing.module";
 import { SubscriptionPackObsequeComponent } from "./subscription-pack-obseque.component";
+import { MatStepperModule } from "@angular/material/stepper";
+import { ReactiveFormsModule } from "@angular/forms";
+import { HttpLoaderFactory } from "&app/app.module";
+import { HttpClient } from "@angular/common/http";
+import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
+import { SubscriberFormsComponent } from "./subscriber-forms/subscriber-forms.component";
+import { TranslationService } from "&app/@core/utils";
 
 @NgModule({
   declarations: [SubscriptionPackObsequeComponent],
-  imports: [CommonModule, SubscriptionPackObsequeRoutingModule],
+  imports: [
+    CommonModule,
+    SubscriptionPackObsequeRoutingModule,
+    MatStepperModule,
+    ReactiveFormsModule,
+    TranslateModule.forRoot({
+      loader: {
+        provide: TranslateLoader,
+        useFactory: HttpLoaderFactory,
+        deps: [HttpClient],
+      },
+    }),
+    SubscriberFormsComponent,
+  ],
+  providers: [TranslationService],
 })
 export class SubscriptionPackObsequeModule {}

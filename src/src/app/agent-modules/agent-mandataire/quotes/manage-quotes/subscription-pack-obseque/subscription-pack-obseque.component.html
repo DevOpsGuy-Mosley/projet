@@ -1,1 +1,26 @@
-<p>subscription-pack-obseque works!</p>
+<div class="pack-obseque-stepper-forms redesign">
+  <mat-horizontal-stepper
+  style="background-color: transparent;"
+    class="mat-horizontal-stepper stepper-refronte agent-stepper-container"
+    #stepper>
+    <form
+      class="form-group-container"
+      id="regForm"
+      [formGroup]="subscriptionPackObsequeForms">
+      <mat-step class="stepper" 
+         id="form-stepper"
+         formGroupName="subscriberForms"
+        [stepControl]="subscriptionPackObsequeForms.get('subscriberForms')!">
+        <h6 class="state-label mb-4">{{ "step" | translate }} 1/2</h6>
+        <app-subscriber-forms
+            [subscriptionPackObsequeForms]="subscriptionPackObsequeForms"
+          >
+          </app-subscriber-forms>
+      </mat-step>
+      <mat-step class="stepper" id="form-stepper">
+        <h6 class="state-label mb-4">{{ "step" | translate }} 2/2</h6>
+        <p>subscription-pack-obseque works!</p>
+      </mat-step>
+    </form>
+  </mat-horizontal-stepper>
+</div>

@@ -1761,5 +1761,9 @@
   "has_add_spouse_warning_message": "Please select whether you want to add your spouse.",
   "spouse_date_of_birth": "Spouse's date of birth",
   "spouse_date_of_birth_warning_message": "Spouse's date of birth is required",
-  "select_option": "Select an option"
+  "select_option": "Select an option",
+  "download_identity_document": "Download your identity document.",
+  "download_docs": "Download here...",
+  "phone_contact": "Phone contact",
+  "write_here": "Write here"
 }

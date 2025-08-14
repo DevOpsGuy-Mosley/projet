@@ -1753,5 +1753,9 @@
   "has_add_spouse_warning_message": "Veuillez répondre à cette question",
   "spouse_date_of_birth": "Date de naissance  conjoint(e)",
   "spouse_date_of_birth_warning_message": "Date de naissance conjoint(e) est obligatoire",
-  "select_option": "Sélectionner une option"
+  "select_option": "Sélectionner une option",
+  "download_identity_document": "Téléchargez votre document d'identité.",
+  "download_docs": "Téléchargez ici...",
+  "phone_contact": "Contact  téléphonique",
+  "write_here": "Ecrire ici"
 }
