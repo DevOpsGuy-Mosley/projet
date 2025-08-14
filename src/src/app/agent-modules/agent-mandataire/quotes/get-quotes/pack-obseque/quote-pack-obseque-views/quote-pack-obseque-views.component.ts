@@ -13,6 +13,7 @@ import { Component, Input } from "@angular/core";
 import { FormGroup, ReactiveFormsModule } from "@angular/forms";
 import { MatRadioModule } from "@angular/material/radio";
 import { MatStepperModule } from "@angular/material/stepper";
+import { Router } from "@angular/router";
 import { TranslateModule } from "@ngx-translate/core";
 
 @Component({
@@ -36,11 +37,13 @@ export class QuotePackObsequeViewsComponent {
   options = PACK_OBSEQUE_OPTIONS;
 
   quoteCalcule: QuoteCalcule;
+  quoteID: string = "4782";
 
   constructor(
     public formateNumbeService: FormateNumbeService,
     private validateDateOfBirthService: ValidateDateOfBirthService,
     private datePipeTransformService: DatePipeTransformService,
+    private router: Router,
   ) {}
 
   handledQuoteInfo(quoteCalculeForms: QuoteCalculeFormsData) {
@@ -69,5 +72,8 @@ export class QuotePackObsequeViewsComponent {
     const quoteData = this.quotePackObsequeForms.get("quoteSaveForms")?.value;
     console.log("Quote Data to Save:", quoteData);
     // Here you would typically call a service to save the quote data
+    this.router.navigate([
+      `/Mandataire/Quotes/GetQuote/quote-getquote-pack-obseque/SubscriptionPackObseque/${this.quoteID}`,
+    ]);
   }
 }

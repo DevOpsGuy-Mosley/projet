@@ -179,6 +179,13 @@ const routes: Routes = [
             (m) => m.SubscriptionMoloMoloModule,
           ),
       },
+      {
+        path: "SubscriptionPackObseque/:quoteId",
+        loadChildren: () =>
+          import(
+            "./subscription-pack-obseque/subscription-pack-obseque.module"
+          ).then((m) => m.SubscriptionPackObsequeModule),
+      },
     ],
   },
 ];

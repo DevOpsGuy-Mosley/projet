@@ -102,6 +102,10 @@ export const PATH_QUOTES = {
     ROOTS_QUOTES,
     "/GetQuote/quote-getquote-molo-molo",
   ),
+  quoteGetQuotePackObseque: path(
+    ROOTS_QUOTES,
+    "/GetQuote/quote-getquote-pack-obseque",
+  ),
 
   buyQuotesEtudes: (quoteId: string) =>
     path(ROOTS_QUOTES, `/ManageQuotes/BuyQuotesEtudes/${quoteId}`),
