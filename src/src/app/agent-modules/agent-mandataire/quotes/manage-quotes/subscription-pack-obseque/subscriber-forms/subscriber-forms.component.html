@@ -1,11 +1,11 @@
 <div class="subscriber-forms">
     <form   [formGroup]="subscriptionPackObsequeForms">
         <div formGroupName="subscriberForms" class="from-group-container">
-            <div class="download-identity-document-container  pt-4 gap-2 form-group">
-                    <h5 id="insure-form-title" class="title text-start">
+           <div class="download-identity-document-container  pt-4 gap-2 form-group">
+                    <h5 id="subscriber-form-title" class="title text-start">
                     {{ "download_identity_document" | translate }}
                     </h5>
-                    <div 
+                   <div 
                         class="col-sm-12 col-md-12 p-3 col-lg-6 gap-2 d-flex flex-column form-group">
                         <mat-label class="label">
                             {{ "id_card_type" | translate }}
@@ -31,13 +31,13 @@
                             {{ "Other" | translate }}
                             </mat-option>
                         </mat-select>
-                        <!-- <mat-error *ngIf="idCardTypeControlErrors">
+                         <mat-error *ngIf="idCardTypeControlErrors">
                             {{ idCardTypeControlErrors | translate }}
-                        </mat-error> -->
+                        </mat-error> 
                         </mat-form-field>
                     </div>
 
-                    <div
+                      <div
                         class="row download-form-group form-group m-0 flex-fill justify-content-start form-group-container">
                         <div
                             class="col-sm-12 col-md-12 col-lg-6 gap-0 d-flex flex-column uploadfile-container">
@@ -77,8 +77,7 @@
                         </mat-form-field>
                     </div>
                 </div>
-            </div>
-             
+            </div>  
             <div class="row m-0 flex-fill form-group-content mt-3">
                 <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
                     <mat-label class="label mb-2">{{
@@ -89,12 +88,12 @@
                     matInput
                      placeholder="{{'type_here' | translate}}"
                     formControlName="subscriberFullname" />
-                    <!-- <mat-error
+                     <mat-error
                         id="fullname-value-errors"
                         class="mb-sm-4 mat-error"
-                        *ngIf="firstnameErrors">
-                        {{ firstnameErrors | translate }}
-                    </mat-error> -->
+                        *ngIf="fullnameErrors">
+                        {{ fullnameErrors | translate }}
+                    </mat-error> 
                     </mat-form-field>
                 </div>
 
@@ -107,12 +106,12 @@
                      matInput 
                      placeholder="{{'type_here' | translate}}"
                      formControlName="subscriberPhone" />
-                    <!-- <mat-error
+                   <mat-error
                         id="fullname-value-errors"
                         class="mb-sm-4 mat-error"
-                        *ngIf="firstnameErrors">
-                        {{ firstnameErrors | translate }}
-                    </mat-error> -->
+                        *ngIf="subscriberPhoneErrors">
+                        {{ subscriberPhoneErrors | translate }}
+                    </mat-error> 
                     </mat-form-field>
                 </div>
 
@@ -131,14 +130,14 @@
                         placeholder="dd/mm/YYYY"
                         [min]="validateDateOfBirthService.packObsequeDateOfBirthMinAsDate()"
                         [max]="validateDateOfBirthService.dateOfBirthMaxAsDAte()"
-                        formControlName="dateOfBirthInsured" />
+                        formControlName="subscriberDateOfBirth" />
                     <mat-datepicker-toggle matSuffix [for]="dateOfBirthInsured">
                     </mat-datepicker-toggle>
                     <mat-datepicker #dateOfBirthInsured></mat-datepicker>
 
-                    <!-- <mat-error class="mat-error" *ngIf="dateOfBirthInsuredErrors">
+                    <mat-error class="mat-error" *ngIf="dateOfBirthInsuredErrors">
                         {{ dateOfBirthInsuredErrors | translate }}
-                    </mat-error> -->
+                    </mat-error> 
                     </mat-form-field>
                 </div>
                 <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
@@ -150,12 +149,12 @@
                      matInput 
                      placeholder="{{'type_here' | translate}}"
                      formControlName="subscriberEmail" />
-                    <!-- <mat-error
+                     <mat-error
                         id="fullname-value-errors"
                         class="mb-sm-4 mat-error"
-                        *ngIf="firstnameErrors">
-                        {{ firstnameErrors | translate }}
-                    </mat-error> -->
+                        *ngIf="subscriberEmailErrors">
+                        {{ subscriberEmailErrors | translate }}
+                    </mat-error> 
                     </mat-form-field>
                 </div>
 
@@ -174,13 +173,13 @@
                         placeholder="{{ 'type_here' | translate }}"
                         type="text"
                         formControlName="subscriberPartNumber" />
-                    <!-- <mat-error *ngIf="idNumberControlErrors">
-                        {{ idNumberControlErrors | translate }}
-                    </mat-error> -->
+                     <mat-error *ngIf="subscriberPartNumberErrors">
+                        {{ subscriberPartNumberErrors | translate }}
+                    </mat-error> 
                     </mat-form-field>
                 </div>
                 
-                <div
+               <div
                     class="col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column form-group">
                     <mat-label class="label"
                     >{{ "profesion" | translate }}
@@ -195,13 +194,14 @@
                         placeholder="{{ 'type_here' | translate }}"
                         type="text"
                         formControlName="subscriberProfesion" />
-                    <!-- <mat-error *ngIf="idNumberControlErrors">
-                        {{ idNumberControlErrors | translate }}
-                    </mat-error> -->
+                     <mat-error *ngIf="profesionControlErrors">
+                        {{ profesionControlErrors | translate }}
+                    </mat-error> 
                     </mat-form-field>
                 </div>
 
             </div>
+       
            <div
             class="row m-0 flex-fill justify-content-end button-group sgci-button-group gap-4 mt-5">
             <button
@@ -216,7 +216,7 @@
                 class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
                 {{ "next" | translate }}
             </button>
-        </div>
+        </div> 
      </div>
     </form>
 </div>

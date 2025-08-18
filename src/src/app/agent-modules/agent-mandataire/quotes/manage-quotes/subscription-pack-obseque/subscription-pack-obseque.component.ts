@@ -27,8 +27,16 @@ export class SubscriptionPackObsequeComponent {
         identityDocType: ["", Validators.required],
         identityDoc: [FILES, Validators.required],
         subscriberFullname: ["", Validators.required],
-        subscriberPhone: ["", Validators.required],
-        subscriberEmail: ["", Validators.required],
+        subscriberPhone: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+        subscriberEmail: ["", [Validators.required, Validators.email]],
         subscriberPartNumber: ["", Validators.required],
         subscriberDateOfBirth: ["", Validators.required],
         subscriberProfesion: ["", Validators.required],
