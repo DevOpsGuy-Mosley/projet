@@ -18,6 +18,7 @@ import { MatDatepickerModule } from "@angular/material/datepicker";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
+import { MatStepperModule } from "@angular/material/stepper";
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { TranslateModule } from "@ngx-translate/core";
 
@@ -34,8 +35,8 @@ import { TranslateModule } from "@ngx-translate/core";
     MatSelectModule,
     MatOptionModule,
     MatDatepickerModule,
-    MatDatepickerModule,
     MatButtonModule,
+    MatStepperModule,
   ],
   templateUrl: "./subscriber-forms.component.html",
   styleUrl: "./subscriber-forms.component.scss",

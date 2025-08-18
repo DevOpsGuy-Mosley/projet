@@ -5,7 +5,10 @@ import { FormBuilder, ReactiveFormsModule, Validators } from "@angular/forms";
 import { FILES } from "&app/@shares/constants";
 import { By } from "@angular/platform-browser";
 import { TranslateModule, TranslateService } from "@ngx-translate/core";
-import { BrowserAnimationsModule } from "@angular/platform-browser/animations";
+import {
+  BrowserAnimationsModule,
+  NoopAnimationsModule,
+} from "@angular/platform-browser/animations";
 import { UploadFilesService } from "&app/@core/services/upload-files/upload-files.service";
 import {
   MatDatepickerInput,
@@ -16,6 +19,8 @@ import { MatInputModule } from "@angular/material/input";
 import { MAT_DATE_LOCALE, MatNativeDateModule } from "@angular/material/core";
 import { mockMatDatepickerInput } from "&app/@shares/mocks";
 import { ValidateDateOfBirthService } from "&app/@core/services/validateDateOfBirth-service";
+import { MatStepperModule } from "@angular/material/stepper";
+import { CdkStepper } from "@angular/cdk/stepper";
 
 const mockFileData = {
   doctype: 4,
@@ -61,6 +66,8 @@ describe("SubscriberFormsComponent", () => {
         MatNativeDateModule,
         MatFormFieldModule,
         MatInputModule,
+        MatStepperModule,
+        NoopAnimationsModule,
         BrowserAnimationsModule,
         TranslateModule.forRoot({}),
       ],
@@ -68,6 +75,10 @@ describe("SubscriberFormsComponent", () => {
         { provide: UploadFilesService, useValue: UploadFilesServiceSpy },
         { provide: MAT_DATE_LOCALE, useValue: "fr" },
         { provide: MatDatepickerInput, useValue: mockMatDatepickerInput },
+        {
+          provide: CdkStepper,
+          useValue: jasmine.createSpyObj("CdkStepper", ["next", "previous"]),
+        },
         {
           provide: ValidateDateOfBirthService,
           useValue: validateDateOfBirthServiceSpy,
