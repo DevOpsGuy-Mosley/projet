@@ -10,6 +10,8 @@ import { HttpClient } from "@angular/common/http";
 import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { SubscriberFormsComponent } from "./subscriber-forms/subscriber-forms.component";
 import { TranslationService } from "&app/@core/utils";
+import { InsuredMedicalQuestionnaireComponent } from "./insured-medical-questionnaire/insured-medical-questionnaire.component";
+import { SubscriptionSommaryFormsComponent } from "./subscription-sommary-forms/subscription-sommary-forms.component";
 
 @NgModule({
   declarations: [SubscriptionPackObsequeComponent],
@@ -26,6 +28,8 @@ import { TranslationService } from "&app/@core/utils";
       },
     }),
     SubscriberFormsComponent,
+    InsuredMedicalQuestionnaireComponent,
+    SubscriptionSommaryFormsComponent,
   ],
   providers: [TranslationService],
 })

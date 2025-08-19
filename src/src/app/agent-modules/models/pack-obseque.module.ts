@@ -45,6 +45,8 @@ export interface QuoteOption {
 
 export interface SubscriptionPackObsequeForms {
   subscriberForms: FormGroup<SubscriberForms>;
+  insuredMedicalQuestionnaireForms: FormGroup<InsuredMedicalQuestionnaireForms>;
+  sommaryForms: FormGroup<InsuredMedicalQuestionnaireForms & SubscriberForms>;
 }
 
 export interface SubscriberForms {
@@ -56,4 +58,26 @@ export interface SubscriberForms {
   subscriberPartNumber: FormControl<string>;
   subscriberDateOfBirth: FormControl<string>;
   subscriberProfesion: FormControl<string>;
+}
+
+export interface InsuredMedicalQuestionnaireForms {
+  insuredSizes: FormControl<number>;
+  insuredWeight: FormControl<number>;
+  hasHeartHistory: FormControl<string>;
+  seriousIllnesses: FormControl<string>;
+  hasSeriousIllnesses: FormControl<string>;
+  hasDiabetes: FormControl<string>;
+  diabetesDisease: FormControl<string>;
+  hasBronchopulmonaryDisease: FormControl<string>;
+  bronchopulmonaryDisease: FormControl<string>;
+  hasBloodDisease: FormControl<string>;
+  bloodDisease: FormControl<string>;
+  hasHepatitis: FormControl<string>;
+  hepatitis: FormControl<string>;
+  hasAllergiesAndAsthme: FormControl<string>;
+  hasHeartProblems: FormControl<string>;
+  heartProblems: FormControl<string>;
+  hasGynecologicalDiseases: FormControl<string>;
+  hasMetabolicDiseases: FormControl<string>;
+  sincereResponse: FormControl<boolean>;
 }
