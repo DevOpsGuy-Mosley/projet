@@ -1,0 +1,508 @@
+<div class="insured-medical-questionnaire">
+  <form [formGroup]="subscriptionPackObsequeForms" class="forms">
+    <div
+      formGroupName="insuredMedicalQuestionnaireForms"
+      class="from-group-container">
+      <div class="medical-questionnaire-container ps-2 pt-4 gap-2 form-group">
+        <h5 id="medical-questionnaire-title" class="title text-start">
+          {{ "medical_questionnaire_primary_insured" | translate }}
+        </h5>
+      </div>
+      <div class="row m-0 flex-fill form-group-content mb-3">
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+          <mat-label class="label mb-2">{{ "size" | translate }}</mat-label>
+          <mat-form-field appearance="outline" class="mat-form-field">
+            <input
+              matInput
+              placeholder="{{ 'type_here' | translate }}"
+              formControlName="insuredSizes" />
+            <mat-error
+              id="insuredSizes-value-errors"
+              class="mb-sm-4 mat-error"
+              *ngIf="insuredSizesErrors">
+              {{ insuredSizesErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column form-group">
+          <mat-label class="label mb-2">{{ "weight" | translate }}</mat-label>
+          <mat-form-field appearance="outline" class="mat-form-field">
+            <input
+              matInput
+              placeholder="{{ 'type_here' | translate }}"
+              formControlName="insuredWeight" />
+            <mat-error
+              id="fullname-value-errors"
+              class="mb-sm-4 mat-error"
+              *ngIf="insuredWeightErrors">
+              {{ insuredWeightErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "has_heart_history_label" | translate
+          }}<span class="no-star">*</span>
+        </mat-label>
+        <mat-radio-group
+          aria-label="Select an option"
+          formControlName="hasHeartHistory"
+          class="row m-0 flex-fill radio-group question-radio-group gap-2">
+          <mat-radio-button
+            [class.selectedhasHeartHistory]="selectedhasHeartHistory === 'YES'"
+            value="YES"
+            class="col-sm-6 col-md-4 col-lg-2 p-2 radio-button"
+            (change)="onOptionSelected('YES')">
+            {{ "yes" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            value="NO"
+            [class.selectedhasHeartHistory]="selectedhasHeartHistory === 'NO'"
+            class="col-sm-6 col-md-4 col-lg-2 radio-button p-2"
+            (change)="onOptionSelected('NO')">
+            {{ "no" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "seriousIllnesses_label_text" | translate
+          }}<span class="no-star">*</span>
+        </mat-label>
+        <mat-radio-group
+          aria-label="Select an option"
+          formControlName="hasSeriousIllnesses"
+          class="row m-0 flex-fill radio-group question-radio-group gap-2">
+          <mat-radio-button
+            [class.selectedseriousIllnesses]="
+              selectedseriousIllnesses === 'YES'
+            "
+            value="YES"
+            class="col-sm-6 col-md-4 col-lg-2 p-2 radio-button"
+            (change)="onseriousIllnessesOptionSelected('YES')">
+            {{ "yes" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            value="NO"
+            [class.selectedseriousIllnesses]="selectedseriousIllnesses === 'NO'"
+            class="col-sm-6 col-md-4 col-lg-2 radio-button p-2"
+            (change)="onseriousIllnessesOptionSelected('NO')">
+            {{ "no" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+
+        <mat-form-field
+          class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
+          appearance="outline">
+          <mat-select
+            class="list_style"
+            matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            formControlName="seriousIllnesses"
+            required>
+            <mat-option class="list_style" value="Cancer">
+              {{ "Cancer" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Sida">
+              {{ "Sida" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="quadriplegia">
+              {{ "Quadriplégie" | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="seriousIllnessesControlErrors">
+            {{ seriousIllnessesControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "diabetes_disease_label_text" | translate
+          }}<span class="no-star">*</span>
+        </mat-label>
+        <mat-radio-group
+          aria-label="Select an option"
+          formControlName="hasDiabetes"
+          class="row m-0 flex-fill radio-group question-radio-group gap-2">
+          <mat-radio-button
+            [class.selectedDiabetesDisease]="selectedDiabetesDisease === 'YES'"
+            value="YES"
+            class="col-sm-6 col-md-4 col-lg-2 p-2 radio-button"
+            (change)="onDiabetesDiseaseOptionSelected('YES')">
+            {{ "yes" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            value="NO"
+            [class.selectedDiabetesDisease]="selectedDiabetesDisease === 'NO'"
+            class="col-sm-6 col-md-4 col-lg-2 radio-button p-2"
+            (change)="onDiabetesDiseaseOptionSelected('NO')">
+            {{ "no" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+
+        <mat-form-field
+          class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
+          appearance="outline">
+          <mat-select
+            class="list_style"
+            matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            formControlName="diabetesDisease"
+            required>
+            <mat-option class="list_style" value="On insulin therapy">
+              {{ "on_insulin_therapy" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Without insulin therapy">
+              {{ "without_insulin_therapy" | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="diabetesDiseaseControlErrors">
+            {{ diabetesDiseaseControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "bronchopulmonary_disease_label_text" | translate
+          }}<span class="no-star">*</span>
+        </mat-label>
+        <mat-radio-group
+          aria-label="Select an option"
+          formControlName="hasBronchopulmonaryDisease"
+          class="row m-0 flex-fill radio-group question-radio-group gap-2">
+          <mat-radio-button
+            [class.selectedBronchopulmonaryDisease]="
+              selectedBronchopulmonaryDisease === 'YES'
+            "
+            value="YES"
+            class="col-sm-6 col-md-4 col-lg-2 p-2 radio-button"
+            (change)="onBronchopulmonaryDiseaseOptionSelected('YES')">
+            {{ "yes" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            value="NO"
+            [class.selectedBronchopulmonaryDisease]="
+              selectedBronchopulmonaryDisease === 'NO'
+            "
+            class="col-sm-6 col-md-4 col-lg-2 radio-button p-2"
+            (change)="onBronchopulmonaryDiseaseOptionSelected('NO')">
+            {{ "no" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+
+        <mat-form-field
+          class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
+          appearance="outline">
+          <mat-select
+            class="list_style"
+            matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            formControlName="bronchopulmonaryDisease"
+            required>
+            <mat-option class="list_style" value="Tuberculose">
+              {{ "tuberculosis" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Emphysema">
+              {{ "emphysema" | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="bronchopulmonaryDiseaseControlErrors">
+            {{ bronchopulmonaryDiseaseControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div
+        class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "bloodDisease_label_text" | translate
+          }}<span class="no-star">*</span>
+        </mat-label>
+        <mat-radio-group
+          aria-label="Select an option"
+          formControlName="hasBloodDisease"
+          class="row m-0 flex-fill radio-group question-radio-group gap-2">
+          <mat-radio-button
+            [class.selectedBloodDisease]="selectedBloodDisease === 'YES'"
+            value="YES"
+            class="col-sm-6 col-md-4 col-lg-2 p-2 radio-button"
+            (change)="onBloodDiseaseOptionSelected('YES')">
+            {{ "yes" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            value="NO"
+            [class.selectedBloodDisease]="selectedBloodDisease === 'NO'"
+            class="col-sm-6 col-md-4 col-lg-2 radio-button p-2"
+            (change)="onBloodDiseaseOptionSelected('NO')">
+            {{ "no" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+
+        <mat-form-field
+          class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
+          appearance="outline">
+          <mat-select
+            class="list_style"
+            matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            formControlName="bloodDisease"
+            required>
+            <mat-option class="list_style" value="AS">
+              {{ "AS" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="SC">
+              {{ "SC" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="FC">
+              {{ "FC" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="CS">
+              {{ "SS" | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="bloodDiseaseControlErrors">
+            {{ bloodDiseaseControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+      <div
+        class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "hepatitis_label_text" | translate
+          }}<span class="no-star">*</span>
+        </mat-label>
+        <mat-radio-group
+          aria-label="Select an option"
+          formControlName="hasHepatitis"
+          class="row m-0 flex-fill radio-group question-radio-group gap-2">
+          <mat-radio-button
+            [class.selectedHepatitis]="selectedHepatitis === 'YES'"
+            value="YES"
+            class="col-sm-6 col-md-4 col-lg-2 p-2 radio-button"
+            (change)="onselectedHepatitisOptionSelected('YES')">
+            {{ "yes" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            value="NO"
+            [class.selectedHepatitis]="selectedHepatitis === 'NO'"
+            class="col-sm-6 col-md-4 col-lg-2 radio-button p-2"
+            (change)="onselectedHepatitisOptionSelected('NO')">
+            {{ "no" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+
+        <mat-form-field
+          class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
+          appearance="outline">
+          <mat-select
+            class="list_style"
+            matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            formControlName="hepatitis"
+            required>
+            <mat-option class="list_style" value="A">
+              {{ "A" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="B">
+              {{ "B" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="C">
+              {{ "C" | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="hepatitisControlErrors">
+            {{ hepatitisControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "allergies_and_asthme_label" | translate
+          }}<span class="no-star">*</span>
+        </mat-label>
+        <mat-radio-group
+          aria-label="Select an option"
+          formControlName="hasAllergiesAndAsthme"
+          class="row m-0 flex-fill radio-group question-radio-group gap-2">
+          <mat-radio-button
+            [class.hasAllergiesAndAsthme]="hasAllergiesAndAsthme === 'YES'"
+            value="YES"
+            class="col-sm-6 col-md-4 col-lg-2 p-2 radio-button"
+            (change)="onHasAllergiesAndAsthmeOptionSelected('YES')">
+            {{ "yes" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            value="NO"
+            [class.hasAllergiesAndAsthme]="hasAllergiesAndAsthme === 'NO'"
+            class="col-sm-6 col-md-4 col-lg-2 radio-button p-2"
+            (change)="onHasAllergiesAndAsthmeOptionSelected('NO')">
+            {{ "no" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <div
+        class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "heart_problems_label" | translate
+          }}<span class="no-star">*</span>
+        </mat-label>
+        <mat-radio-group
+          aria-label="Select an option"
+          formControlName="hasHeartProblems"
+          class="row m-0 flex-fill radio-group question-radio-group gap-2">
+          <mat-radio-button
+            [class.selectedHeartProblems]="selectedHeartProblems === 'YES'"
+            value="YES"
+            class="col-sm-6 col-md-4 col-lg-2 p-2 radio-button"
+            (change)="onHeartProblemsOptionSelected('YES')">
+            {{ "yes" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            value="NO"
+            [class.selectedHeartProblems]="selectedHeartProblems === 'NO'"
+            class="col-sm-6 col-md-4 col-lg-2 radio-button p-2"
+            (change)="onHeartProblemsOptionSelected('NO')">
+            {{ "no" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+
+        <mat-form-field
+          class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
+          appearance="outline">
+          <mat-select
+            class="list_style"
+            matNativeControl
+            placeholder="{{ 'select_field_placeholder' | translate }}"
+            formControlName="heartProblems"
+            required>
+            <mat-option class="list_style" value="Arterial">
+              {{ "arterial" | translate }}
+            </mat-option>
+            <mat-option class="list_style" value="Rhythm disorder">
+              {{ "rhythm_disorder" | translate }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="heartProblemsControlErrors">
+            {{ heartProblemsControlErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+      </div>
+
+      <div
+        class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "has_gynecological_diseases_label" | translate
+          }}<span class="no-star">*</span>
+        </mat-label>
+        <mat-radio-group
+          aria-label="Select an option"
+          formControlName="hasGynecologicalDiseases"
+          class="row m-0 flex-fill radio-group question-radio-group gap-2">
+          <mat-radio-button
+            [class.hasGynecologicalDiseases]="
+              hasGynecologicalDiseases === 'YES'
+            "
+            value="YES"
+            class="col-sm-6 col-md-4 col-lg-2 p-2 radio-button"
+            (change)="onHasGynecologicalDiseasesOptionSelected('YES')">
+            {{ "yes" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            value="NO"
+            [class.hasGynecologicalDiseases]="hasGynecologicalDiseases === 'NO'"
+            class="col-sm-6 col-md-4 col-lg-2 radio-button p-2"
+            (change)="onHasGynecologicalDiseasesOptionSelected('NO')">
+            {{ "no" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <div
+        class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
+        <mat-label class="label d-flex justify-content-sm-start mb-2"
+          >{{ "metabolic_diseases_label" | translate
+          }}<span class="no-star">*</span>
+        </mat-label>
+        <mat-radio-group
+          aria-label="Select an option"
+          formControlName="hasMetabolicDiseases"
+          class="row m-0 flex-fill radio-group question-radio-group gap-2">
+          <mat-radio-button
+            [class.hasMetabolicDiseases]="hasMetabolicDiseases === 'YES'"
+            value="YES"
+            class="col-sm-6 col-md-4 col-lg-2 p-2 radio-button"
+            (change)="onHasMetabolicDiseasesOptionSelected('YES')">
+            {{ "yes" | translate }}
+          </mat-radio-button>
+          <mat-radio-button
+            value="NO"
+            [class.hasMetabolicDiseases]="hasMetabolicDiseases === 'NO'"
+            class="col-sm-6 col-md-4 col-lg-2 radio-button p-2"
+            (change)="onHasMetabolicDiseasesOptionSelected('NO')">
+            {{ "no" | translate }}
+          </mat-radio-button>
+        </mat-radio-group>
+      </div>
+      <div>
+        <div
+          class="col-sm-12 col-md-12 ps-3 checkbox-container col-lg-12 mb-3 d-flex flex-column m-0 flex-fill d-flex question justify-content-center flex-column">
+          <section class="section">
+            <p>
+              <mat-checkbox
+                class="checkbox"
+                formControlName="sincereResponse"
+                >{{ "sincere_response" | translate }}</mat-checkbox
+              >
+            </p>
+          </section>
+        </div>
+        <div class="row m-0 flex-fill justify-content-end mt-5 button-group">
+          <div
+            class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column form-group">
+            <button
+              mat-stroked-button
+              color="primary"
+              id="previousbtnview"
+              matStepperPrevious
+              class="p-3 previous-btn-view">
+              {{ "previs" | translate }}
+            </button>
+          </div>
+          <div
+            class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column btn-content form-group">
+            <button
+              mat-flat-button
+              matStepperNext
+              color="primary"
+              type="submit"
+              id="savebtn"
+              [ngClass]="{
+                btndisabled: subscriptionPackObsequeForms?.get(
+                  'insuredMedicalQuestionnaireForms'
+                )?.invalid,
+              }"
+              [disabled]="
+                subscriptionPackObsequeForms?.get(
+                  'insuredMedicalQuestionnaireForms'
+                )?.invalid
+              "
+              (click)="handleGotToNext()"
+              class="btn-save-quote p-3">
+              {{ "next" | translate }}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</div>

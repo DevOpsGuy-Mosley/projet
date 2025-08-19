@@ -1,0 +1,83 @@
+.insured-medical-questionnaire {
+  .forms {
+    .from-group-container {
+      .medical-questionnaire-container {
+        .title {
+          color: var(--Primary-Grey, #333e48);
+          font-family: "AllianzNeo-SemiBold", sans-serif;
+          font-size: 20px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: normal;
+        }
+      }
+
+      .form-group-content,
+      .questionform-group {
+        padding: 24px !important;
+        background: #ffffff !important;
+        border-radius: 8px;
+        .question-radio-group {
+          .selectedseriousIllnesses,
+          .selectedhasHeartHistory,
+          .selectedBronchopulmonaryDisease,
+          .selectedDiabetesDisease,
+          .selectedBloodDisease,
+          .selectedHepatitis,
+          .hasAllergiesAndAsthme,
+          .selectedHeartProblems,
+          .hasGynecologicalDiseases,
+          .hasMetabolicDiseases {
+            border: 2px solid #0075c9cf !important;
+            background-color: #89c1e938 !important;
+          }
+        }
+      }
+
+      .button-group {
+        .form-group {
+          button {
+            border-radius: 10px;
+            @media (max-width: 600px) {
+              width: 100% !important;
+            }
+          }
+          .previous-btn-view {
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 18px; /* 128.571% */
+            color: #0075c9;
+            background-color: #ffffff !important;
+            border: 1px solid #0075c9;
+            &:hover {
+              background-color: #0075c9 !important;
+              color: #ffffff;
+            }
+          }
+
+          .btn-save-quote {
+            color: #ffffff;
+            background-color: #0075c9;
+            border: 1px solid #0075c9;
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-size: 16px;
+            font-style: normal;
+            font-weight: 400;
+            line-height: 18px; /* 128.571% */
+            &:hover {
+              background-color: #005ea3;
+              color: #ffffff;
+            }
+          }
+          .btndisabled {
+            color: #ffffff !important;
+            background-color: #94bbd6 !important;
+            border: 1px solid #94b9d3 !important;
+          }
+        }
+      }
+    }
+  }
+}
