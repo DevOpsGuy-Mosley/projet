@@ -1352,3 +1352,71 @@ input::-webkit-inner-spin-button {
 .mat-horizontal-stepper-header-container {
   padding: 0px 16px !important;
 }
+
+.question-radio-group {
+  .radio-button {
+    border: 1px solid #333e48;
+    border-radius: 8px;
+  }
+  .mat-mdc-radio-button.mat-accent {
+    --mdc-radio-disabled-selected-icon-color: #000;
+    --mdc-radio-disabled-unselected-icon-color: #000;
+    --mdc-radio-unselected-hover-icon-color: #212121;
+    --mdc-radio-unselected-icon-color: rgba(0, 0, 0, 0.54);
+    --mdc-radio-unselected-pressed-icon-color: rgba(0, 0, 0, 0.54);
+    --mdc-radio-selected-focus-icon-color: #0075c9 !important;
+    --mdc-radio-selected-hover-icon-color: #0075c9 !important;
+    --mdc-radio-selected-icon-color: #0075c9 !important;
+    --mdc-radio-selected-pressed-icon-color: #0075c9 !important;
+    --mat-radio-ripple-color: #000;
+    --mat-radio-checked-ripple-color: #0075c9 !important;
+    --mat-radio-disabled-label-color: rgba(0, 0, 0, 0.38);
+  }
+
+  .mat-mdc-radio-button .mdc-radio .mdc-radio__native-control {
+    top: calc(
+      (var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) /
+        2
+    );
+    right: calc(
+      (var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) /
+        2
+    );
+    left: calc(
+      (var(--mdc-radio-state-layer-size) - var(--mdc-radio-state-layer-size)) /
+        2
+    );
+    width: 13em !important;
+    height: var(--mdc-radio-state-layer-size);
+  }
+}
+
+.checkbox-container {
+  .mdc-form-field > label {
+    margin-left: 0;
+    margin-right: auto;
+    padding-left: 4px;
+    padding-right: 0;
+    order: 0;
+    color: #0075c9 !important;
+    font-family: "AllianzNeo-Light", sans-serif;
+    font-size: 17px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 14px; /* 100% */
+  }
+
+  .mdc-checkbox
+    .mdc-checkbox__native-control:enabled:checked
+    ~ .mdc-checkbox__background,
+  .mdc-checkbox
+    .mdc-checkbox__native-control:enabled:indeterminate
+    ~ .mdc-checkbox__background,
+  .mdc-checkbox
+    .mdc-checkbox__native-control[data-indeterminate="true"]:enabled
+    ~ .mdc-checkbox__background {
+    border-color: #0075c9 !important;
+    background-color: #0075c9 !important;
+    color: #ffffff;
+  }
+}

@@ -223,22 +223,24 @@
         <mat-form-field class="col-lg-3" appearance="fill">
           <mat-toolbar>
             <img
-                id="product-voyage-image"
-                mat-card-image
-                src="assets\images\upload.svg"
-                alt="upload"
-                width="30" />
-            <input matInput 
-            [value]="this.signfilename"
-             readonly name="File" 
+              id="product-voyage-image"
+              mat-card-image
+              src="assets\images\upload.svg"
+              alt="upload"
+              width="30" />
+            <input
+              matInput
+              [value]="this.signfilename"
+              readonly
+              name="File"
               accept=".jng, .jpeg, .jpg, .pdf"
-                capture="environment" />
+              capture="environment" />
           </mat-toolbar>
           <input
             type="file"
             accept=".jng, .jpeg, .jpg, .pdf"
             #uploadControl
-             class="fileControlInput"
+            class="fileControlInput"
             (change)="signuploadChange($event)" />
         </mat-form-field>
       </div>

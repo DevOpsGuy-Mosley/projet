@@ -142,39 +142,38 @@
 
     <mat-divider class="my-4"></mat-divider>
     <div class="payment-container">
+      <div
+        class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column payment-from-group form-group">
+        <mat-label>{{ "payment_number" | translate }}</mat-label>
+        <mat-form-field appearance="outline" formGroupName="paymentForms">
+          <input
+            matInput
+            type="text"
+            placeholder="{{ 'type_here' | translate }}"
+            formControlName="paymentNumber" />
+          <mat-error *ngIf="paymentNumberErrors">
+            {{ paymentNumberErrors | translate }}
+          </mat-error>
+        </mat-form-field>
+        <div
+          *ngIf="isMethodeSelected && !isValidPhoneNumber && !isWave"
+          class="p-1 alert alert-danger unvalible-phoneNumber col-lg-4"
+          role="alert">
+          {{ "incorrect_payment_errorMessage" | translate }}!!
+        </div>
+      </div>
 
-      
-          <div class="col-sm-12 col-md-12 col-lg-6 d-flex flex-column payment-from-group form-group">
-            <mat-label>{{ "payment_number" | translate }}</mat-label>
-            <mat-form-field appearance="outline" formGroupName="paymentForms">
-              <input
-                matInput
-                type="text"
-                placeholder="{{ 'type_here' | translate }}"
-                formControlName="paymentNumber" />
-              <mat-error *ngIf="paymentNumberErrors">
-                {{ paymentNumberErrors | translate }}
-              </mat-error>
-            </mat-form-field>
-            <div
-              *ngIf="isMethodeSelected && !isValidPhoneNumber && !isWave"
-              class="p-1 alert alert-danger unvalible-phoneNumber col-lg-4"
-              role="alert">
-              {{ "incorrect_payment_errorMessage" | translate }}!!
-            </div>
-          </div>
-      
-          <div class="mobile-payment-method-views-container">
-            <app-mobile-payment-method-views
-              [isValideNumber]="!!paymentNumberErrors"
-              [phoneNumber]="
-                chapChapForms.get('paymentForms').get('paymentNumber').value
-              "
-              [isRetrocommissionNumberValid]="isRetrocommissionNumberValid"
-              (paymentmethodeSelected)="
-                getpaymentmethodeData($event)
-              "></app-mobile-payment-method-views>
-          </div>
+      <div class="mobile-payment-method-views-container">
+        <app-mobile-payment-method-views
+          [isValideNumber]="!!paymentNumberErrors"
+          [phoneNumber]="
+            chapChapForms.get('paymentForms').get('paymentNumber').value
+          "
+          [isRetrocommissionNumberValid]="isRetrocommissionNumberValid"
+          (paymentmethodeSelected)="
+            getpaymentmethodeData($event)
+          "></app-mobile-payment-method-views>
+      </div>
     </div>
 
     <mat-divider class="my-4"></mat-divider>

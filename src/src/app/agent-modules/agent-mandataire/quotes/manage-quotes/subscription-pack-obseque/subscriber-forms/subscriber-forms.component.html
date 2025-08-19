@@ -1,223 +1,218 @@
 <div class="subscriber-forms">
-    <form   [formGroup]="subscriptionPackObsequeForms">
-        <div formGroupName="subscriberForms" class="from-group-container">
-           <div class="download-identity-document-container  pt-4 gap-2 form-group">
-                    <h5 id="subscriber-form-title" class="title text-start">
-                    {{ "download_identity_document" | translate }}
-                    </h5>
-                   <div 
-                        class="col-sm-12 col-md-12 p-3 col-lg-6 gap-2 d-flex flex-column form-group">
-                        <mat-label class="label">
-                            {{ "id_card_type" | translate }}
-                            <span class="no-star">*</span>
-                        </mat-label>
-                        <mat-form-field class="mat-form-field" appearance="outline">
-                        <mat-select
-                            class="list_style"
-                            matNativeControl
-                            placeholder="{{ 'select_field_placeholder' | translate }}"
-                            formControlName="identityDocType"
-                            required>
-                            <mat-option class="list_style" value="CNI">
-                            {{ "CNI" | translate }}
-                            </mat-option>
-                            <mat-option class="list_style" value="ATTESTATION">
-                            {{ "identification_certificate" | translate }}
-                            </mat-option>
-                            <mat-option class="list_style" value="PASSPORT">
-                            {{ "passeport" | translate }}
-                            </mat-option>
-                            <mat-option class="list_style" value="NON_DEFINI">
-                            {{ "Other" | translate }}
-                            </mat-option>
-                        </mat-select>
-                         <mat-error *ngIf="idCardTypeControlErrors">
-                            {{ idCardTypeControlErrors | translate }}
-                        </mat-error> 
-                        </mat-form-field>
-                    </div>
+  <form [formGroup]="subscriptionPackObsequeForms">
+    <div formGroupName="subscriberForms" class="from-group-container">
+      <div class="download-identity-document-container pt-4 gap-2 form-group">
+        <h5 id="subscriber-form-title" class="title text-start">
+          {{ "download_identity_document" | translate }}
+        </h5>
+        <div
+          class="col-sm-12 col-md-12 p-3 col-lg-6 gap-2 d-flex flex-column form-group">
+          <mat-label class="label">
+            {{ "id_card_type" | translate }}
+            <span class="no-star">*</span>
+          </mat-label>
+          <mat-form-field class="mat-form-field" appearance="outline">
+            <mat-select
+              class="list_style"
+              matNativeControl
+              placeholder="{{ 'select_field_placeholder' | translate }}"
+              formControlName="identityDocType"
+              required>
+              <mat-option class="list_style" value="CNI">
+                {{ "CNI" | translate }}
+              </mat-option>
+              <mat-option class="list_style" value="ATTESTATION">
+                {{ "identification_certificate" | translate }}
+              </mat-option>
+              <mat-option class="list_style" value="PASSPORT">
+                {{ "passeport" | translate }}
+              </mat-option>
+              <mat-option class="list_style" value="NON_DEFINI">
+                {{ "Other" | translate }}
+              </mat-option>
+            </mat-select>
+            <mat-error *ngIf="idCardTypeControlErrors">
+              {{ idCardTypeControlErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
 
-                      <div
-                        class="row download-form-group form-group m-0 flex-fill justify-content-start form-group-container">
-                        <div
-                            class="col-sm-12 col-md-12 col-lg-6 gap-0 d-flex flex-column uploadfile-container">
-                            <mat-label id="scan-vehicle-registration-doc" class="label mb-3">{{
-                            "uploadIdDocument" | translate
-                            }}</mat-label>
+        <div
+          class="row download-form-group form-group m-0 flex-fill justify-content-start form-group-container">
+          <div
+            class="col-sm-12 col-md-12 col-lg-6 gap-0 d-flex flex-column uploadfile-container">
+            <mat-label id="scan-vehicle-registration-doc" class="label mb-3">{{
+              "uploadIdDocument" | translate
+            }}</mat-label>
 
-                            <mat-form-field
-                            appearance="outline"
-                            class="uploadfile-content">
-                            <mat-toolbar
-                                class="mat-toolbar gap-3">
-                                <img
-                                id="icon-scan"
-                                mat-card-image
-                                src="assets/images/icons/icon-scan.svg"
-                                alt="icon-scan"
-                                width="40"
-                                style="padding-right: 10px" />
-                                <input
-                                matInput
-                                value="{{ uploadIdDocumentName | translate }}"
-                                readonly
-                                name="File"
-                                accept=".jng, .jpeg, .jpg, .pdf"
-                                capture="environment"
-                                multiple />
-                            </mat-toolbar>
+            <mat-form-field appearance="outline" class="uploadfile-content">
+              <mat-toolbar class="mat-toolbar gap-3">
+                <img
+                  id="icon-scan"
+                  mat-card-image
+                  src="assets/images/icons/icon-scan.svg"
+                  alt="icon-scan"
+                  width="40"
+                  style="padding-right: 10px" />
+                <input
+                  matInput
+                  value="{{ uploadIdDocumentName | translate }}"
+                  readonly
+                  name="File"
+                  accept=".jng, .jpeg, .jpg, .pdf"
+                  capture="environment"
+                  multiple />
+              </mat-toolbar>
 
-                            <input
-                                type="file"
-                                accept=".jng, .jpeg, .jpg, .pdf"
-                                capture="environment"
-                                #uploadControl
-                                (change)="handleUploadIdDocument($event)"
-                                class="fileControlInput" />
-                        </mat-form-field>
-                    </div>
-                </div>
-            </div>  
-            <div class="row m-0 flex-fill form-group-content mt-3">
-                <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-                    <mat-label class="label mb-2">{{
-                    "full_name" | translate
-                    }}</mat-label>
-                    <mat-form-field appearance="outline" class="mat-form-field">
-                    <input 
-                    matInput
-                     placeholder="{{'type_here' | translate}}"
-                    formControlName="subscriberFullname" />
-                     <mat-error
-                        id="fullname-value-errors"
-                        class="mb-sm-4 mat-error"
-                        *ngIf="fullnameErrors">
-                        {{ fullnameErrors | translate }}
-                    </mat-error> 
-                    </mat-form-field>
-                </div>
+              <input
+                type="file"
+                accept=".jng, .jpeg, .jpg, .pdf"
+                capture="environment"
+                #uploadControl
+                (change)="handleUploadIdDocument($event)"
+                class="fileControlInput" />
+            </mat-form-field>
+          </div>
+        </div>
+      </div>
+      <div class="row m-0 flex-fill form-group-content mt-3">
+        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+          <mat-label class="label mb-2">{{
+            "full_name" | translate
+          }}</mat-label>
+          <mat-form-field appearance="outline" class="mat-form-field">
+            <input
+              matInput
+              placeholder="{{ 'type_here' | translate }}"
+              formControlName="subscriberFullname" />
+            <mat-error
+              id="fullname-value-errors"
+              class="mb-sm-4 mat-error"
+              *ngIf="fullnameErrors">
+              {{ fullnameErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
 
-                <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-                    <mat-label class="label mb-2">{{
-                    "phone_contact" | translate
-                    }}</mat-label>
-                    <mat-form-field appearance="outline" class="mat-form-field">
-                    <input
-                     matInput 
-                     placeholder="{{'type_here' | translate}}"
-                     formControlName="subscriberPhone" />
-                   <mat-error
-                        id="fullname-value-errors"
-                        class="mb-sm-4 mat-error"
-                        *ngIf="subscriberPhoneErrors">
-                        {{ subscriberPhoneErrors | translate }}
-                    </mat-error> 
-                    </mat-form-field>
-                </div>
+        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+          <mat-label class="label mb-2">{{
+            "phone_contact" | translate
+          }}</mat-label>
+          <mat-form-field appearance="outline" class="mat-form-field">
+            <input
+              matInput
+              placeholder="{{ 'type_here' | translate }}"
+              formControlName="subscriberPhone" />
+            <mat-error
+              id="fullname-value-errors"
+              class="mb-sm-4 mat-error"
+              *ngIf="subscriberPhoneErrors">
+              {{ subscriberPhoneErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
 
-                <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-                    <mat-label class="label mb-2"
-                    >{{ "date_of_birth_insured" | translate
-                    }}<span class="no-star">*</span>
-                    </mat-label>
-                    <mat-form-field appearance="outline" class="mat-form-field">
-                    <input
-                        matInput
-                        (click)="dateOfBirthInsured.open()"
-                        (keydown)="(false)"
-                        autocomplete="off"
-                        [matDatepicker]="dateOfBirthInsured"
-                        placeholder="dd/mm/YYYY"
-                        [min]="validateDateOfBirthService.packObsequeDateOfBirthMinAsDate()"
-                        [max]="validateDateOfBirthService.dateOfBirthMaxAsDAte()"
-                        formControlName="subscriberDateOfBirth" />
-                    <mat-datepicker-toggle matSuffix [for]="dateOfBirthInsured">
-                    </mat-datepicker-toggle>
-                    <mat-datepicker #dateOfBirthInsured></mat-datepicker>
+        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+          <mat-label class="label mb-2"
+            >{{ "date_of_birth_insured" | translate
+            }}<span class="no-star">*</span>
+          </mat-label>
+          <mat-form-field appearance="outline" class="mat-form-field">
+            <input
+              matInput
+              (click)="dateOfBirthInsured.open()"
+              (keydown)="(false)"
+              autocomplete="off"
+              [matDatepicker]="dateOfBirthInsured"
+              placeholder="dd/mm/YYYY"
+              [min]="
+                validateDateOfBirthService.packObsequeDateOfBirthMinAsDate()
+              "
+              [max]="validateDateOfBirthService.dateOfBirthMaxAsDAte()"
+              formControlName="subscriberDateOfBirth" />
+            <mat-datepicker-toggle matSuffix [for]="dateOfBirthInsured">
+            </mat-datepicker-toggle>
+            <mat-datepicker #dateOfBirthInsured></mat-datepicker>
 
-                    <mat-error class="mat-error" *ngIf="dateOfBirthInsuredErrors">
-                        {{ dateOfBirthInsuredErrors | translate }}
-                    </mat-error> 
-                    </mat-form-field>
-                </div>
-                <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-                    <mat-label class="label mb-2">{{
-                    "email" | translate
-                    }}</mat-label>
-                    <mat-form-field appearance="outline" class="mat-form-field">
-                    <input
-                     matInput 
-                     placeholder="{{'type_here' | translate}}"
-                     formControlName="subscriberEmail" />
-                     <mat-error
-                        id="fullname-value-errors"
-                        class="mb-sm-4 mat-error"
-                        *ngIf="subscriberEmailErrors">
-                        {{ subscriberEmailErrors | translate }}
-                    </mat-error> 
-                    </mat-form-field>
-                </div>
+            <mat-error class="mat-error" *ngIf="dateOfBirthInsuredErrors">
+              {{ dateOfBirthInsuredErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
+          <mat-label class="label mb-2">{{ "email" | translate }}</mat-label>
+          <mat-form-field appearance="outline" class="mat-form-field">
+            <input
+              matInput
+              placeholder="{{ 'type_here' | translate }}"
+              formControlName="subscriberEmail" />
+            <mat-error
+              id="fullname-value-errors"
+              class="mb-sm-4 mat-error"
+              *ngIf="subscriberEmailErrors">
+              {{ subscriberEmailErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
 
-                 <div
-                    class="col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column form-group">
-                    <mat-label class="label"
-                    >{{ "id_number" | translate }}
-                    <span class="no-star">*</span></mat-label
-                    >
-                    <mat-form-field
-                    class="mat-form-field"
-                    appearance="outline">
-                    <input
-                        required
-                        matInput
-                        placeholder="{{ 'type_here' | translate }}"
-                        type="text"
-                        formControlName="subscriberPartNumber" />
-                     <mat-error *ngIf="subscriberPartNumberErrors">
-                        {{ subscriberPartNumberErrors | translate }}
-                    </mat-error> 
-                    </mat-form-field>
-                </div>
-                
-               <div
-                    class="col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column form-group">
-                    <mat-label class="label"
-                    >{{ "profesion" | translate }}
-                    <span class="no-star">*</span></mat-label
-                    >
-                    <mat-form-field
-                    class="mat-form-field"
-                    appearance="outline">
-                    <input
-                        required
-                        matInput
-                        placeholder="{{ 'type_here' | translate }}"
-                        type="text"
-                        formControlName="subscriberProfesion" />
-                     <mat-error *ngIf="profesionControlErrors">
-                        {{ profesionControlErrors | translate }}
-                    </mat-error> 
-                    </mat-form-field>
-                </div>
+        <div
+          class="col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column form-group">
+          <mat-label class="label"
+            >{{ "id_number" | translate }}
+            <span class="no-star">*</span></mat-label
+          >
+          <mat-form-field class="mat-form-field" appearance="outline">
+            <input
+              required
+              matInput
+              placeholder="{{ 'type_here' | translate }}"
+              type="text"
+              formControlName="subscriberPartNumber" />
+            <mat-error *ngIf="subscriberPartNumberErrors">
+              {{ subscriberPartNumberErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
 
-            </div>
-       
-           <div
-            class="row m-0 flex-fill justify-content-end button-group sgci-button-group gap-4 mt-5">
-            <button
-                mat-flat-button
-                matStepperNext
-                id="calculate-button"
-                [disabled]="subscriptionPackObsequeForms?.get('subscriberForms')?.invalid"
-                [ngClass]="{
-                btndisabled: subscriptionPackObsequeForms?.get('subscriberForms')?.invalid,
-                }"
-                color="primary"
-                type="button"
-                class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
-                {{ "next" | translate }}
-            </button>
-        </div> 
-     </div>
-    </form>
+        <div
+          class="col-sm-12 col-md-6 col-lg-4 gap-2 d-flex flex-column form-group">
+          <mat-label class="label"
+            >{{ "profesion" | translate }}
+            <span class="no-star">*</span></mat-label
+          >
+          <mat-form-field class="mat-form-field" appearance="outline">
+            <input
+              required
+              matInput
+              placeholder="{{ 'type_here' | translate }}"
+              type="text"
+              formControlName="subscriberProfesion" />
+            <mat-error *ngIf="profesionControlErrors">
+              {{ profesionControlErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+
+      <div
+        class="row m-0 flex-fill justify-content-end button-group sgci-button-group gap-4 mt-5">
+        <button
+          mat-flat-button
+          matStepperNext
+          id="calculate-button"
+          [disabled]="
+            subscriptionPackObsequeForms?.get('subscriberForms')?.invalid
+          "
+          [ngClass]="{
+            btndisabled:
+              subscriptionPackObsequeForms?.get('subscriberForms')?.invalid,
+          }"
+          color="primary"
+          type="button"
+          class="next-button order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-6 col-lg-4 p-4">
+          {{ "next" | translate }}
+        </button>
+      </div>
+    </div>
+  </form>
 </div>

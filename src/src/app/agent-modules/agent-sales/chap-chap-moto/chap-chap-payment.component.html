@@ -3,15 +3,17 @@
     class="form-container row form"
     id="chap-chap-forms"
     [formGroup]="chapChapForms">
-    <mat-horizontal-stepper linear #stepper class="mat-horizontal-stepper stepper-refronte agent-stepper-container">
+    <mat-horizontal-stepper
+      linear
+      #stepper
+      class="mat-horizontal-stepper stepper-refronte agent-stepper-container">
       <mat-step
-         class="stepper"
+        class="stepper"
         id="form-stepper"
         formGroupName="subscriptionForms"
-        [stepControl]="chapChapForms.get('subscriptionForms')!"
-      >
+        [stepControl]="chapChapForms.get('subscriptionForms')!">
         <h6 class="state-label mb-5">{{ "step" | translate }} 1/2</h6>
-        
+
         <app-subscription-forms-content
           [chapChapForms]="chapChapForms"
           (aftersubmit)="aftersubmit($event)"></app-subscription-forms-content>
@@ -21,8 +23,7 @@
         class="stepper"
         id="form-stepper"
         formGroupName="paymentForms"
-        [stepControl]="chapChapForms.get('paymentForms')!"
-       >
+        [stepControl]="chapChapForms.get('paymentForms')!">
         <h6 class="state-label mb-4">{{ "step" | translate }} 2/2</h6>
         <app-payment-forms-content
           [isSubmited]="isSubmited"

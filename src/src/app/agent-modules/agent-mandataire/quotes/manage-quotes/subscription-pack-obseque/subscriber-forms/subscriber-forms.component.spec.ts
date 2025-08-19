@@ -111,6 +111,24 @@ describe("SubscriberFormsComponent", () => {
         subscriberDateOfBirth: ["", Validators.required],
         subscriberProfesion: ["", Validators.required],
       }),
+      insuredMedicalQuestionnaireForms: formBuilder.group({
+        insuredSizes: [0, Validators.required],
+        insuredWeight: [0, Validators.required],
+        hasHeartHistory: ["", Validators.required],
+        seriousIllnesses: ["", Validators.required],
+        hasDiabetes: ["", Validators.required],
+        diabetesDisease: ["", Validators.required],
+        hasBronchopulmonaryDisease: ["", Validators.required],
+        bronchopulmonaryDisease: ["", Validators.required],
+        hasBloodDisease: ["", Validators.required],
+        bloodDisease: ["", Validators.required],
+        hasHepatitis: ["", Validators.required],
+        hasAllergiesAndAsthme: ["", Validators.required],
+        hasHeartProblems: ["", Validators.required],
+        heartProblems: ["", Validators.required],
+        hasGynecologicalDiseases: ["", Validators.required],
+        hasMetabolicDiseases: ["", Validators.required],
+      }),
     });
     fixture.detectChanges();
   });
