@@ -1,8 +1,14 @@
+import { UserService } from "&app/@core/services/user-service";
 import { TranslationService } from "&app/@core/utils";
+import { CommunCheckedValableAcountModaleComponent } from "&app/@shares/components/commun-checked-valable-acount-modale/commun-checked-valable-acount-modale.component";
 import { FILES } from "&app/@shares/constants";
+import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
+import { PaymentMethod } from "&app/agent-modules/models/molo-molo.module";
 import { SubscriptionPackObsequeForms } from "&app/agent-modules/models/pack-obseque.module";
-import { Component } from "@angular/core";
+import { Component, ViewChild } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { MatDialog } from "@angular/material/dialog";
+import { MatStepper } from "@angular/material/stepper";
 
 @Component({
   selector: "app-subscription-pack-obseque",
@@ -10,11 +16,17 @@ import { FormBuilder, FormGroup, Validators } from "@angular/forms";
   styleUrl: "./subscription-pack-obseque.component.scss",
 })
 export class SubscriptionPackObsequeComponent {
+  @ViewChild("stepper") myStepper: MatStepper;
   subscriptionPackObsequeForms: FormGroup<SubscriptionPackObsequeForms>;
+
+  isRetrocommissionNumberValid: boolean;
+  paymentData: PaymentMethodeResponse;
 
   constructor(
     private translationService: TranslationService,
     private fb: FormBuilder,
+    private userService: UserService,
+    private dialog: MatDialog,
   ) {
     this.translationService.handleTranslation();
 
@@ -22,91 +34,141 @@ export class SubscriptionPackObsequeComponent {
   }
 
   handleUpdateSummaryForms() {
-    this.subscriptionPackObsequeForms.get("sommaryForms")?.patchValue({
-      identityDocType:
-        this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-          .identityDocType,
-      identityDoc:
-        this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-          .identityDoc,
-      subscriberFullname:
-        this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-          .subscriberFullname,
-      subscriberPhone:
-        this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-          .subscriberPhone,
-      subscriberEmail:
-        this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-          .subscriberEmail,
-      subscriberPartNumber:
-        this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-          .subscriberPartNumber,
-      subscriberDateOfBirth:
-        this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-          .subscriberDateOfBirth,
-      subscriberProfesion:
-        this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-          .subscriberProfesion,
-      insuredSizes: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.insuredSizes,
-      insuredWeight: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.insuredWeight,
-      hasHeartHistory: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hasHeartHistory,
-      hasSeriousIllnesses: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hasSeriousIllnesses,
-      seriousIllnesses: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.seriousIllnesses,
-      hasDiabetes: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hasDiabetes,
-      diabetesDisease: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.diabetesDisease,
-      hasBronchopulmonaryDisease: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hasBronchopulmonaryDisease,
-      bronchopulmonaryDisease: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.bronchopulmonaryDisease,
-      hasBloodDisease: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hasBloodDisease,
-      bloodDisease: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.bloodDisease,
-      hasHepatitis: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hasHepatitis,
-      hepatitis: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hepatitis,
-      hasAllergiesAndAsthme: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hasAllergiesAndAsthme,
-      hasHeartProblems: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hasHeartProblems,
-      heartProblems: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.heartProblems,
-      hasGynecologicalDiseases: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hasGynecologicalDiseases,
-      hasMetabolicDiseases: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.hasMetabolicDiseases,
-      sincereResponse: this.subscriptionPackObsequeForms.get(
-        "insuredMedicalQuestionnaireForms",
-      )?.value.sincereResponse,
-    });
+    setTimeout(() => {
+      this.myStepper.selectedIndex = 3;
+      this.checkedValableAcount();
+      this.subscriptionPackObsequeForms.get("sommaryForms")?.patchValue({
+        identityDocType:
+          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
+            .identityDocType,
+        identityDoc:
+          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
+            .identityDoc,
+        subscriberFullname:
+          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
+            .subscriberFullname,
+        subscriberPhone:
+          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
+            .subscriberPhone,
+        subscriberEmail:
+          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
+            .subscriberEmail,
+        subscriberPartNumber:
+          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
+            .subscriberPartNumber,
+        subscriberDateOfBirth:
+          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
+            .subscriberDateOfBirth,
+        subscriberProfesion:
+          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
+            .subscriberProfesion,
+        insuredSizes: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.insuredSizes,
+        insuredWeight: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.insuredWeight,
+        hasHeartHistory: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hasHeartHistory,
+        hasSeriousIllnesses: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hasSeriousIllnesses,
+        seriousIllnesses: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.seriousIllnesses,
+        hasDiabetes: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hasDiabetes,
+        diabetesDisease: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.diabetesDisease,
+        hasBronchopulmonaryDisease: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hasBronchopulmonaryDisease,
+        bronchopulmonaryDisease: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.bronchopulmonaryDisease,
+        hasBloodDisease: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hasBloodDisease,
+        bloodDisease: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.bloodDisease,
+        hasHepatitis: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hasHepatitis,
+        hepatitis: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hepatitis,
+        hasAllergiesAndAsthme: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hasAllergiesAndAsthme,
+        hasHeartProblems: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hasHeartProblems,
+        heartProblems: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.heartProblems,
+        hasGynecologicalDiseases: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hasGynecologicalDiseases,
+        hasMetabolicDiseases: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.hasMetabolicDiseases,
+        sincereResponse: this.subscriptionPackObsequeForms.get(
+          "insuredMedicalQuestionnaireForms",
+        )?.value.sincereResponse,
+        sign: "",
+        agreementTermsUse: false,
+      });
+    }, 1);
 
     console.log("Form Values:", this.subscriptionPackObsequeForms.value);
+  }
+
+  goToPayment() {
+    setTimeout(() => {
+      this.myStepper.selectedIndex = 4;
+      this.checkedValableAcount();
+    }, 1);
+  }
+
+  checkedValableAcount() {
+    const { reseauPaiement, numeroPaiement } = this.userService.getUserInfos();
+
+    const isNumeroPaiementValid = numeroPaiement && numeroPaiement !== "N/D";
+
+    const isReseauPaiementValid = reseauPaiement && reseauPaiement !== "N/D";
+    this.isRetrocommissionNumberValid =
+      isNumeroPaiementValid && isReseauPaiementValid;
+
+    if (!this.isRetrocommissionNumberValid) {
+      this.dialog.open(CommunCheckedValableAcountModaleComponent, {
+        width: "25%",
+        disableClose: true,
+      });
+    }
+  }
+
+  paymentmethodeSelected(methodSelected: PaymentMethodeResponse) {
+    this.paymentData = methodSelected;
+  }
+
+  onSubmitSubscription() {
+    if (this.subscriptionPackObsequeForms.valid) {
+      // Handle valid form submission
+      console.log(
+        "Form Submitted Successfully:",
+        this.subscriptionPackObsequeForms.value,
+      );
+    } else {
+      // Handle invalid form submission
+      console.log(
+        "Form Submission Failed:",
+        this.subscriptionPackObsequeForms.errors,
+      );
+    }
   }
 
   handledSubscriptionPackObsequeForms() {
@@ -128,6 +190,21 @@ export class SubscriptionPackObsequeComponent {
         subscriberPartNumber: ["", Validators.required],
         subscriberDateOfBirth: ["", Validators.required],
         subscriberProfesion: ["", Validators.required],
+      }),
+      insuranceInformationForms: this.fb.group({
+        relationship: ["", Validators.required],
+        insuredFirstname: ["", Validators.required],
+        insuredLastname: ["", Validators.required],
+        insuredPhone: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+        insuredBirthDate: [new Date(), Validators.required],
       }),
       insuredMedicalQuestionnaireForms: this.fb.group({
         insuredSizes: [0, Validators.required],
@@ -178,6 +255,21 @@ export class SubscriptionPackObsequeComponent {
         subscriberPartNumber: [""],
         subscriberDateOfBirth: [""],
         subscriberProfesion: [""],
+        sign: [""],
+        agreementTermsUse: [false, Validators.required],
+      }),
+      paymentForms: this.fb.group({
+        totalAmountPayable: [0, Validators.required],
+        paymentPhone: [
+          "",
+          [
+            Validators.required,
+            Validators.pattern("^[0-9]*$"),
+            Validators.minLength(10),
+            Validators.maxLength(10),
+          ],
+        ],
+        paymentMethod: [PaymentMethod.UNKNOWN],
       }),
     });
   }

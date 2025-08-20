@@ -12,10 +12,23 @@
         id="form-stepper"
         formGroupName="subscriberForms"
         [stepControl]="subscriptionPackObsequeForms.get('subscriberForms')!">
-        <h6 class="state-label mb-4">{{ "step" | translate }} 1/2</h6>
+        <h6 class="state-label mb-4">{{ "step" | translate }} 1/5</h6>
         <app-subscriber-forms
           [subscriptionPackObsequeForms]="subscriptionPackObsequeForms">
         </app-subscriber-forms>
+      </mat-step>
+      <mat-step
+        class="stepper"
+        id="form-stepper"
+        formGroupName="insuranceInformationForms"
+        [stepControl]="
+          subscriptionPackObsequeForms.get('insuranceInformationForms')!
+        ">
+        <h6 class="state-label mb-4">{{ "step" | translate }} 2/5</h6>
+        <app-subscription-insurance-information
+          [subscriptionPackObsequeForms]="
+            subscriptionPackObsequeForms
+          "></app-subscription-insurance-information>
       </mat-step>
       <mat-step
         class="stepper"
@@ -24,26 +37,41 @@
         [stepControl]="
           subscriptionPackObsequeForms.get('insuredMedicalQuestionnaireForms')!
         ">
-        <h6 class="state-label mb-4">{{ "step" | translate }} 2/2</h6>
+        <h6 class="state-label mb-4">{{ "step" | translate }} 3/5</h6>
         <app-insured-medical-questionnaire
           (handleUpdateSummaryForms)="handleUpdateSummaryForms()"
           [subscriptionPackObsequeForms]="
             subscriptionPackObsequeForms
           "></app-insured-medical-questionnaire>
       </mat-step>
+
       <mat-step
         class="stepper"
         id="form-stepper"
         formGroupName="sommaryForms"
-        [stepControl]="
-          subscriptionPackObsequeForms.get('sommaryForms')!
-        ">
-        <h6 class="state-label mb-4">{{ "step" | translate }} 2/2</h6>
+        [stepControl]="subscriptionPackObsequeForms.get('sommaryForms')!">
+        <h6 class="state-label mb-4">{{ "step" | translate }} 4/5</h6>
         <app-subscription-sommary-forms
+          (goToPayment)="goToPayment()"
           [subscriptionPackObsequeForms]="
             subscriptionPackObsequeForms
+          "></app-subscription-sommary-forms>
+      </mat-step>
+      <mat-step
+        class="stepper"
+        id="form-stepper"
+        formGroupName="paymentForms"
+        [stepControl]="subscriptionPackObsequeForms.get('paymentForms')!">
+        <h6 class="state-label mb-4">{{ "step" | translate }} 4/5</h6>
+        <app-subscription-paiment-forms
+          (paymentmethodeSelected)="paymentmethodeSelected($event)"
+          (submitSubmitSubscription)="onSubmitSubscription()"
+          [isRetrocommissionNumberValid]="
+            isRetrocommissionNumberValid
           "
-          ></app-subscription-sommary-forms>
+          [subscriptionForms]="
+            subscriptionPackObsequeForms
+          "></app-subscription-paiment-forms>
       </mat-step>
     </form>
   </mat-horizontal-stepper>

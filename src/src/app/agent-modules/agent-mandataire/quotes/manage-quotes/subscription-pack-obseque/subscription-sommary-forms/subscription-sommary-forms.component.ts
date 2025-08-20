@@ -1,7 +1,9 @@
 import {
   Component,
+  EventEmitter,
   Input,
   OnChanges,
+  Output,
   SimpleChanges,
   ViewChild,
 } from "@angular/core";
@@ -54,6 +56,8 @@ export class SubscriptionSommaryFormsComponent implements OnChanges {
 
   @Input()
   subscriptionPackObsequeForms: FormGroup<SubscriptionPackObsequeForms>;
+
+  @Output() goToPayment = new EventEmitter<void>();
 
   signfilename = "Sélectionnez le fichier";
   sommaryForms: any;
@@ -150,5 +154,9 @@ export class SubscriptionSommaryFormsComponent implements OnChanges {
 
   linkTerms() {
     console.log("Link to terms and conditions clicked");
+  }
+
+  gotToNext() {
+    this.goToPayment.emit();
   }
 }

@@ -1791,5 +1791,13 @@
   "metabolic_diseases_label": "10) Do you suffer from metabolic disorders (high cholesterol, high triglycerides, gout, or others) or endocrine disorders (goiter, or others)?",
   "sincere_response": "Honest answers without hesitation or concealment of my past or current health condition",
   "insured_person_information": "Information about the primary insured",
-  "accept_terms": "I accept the general terms of use and the privacy policy"
+  "accept_terms": "I accept the general terms of use and the privacy policy",
+  "insured_relationship": "Relationship to the insured",
+  "insured_relationship_warning_message": "Please select the relationship to the insured",
+  "insured_relationship_placeholder": "Select the relationship to the insured",
+  "firstname_placeholder": "Enter first names",
+  "lastname_placeholder": "Enter last name",
+  "lastname_warning_message": "Last name is required",
+  "firstname_warning_message": "First name is required",
+  "birthdate_placeholder": "Enter date of birth"
 }

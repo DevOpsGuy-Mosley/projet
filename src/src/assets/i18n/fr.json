@@ -1782,6 +1782,16 @@
   "has_gynecological_diseases_label": "9) Souffrez-vous de maladie utérines (fibromes ou autres), de maladie ovarienne ou de sein ?",
   "metabolic_diseases_label": "10) Souffrez-vous de maladies métaboliques (hypercholestérolémie, hypertriglycéridémie, gouttes ou autres) ou maladie endocriniennes (goitre ou autres) ?",
   "sincere_response": "Réponses sincères sans réticence ni dissimulation de mon état de santé passé ou actuel",
-  "insured_person_information":"Informations sur l'assuré(e) principal(e)",
-  "accept_terms": "J'accepte les conditions générales d'utilisation et la politique de confidentialité"
+  "insured_person_information": "Informations sur l'assuré(e) principal(e)",
+  "accept_terms": "J'accepte les conditions générales d'utilisation et la politique de confidentialité",
+  "insured_relationship": "Lien avec l'assuré",
+  "insured_relationship_warning_message": "Veuillez sélectionner le lien avec l'assuré",
+  "insured_relationship_placeholder": "Sélectionnez le lien avec l'assuré",
+  "insured_firstname_placeholder": "Entrez le prénom de l'assuré",
+  "insured_firstname_warning_message": "Le prénom de l'assuré est obligatoire",
+  "firstname_placeholder": "Entrez les prénoms",
+  "lastname_placeholder": "Entrez le nom",
+  "firstname_warning_message": "Le nom est obligatoire",
+  "lastname_warning_message": "Le prénom est obligatoire",
+  "birthdate_placeholder": "Entrez la date de naissance"
 }
