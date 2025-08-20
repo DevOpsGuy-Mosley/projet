@@ -1,0 +1,135 @@
+<form [formGroup]="subscriptionPackObsequeForms" class="insurance-info-form">
+  <mat-card class="mat-card p-4">
+    <mat-card-title class="mb-3">Information sur les assurés</mat-card-title>
+    <mat-card-content class="card-content">
+      <div
+        class="row m-0 flex-fill justify-content-start form-group-container"
+        formGroupName="insuranceInformationForms">
+        <div
+          class="col-sm-12 col-md-12 col-lg-12 gap-2 d-flex flex-column form-group">
+          <mat-label class="label mb-2"
+            >{{ "insured_relationship" | translate }}</mat-label
+          >
+          <mat-form-field appearance="outline" class="mat-form-field">
+            <mat-select
+              formControlName="relationship"
+              placeholder="{{ 'insured_relationship_placeholder' | translate }}"
+              required>
+              @for (relation of insuredRelationships; track $index) {
+              <mat-option class="list_style" value="{{ relation.value }}">
+                {{ relation.label | translate }}
+              </mat-option>
+              }
+            </mat-select>
+            <mat-error *ngIf="relationshipControlErrors">
+              {{ relationshipControlErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div
+          class="col-sm-12 col-md-12 col-lg-6 gap-2 d-flex flex-column form-group">
+          <mat-label class="label mb-2"
+            >{{ "FirstName" | translate }}</mat-label
+          >
+          <mat-form-field appearance="outline" class="mat-form-field">
+            <input
+              matInput
+              formControlName="insuredFirstname"
+              placeholder="{{ 'firstname_placeholder' | translate }}"
+              required />
+            <mat-error *ngIf="insuredFirstnameControlErrors">
+              {{ insuredFirstnameControlErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div
+          class="col-sm-12 col-md-12 col-lg-6 gap-2 d-flex flex-column form-group">
+          <mat-label class="label mb-2">{{ "LastName" | translate }}</mat-label>
+          <mat-form-field appearance="outline" class="mat-form-field">
+            <input
+              matInput
+              formControlName="insuredLastname"
+              placeholder="{{ 'lastname_placeholder' | translate }}"
+              required />
+            <mat-error *ngIf="insuredLastnameControlErrors">
+              {{ insuredLastnameControlErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div
+          class="col-sm-12 col-md-12 col-lg-6 gap-2 d-flex flex-column form-group">
+          <mat-label class="label mb-2">{{ "dob" | translate }}</mat-label>
+          <mat-form-field appearance="outline" class="full-width">
+            <input
+              matInput
+              [matDatepicker]="picker"
+              formControlName="insuredBirthDate"
+              [max]="maxDate"
+              required />
+            <mat-datepicker-toggle
+              matSuffix
+              [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+            <mat-error *ngIf="birthdateControlErrors">
+              {{ birthdateControlErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div
+          class="col-sm-12 col-md-12 col-lg-6 gap-2 d-flex flex-column form-group">
+          <mat-label>{{ "ph_no" | translate }}</mat-label>
+          <mat-form-field appearance="outline" class="full-width">
+            <input
+              matInput
+              formControlName="insuredPhone"
+              placeholder="{{ 'type_here' | translate }}"
+              required />
+            <mat-error *ngIf="insuredPhoneErrors">
+              {{ insuredPhoneErrors | translate }}
+            </mat-error>
+          </mat-form-field>
+        </div>
+      </div>
+    </mat-card-content>
+    <mat-card-actions align="end" class="refront-button-group">
+      <div class="row m-0 flex-fill justify-content-end mt-5 button-group">
+        <div
+          class="order-last order-sm-last order-md-first order-lg-first col-sm-12 col-md-4 col-lg-3 gap-2 d-flex flex-column form-group">
+          <button
+            mat-stroked-button
+            color="primary"
+            id="previousbtnview"
+            matStepperPrevious
+            class="p-4 previous-btn-view">
+            {{ "previs" | translate }}
+          </button>
+        </div>
+        <div
+          class="order-first order-sm-first order-md-last order-lg-last col-sm-12 col-md-4 col-lg-3 gap-2 d-flex flex-column btn-content form-group">
+          <button
+            mat-flat-button
+            matStepperNext
+            color="primary"
+            type="submit"
+            id="savebtn"
+            [ngClass]="{
+              btndisabled: subscriptionPackObsequeForms?.get(
+                'insuranceInformationForms'
+              )?.invalid,
+            }"
+            [disabled]="
+              subscriptionPackObsequeForms?.get('insuranceInformationForms')
+                ?.invalid
+            "
+            class="btn-save-quote p-4">
+            {{ "next" | translate }}
+          </button>
+        </div>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+</form>
