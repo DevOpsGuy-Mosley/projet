@@ -1,0 +1,83 @@
+.payment-forms {
+  .form-group-container {
+    .card {
+      border: none;
+      border-radius: 8px;
+      .card-body {
+        .first-content-left {
+          .label {
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-size: 20px;
+            line-height: 16px;
+            letter-spacing: 0%;
+            color: #4b5563;
+            font-style: normal;
+            font-weight: 500;
+          }
+          .total-pay-label {
+            font-family: "AllianzNeo-Light", sans-serif;
+            font-size: 20px;
+            font-style: normal;
+            font-weight: 500;
+            line-height: 16px; /* 100% */
+          }
+        }
+        .amount-value {
+          font-family: "AllianzNeo-Light", sans-serif;
+          color: #0075c9;
+          font-size: 20px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 16px; /* 100% */
+        }
+        .label-value {
+          font-family: "AllianzNeo-Light", sans-serif;
+          color: #000;
+          font-size: 20px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 16px; /* 100% */
+        }
+      }
+      .phonenumber-control-container {
+        .form-group {
+          .unvalible-phoneNumber {
+            position: relative;
+            bottom: 1.5em;
+            font-family: "AllianzNeo-Light", sans-serif;
+            background-color: #ffff;
+            font-size: 14px;
+            border: none;
+            color: #cf7831;
+          }
+        }
+      }
+      .paiement-container {
+        .mat-chip-set-container {
+          .mat-chip-set-content {
+            .mat-chip-container {
+              .mat-chip-mtn {
+                padding-top: 30px;
+                padding-bottom: 30px;
+              }
+              .selected {
+                background: #cbd9db;
+                border: 2px solid #008080;
+              }
+            }
+          }
+        }
+      }
+    }
+    .button-group {
+      .form-group {
+        @media (max-width: 600px) {
+          margin-bottom: 2em !important;
+        }
+        button {
+          border-radius: 8px;
+        }
+      }
+    }
+  }
+}
