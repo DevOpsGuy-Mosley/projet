@@ -64,8 +64,8 @@ export interface SubscriberForms {
 }
 
 export interface InsuredMedicalQuestionnaireForms {
-  insuredSizes: FormControl<number>;
-  insuredWeight: FormControl<number>;
+  insuredSizes: FormControl<number | null>;
+  insuredWeight: FormControl<number | null>;
   hasHeartHistory: FormControl<string>;
   seriousIllnesses: FormControl<string>;
   hasSeriousIllnesses: FormControl<string>;

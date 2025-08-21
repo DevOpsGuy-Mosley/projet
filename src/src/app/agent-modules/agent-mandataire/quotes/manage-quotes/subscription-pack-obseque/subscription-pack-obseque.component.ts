@@ -234,29 +234,29 @@ export class SubscriptionPackObsequeComponent {
         insuredPersons: this.fb.array(this.createMultipleInsuredPersons()),
       }),
       insuredMedicalQuestionnaireForms: this.fb.group({
-        insuredSizes: [0, Validators.required],
-        insuredWeight: [0, Validators.required],
+        insuredSizes: [0, [Validators.required, Validators.min(1)]], // 0 is invalid
+        insuredWeight: [0, [Validators.required, Validators.min(1)]], // 0 is invalid
         hasHeartHistory: ["", Validators.required],
         hasSeriousIllnesses: ["", Validators.required],
-        seriousIllnesses: ["", Validators.required],
+        seriousIllnesses: [""],
         hasDiabetes: ["", Validators.required],
-        diabetesDisease: ["", Validators.required],
+        diabetesDisease: [""],
         hasBronchopulmonaryDisease: ["", Validators.required],
-        bronchopulmonaryDisease: ["", Validators.required],
+        bronchopulmonaryDisease: [""],
         hasBloodDisease: ["", Validators.required],
-        bloodDisease: ["", Validators.required],
+        bloodDisease: [""],
         hasHepatitis: ["", Validators.required],
-        hepatitis: ["", Validators.required],
+        hepatitis: [""],
         hasAllergiesAndAsthme: ["", Validators.required],
         hasHeartProblems: ["", Validators.required],
-        heartProblems: ["", Validators.required],
+        heartProblems: [""],
         hasGynecologicalDiseases: ["", Validators.required],
         hasMetabolicDiseases: ["", Validators.required],
         sincereResponse: [false, Validators.required],
       }),
       summaryForms: this.fb.group({
-        insuredSizes: [0],
-        insuredWeight: [0],
+        insuredSizes: [0, [Validators.min(1)]], // 0 is invalid
+        insuredWeight: [0, [Validators.min(1)]], // 0 is invalid
         hasHeartHistory: [""],
         hasSeriousIllnesses: [""],
         seriousIllnesses: [""],
@@ -286,7 +286,7 @@ export class SubscriptionPackObsequeComponent {
         agreementTermsUse: [false, Validators.required],
       }),
       paymentForms: this.fb.group({
-        totalAmountPayable: [0, Validators.required],
+        totalAmountPayable: [0, [Validators.required, Validators.min(1)]], // 0 is invalid
         paymentPhone: [
           "",
           [

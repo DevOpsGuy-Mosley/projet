@@ -98,6 +98,7 @@
             {{ "no" | translate }}
           </mat-radio-button>
         </mat-radio-group>
+        @if (selectedseriousIllnesses === 'YES') {
 
         <mat-form-field
           class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
@@ -122,6 +123,7 @@
             {{ seriousIllnessesControlErrors | translate }}
           </mat-error>
         </mat-form-field>
+        }
       </div>
 
       <div
@@ -151,6 +153,8 @@
           </mat-radio-button>
         </mat-radio-group>
 
+        @if(selectedDiabetesDisease === 'YES') {
+
         <mat-form-field
           class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
           appearance="outline">
@@ -171,6 +175,7 @@
             {{ diabetesDiseaseControlErrors | translate }}
           </mat-error>
         </mat-form-field>
+        }
       </div>
 
       <div
@@ -204,7 +209,7 @@
             {{ "no" | translate }}
           </mat-radio-button>
         </mat-radio-group>
-
+        @if(selectedBronchopulmonaryDisease === 'YES') {
         <mat-form-field
           class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
           appearance="outline">
@@ -225,6 +230,7 @@
             {{ bronchopulmonaryDiseaseControlErrors | translate }}
           </mat-error>
         </mat-form-field>
+        }
       </div>
       <div
         class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
@@ -253,6 +259,7 @@
           </mat-radio-button>
         </mat-radio-group>
 
+        @if(selectedBloodDisease === 'YES') {
         <mat-form-field
           class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
           appearance="outline">
@@ -279,6 +286,7 @@
             {{ bloodDiseaseControlErrors | translate }}
           </mat-error>
         </mat-form-field>
+        }
       </div>
       <div
         class="col-sm-12 col-md-12 ps-2 col-lg-12 mb-3 d-flex flex-column questionform-group m-0 flex-fill d-flex question justify-content-center flex-column">
@@ -306,7 +314,7 @@
             {{ "no" | translate }}
           </mat-radio-button>
         </mat-radio-group>
-
+        @if (selectedHepatitis === 'YES') {
         <mat-form-field
           class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
           appearance="outline">
@@ -330,6 +338,7 @@
             {{ hepatitisControlErrors | translate }}
           </mat-error>
         </mat-form-field>
+        }
       </div>
 
       <div
@@ -386,6 +395,8 @@
           </mat-radio-button>
         </mat-radio-group>
 
+        @if(selectedHeartProblems === 'YES') {
+
         <mat-form-field
           class="mat-form-field col-sm-12 col-md-4 col-lg-4 mt-3 ms-1"
           appearance="outline">
@@ -406,6 +417,7 @@
             {{ heartProblemsControlErrors | translate }}
           </mat-error>
         </mat-form-field>
+        }
       </div>
 
       <div

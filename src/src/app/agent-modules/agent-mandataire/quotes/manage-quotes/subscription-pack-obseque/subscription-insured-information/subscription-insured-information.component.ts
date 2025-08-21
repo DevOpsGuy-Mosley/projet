@@ -73,7 +73,6 @@ export class SubscriptionInsuredInformationComponent {
   insuredLastnameControl(index: number) {
     const field = this.insuredPersons.at(index)?.get("insuredLastname");
 
-    console.log("field", field);
     if (field?.errors && (field.touched || field.dirty)) {
       if (field?.errors?.["required"]) {
         return "lastname_warning_message";

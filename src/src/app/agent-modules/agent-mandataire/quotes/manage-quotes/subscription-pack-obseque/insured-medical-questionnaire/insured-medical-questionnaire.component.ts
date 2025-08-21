@@ -1,7 +1,7 @@
 import { SubscriptionPackObsequeForms } from "&app/agent-modules/models/pack-obseque.module";
 import { CommonModule } from "@angular/common";
 import { Component, EventEmitter, Input, Output } from "@angular/core";
-import { FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { FormGroup, ReactiveFormsModule, Validators } from "@angular/forms";
 import { MatCheckboxModule } from "@angular/material/checkbox";
 import { MatChipsModule } from "@angular/material/chips";
 import { MatOptionModule } from "@angular/material/core";
@@ -147,46 +147,111 @@ export class InsuredMedicalQuestionnaireComponent {
 
   onOptionSelected(value: string) {
     this.selectedhasHeartHistory = value;
-    console.log("value", value);
   }
 
   onseriousIllnessesOptionSelected(value: string) {
     this.selectedseriousIllnesses = value;
-    console.log("value", value);
+
+    const control = this.subscriptionPackObsequeForms
+      .get("insuredMedicalQuestionnaireForms")
+      .get("seriousIllnesses");
+
+    if (value === "YES") {
+      control.setValidators([Validators.required]);
+      control.updateValueAndValidity();
+    } else {
+      control.reset();
+      control.clearValidators();
+      control.updateValueAndValidity();
+    }
   }
   onDiabetesDiseaseOptionSelected(value: string) {
     this.selectedDiabetesDisease = value;
-    console.log("value", value);
+
+    const control = this.subscriptionPackObsequeForms
+      .get("insuredMedicalQuestionnaireForms")
+      .get("diabetesDisease");
+    if (value === "YES") {
+      control.setValidators([Validators.required]);
+      control.updateValueAndValidity();
+    } else {
+      control.reset();
+      control.clearValidators();
+      control.updateValueAndValidity();
+    }
   }
+
   onBronchopulmonaryDiseaseOptionSelected(value: string) {
     this.selectedBronchopulmonaryDisease = value;
-    console.log("value", value);
+    const control = this.subscriptionPackObsequeForms
+      .get("insuredMedicalQuestionnaireForms")
+      .get("bronchopulmonaryDisease");
+    if (value === "YES") {
+      control.setValidators([Validators.required]);
+      control.updateValueAndValidity();
+    } else {
+      control.reset();
+      control.clearValidators();
+      control.updateValueAndValidity();
+    }
   }
+
   onBloodDiseaseOptionSelected(value: string) {
     this.selectedBloodDisease = value;
-    console.log("value", value);
+    const control = this.subscriptionPackObsequeForms
+      .get("insuredMedicalQuestionnaireForms")
+      .get("bloodDisease");
+    if (value === "YES") {
+      control.setValidators([Validators.required]);
+      control.updateValueAndValidity();
+    } else {
+      control.reset();
+      control.clearValidators();
+      control.updateValueAndValidity();
+    }
   }
+
   onselectedHepatitisOptionSelected(value: string) {
     this.selectedHepatitis = value;
-    console.log("value", value);
+
+    const control = this.subscriptionPackObsequeForms
+      .get("insuredMedicalQuestionnaireForms")
+      .get("hepatitis");
+    if (value === "YES") {
+      control.setValidators([Validators.required]);
+      control.updateValueAndValidity();
+    } else {
+      control.reset();
+      control.clearValidators();
+      control.updateValueAndValidity();
+    }
   }
 
   onHasAllergiesAndAsthmeOptionSelected(value: string) {
     this.hasAllergiesAndAsthme = value;
-    console.log("value", value);
   }
 
   onHasGynecologicalDiseasesOptionSelected(value: string) {
     this.hasGynecologicalDiseases = value;
-    console.log("value", value);
   }
   onHasMetabolicDiseasesOptionSelected(value: string) {
     this.hasMetabolicDiseases = value;
-    console.log("value", value);
   }
   onHeartProblemsOptionSelected(value: string) {
     this.selectedHeartProblems = value;
-    console.log("value", value);
+
+    const control = this.subscriptionPackObsequeForms
+      .get("insuredMedicalQuestionnaireForms")
+      .get("heartProblems");
+    if (value === "YES") {
+      control.setValidators([Validators.required]);
+      control.updateValueAndValidity();
+    } else {
+      control.reset();
+      control.clearValidators();
+
+      control.updateValueAndValidity();
+    }
   }
 
   handleGotToNext() {
