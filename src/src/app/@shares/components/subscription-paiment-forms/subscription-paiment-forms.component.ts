@@ -55,7 +55,6 @@ export class SubscriptionPaimentFormsComponent<
   constructor(private formateNumbeService: FormateNumbeService) {}
 
   handleFormateCurrentNumber(amount: number) {
-    console.log("amount to format", amount);
     return this.formateNumbeService.handleFormateCurrentNumber(amount);
   }
 
