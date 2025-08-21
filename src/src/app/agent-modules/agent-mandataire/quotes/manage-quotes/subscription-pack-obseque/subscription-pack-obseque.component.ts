@@ -6,7 +6,7 @@ import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { PaymentMethod } from "&app/agent-modules/models/molo-molo.module";
 import { SubscriptionPackObsequeForms } from "&app/agent-modules/models/pack-obseque.module";
 import { Component, ViewChild } from "@angular/core";
-import { FormBuilder, FormGroup, Validators } from "@angular/forms";
+import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
 import { MatStepper } from "@angular/material/stepper";
 
@@ -22,6 +22,8 @@ export class SubscriptionPackObsequeComponent {
   isRetrocommissionNumberValid: boolean;
   paymentData: PaymentMethodeResponse;
 
+  insuredPersonsNumber = 2;
+
   constructor(
     private translationService: TranslationService,
     private fb: FormBuilder,
@@ -36,8 +38,8 @@ export class SubscriptionPackObsequeComponent {
   handleUpdateSummaryForms() {
     setTimeout(() => {
       this.myStepper.selectedIndex = 3;
-      this.checkedValableAcount();
-      this.subscriptionPackObsequeForms.get("sommaryForms")?.patchValue({
+
+      this.subscriptionPackObsequeForms.get("summaryForms")?.patchValue({
         identityDocType:
           this.subscriptionPackObsequeForms.get("subscriberForms")?.value
             .identityDocType,
@@ -128,6 +130,7 @@ export class SubscriptionPackObsequeComponent {
   }
 
   goToPayment() {
+    this.checkedValableAcount();
     setTimeout(() => {
       this.myStepper.selectedIndex = 4;
       this.checkedValableAcount();
@@ -171,6 +174,41 @@ export class SubscriptionPackObsequeComponent {
     }
   }
 
+  createInsuredPersonGroup(): FormGroup {
+    return this.fb.group({
+      relationship: ["", Validators.required],
+      insuredFirstname: ["", Validators.required],
+      insuredLastname: ["", Validators.required],
+      insuredPhone: [
+        "",
+        [
+          Validators.required,
+          Validators.pattern(/^[0-9]+$/),
+          Validators.minLength(8),
+        ],
+      ],
+      insuredBirthDate: ["", Validators.required],
+    });
+  }
+
+  get insuredPersonsArray(): FormArray {
+    return this.subscriptionPackObsequeForms.get(
+      "insuredInformationForms.insuredPersons",
+    ) as FormArray;
+  }
+
+  addInsuredPerson() {
+    this.insuredPersonsArray.push(this.createInsuredPersonGroup());
+  }
+
+  createMultipleInsuredPersons() {
+    const insuredPersonsArray = [];
+    for (let i = 0; i < this.insuredPersonsNumber; i++) {
+      insuredPersonsArray.push(this.createInsuredPersonGroup());
+    }
+    return insuredPersonsArray;
+  }
+
   handledSubscriptionPackObsequeForms() {
     this.subscriptionPackObsequeForms = this.fb.group({
       subscriberForms: this.fb.group({
@@ -191,20 +229,9 @@ export class SubscriptionPackObsequeComponent {
         subscriberDateOfBirth: ["", Validators.required],
         subscriberProfesion: ["", Validators.required],
       }),
-      insuranceInformationForms: this.fb.group({
-        relationship: ["", Validators.required],
-        insuredFirstname: ["", Validators.required],
-        insuredLastname: ["", Validators.required],
-        insuredPhone: [
-          "",
-          [
-            Validators.required,
-            Validators.pattern("^[0-9]*$"),
-            Validators.minLength(10),
-            Validators.maxLength(10),
-          ],
-        ],
-        insuredBirthDate: [new Date(), Validators.required],
+
+      insuredInformationForms: this.fb.group({
+        insuredPersons: this.fb.array(this.createMultipleInsuredPersons()),
       }),
       insuredMedicalQuestionnaireForms: this.fb.group({
         insuredSizes: [0, Validators.required],
@@ -227,7 +254,7 @@ export class SubscriptionPackObsequeComponent {
         hasMetabolicDiseases: ["", Validators.required],
         sincereResponse: [false, Validators.required],
       }),
-      sommaryForms: this.fb.group({
+      summaryForms: this.fb.group({
         insuredSizes: [0],
         insuredWeight: [0],
         hasHeartHistory: [""],

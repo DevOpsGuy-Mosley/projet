@@ -11,8 +11,8 @@ import { TranslateModule, TranslateLoader } from "@ngx-translate/core";
 import { SubscriberFormsComponent } from "./subscriber-forms/subscriber-forms.component";
 import { TranslationService } from "&app/@core/utils";
 import { InsuredMedicalQuestionnaireComponent } from "./insured-medical-questionnaire/insured-medical-questionnaire.component";
-import { SubscriptionSommaryFormsComponent } from "./subscription-sommary-forms/subscription-sommary-forms.component";
-import { SubscriptionInsuranceInformationComponent } from "./subscription-insurance-information/subscription-insurance-information.component";
+import { SubscriptionSummaryFormsComponent } from "./subscription-sommary-forms/subscription-summary-forms.component";
+import { SubscriptionInsuredInformationComponent } from "./subscription-insured-information/subscription-insured-information.component";
 import { SubscriptionPaimentFormsComponent } from "../../../../../@shares/components/subscription-paiment-forms/subscription-paiment-forms.component";
 
 @NgModule({
@@ -31,8 +31,8 @@ import { SubscriptionPaimentFormsComponent } from "../../../../../@shares/compon
     }),
     SubscriberFormsComponent,
     InsuredMedicalQuestionnaireComponent,
-    SubscriptionSommaryFormsComponent,
-    SubscriptionInsuranceInformationComponent,
+    SubscriptionSummaryFormsComponent,
+    SubscriptionInsuredInformationComponent,
     SubscriptionPaimentFormsComponent,
   ],
   providers: [TranslationService],

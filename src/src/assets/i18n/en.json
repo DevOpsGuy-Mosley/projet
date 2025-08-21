@@ -1799,5 +1799,10 @@
   "lastname_placeholder": "Enter last name",
   "lastname_warning_message": "Last name is required",
   "firstname_warning_message": "First name is required",
-  "birthdate_placeholder": "Enter date of birth"
+  "birthdate_placeholder": "Enter date of birth",
+  "subscriber_information": "Information about the primary subscriber",
+  "insured_information": "Information about the insured persons",
+  "subscription_pack_obseque_summary": "Summary of the funeral insurance subscription",
+  "subscription_payment": "Subscription payment",
+  "insured_person": "Enter the insured person's information"
 }

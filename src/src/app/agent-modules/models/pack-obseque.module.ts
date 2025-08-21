@@ -1,4 +1,4 @@
-import { FormControl, FormGroup } from "@angular/forms";
+import { FormArray, FormControl, FormGroup } from "@angular/forms";
 import { Files } from "./subscriptionDS";
 import { PaymentMethod } from "./molo-molo.module";
 
@@ -47,8 +47,8 @@ export interface QuoteOption {
 export interface SubscriptionPackObsequeForms {
   subscriberForms: FormGroup<SubscriberForms>;
   insuredMedicalQuestionnaireForms: FormGroup<InsuredMedicalQuestionnaireForms>;
-  sommaryForms: FormGroup<SummaryForms>;
-  insuranceInformationForms: FormGroup<InsuranceInformationForms>;
+  summaryForms: FormGroup<SummaryForms>;
+  insuredInformationForms: FormGroup<InsuredInformationForms>;
   paymentForms: FormGroup<PaymentForms>;
 }
 
@@ -92,14 +92,19 @@ export interface SummaryForms
   agreementTermsUse: FormControl<boolean>;
 }
 
-export interface InsuranceInformationForms {
+export interface InsuredInformationForms {
+  insuredPersons: FormArray<InsuredPersonFormArray>;
+}
+
+export type InsuredPersonFormArray = FormGroup<InsuredPersonFormGroup>;
+
+export interface InsuredPersonFormGroup {
   relationship: FormControl<string>;
   insuredFirstname: FormControl<string>;
   insuredLastname: FormControl<string>;
   insuredPhone: FormControl<string>;
   insuredBirthDate: FormControl<Date>;
 }
-
 export interface PaymentForms {
   totalAmountPayable: FormControl<number>;
   paymentPhone: FormControl<string>;

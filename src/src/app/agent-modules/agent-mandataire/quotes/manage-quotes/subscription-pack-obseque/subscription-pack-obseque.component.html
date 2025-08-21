@@ -20,15 +20,17 @@
       <mat-step
         class="stepper"
         id="form-stepper"
-        formGroupName="insuranceInformationForms"
+        formGroupName="insuredInformationForms"
         [stepControl]="
-          subscriptionPackObsequeForms.get('insuranceInformationForms')!
+          subscriptionPackObsequeForms.get('insuredInformationForms')!
         ">
         <h6 class="state-label mb-4">{{ "step" | translate }} 2/5</h6>
-        <app-subscription-insurance-information
+        <app-subscription-insured-information
+          (addInsuredPerson)="addInsuredPerson()"
+          [insuredPersonsArray]="insuredPersonsArray"
           [subscriptionPackObsequeForms]="
             subscriptionPackObsequeForms
-          "></app-subscription-insurance-information>
+          "></app-subscription-insured-information>
       </mat-step>
       <mat-step
         class="stepper"
@@ -48,14 +50,14 @@
       <mat-step
         class="stepper"
         id="form-stepper"
-        formGroupName="sommaryForms"
-        [stepControl]="subscriptionPackObsequeForms.get('sommaryForms')!">
+        formGroupName="summaryForms"
+        [stepControl]="subscriptionPackObsequeForms.get('summaryForms')!">
         <h6 class="state-label mb-4">{{ "step" | translate }} 4/5</h6>
-        <app-subscription-sommary-forms
+        <app-subscription-summary-forms
           (goToPayment)="goToPayment()"
           [subscriptionPackObsequeForms]="
             subscriptionPackObsequeForms
-          "></app-subscription-sommary-forms>
+          "></app-subscription-summary-forms>
       </mat-step>
       <mat-step
         class="stepper"

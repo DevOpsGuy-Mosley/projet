@@ -1,0 +1,30 @@
+.insurance-info-form {
+  .header-title {
+    font-size: 34px;
+    font-family: "AllianzNeo-SemiBold", sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 34px; /* 100% */
+  }
+  .insurance-info-container {
+    .mat-card {
+      .card-header {
+        .title {
+          font-family: "AllianzNeo-Light", sans-serif;
+          font-size: 18px;
+          font-style: normal;
+          font-weight: 600;
+          line-height: 18px; /* 100% */
+        }
+      }
+      .card-content {
+        padding: 0px !important;
+        .form-group-container {
+          .form-group {
+            padding-left: 0px !important;
+          }
+        }
+      }
+    }
+  }
+}

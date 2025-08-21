@@ -1793,5 +1793,10 @@
   "lastname_placeholder": "Entrez le nom",
   "firstname_warning_message": "Le nom est obligatoire",
   "lastname_warning_message": "Le prénom est obligatoire",
-  "birthdate_placeholder": "Entrez la date de naissance"
+  "birthdate_placeholder": "Entrez la date de naissance",
+  "subscriber_information": "Informations sur le souscripteur",
+  "insured_information": "Information sur les assurés",
+  "subscription_pack_obseque_summary": "Resumé souscription pack obsèques",
+  "subscription_payment": "Paiement de la souscription",
+  "insured_person": "Entrez les informations de l'assuré"
 }
