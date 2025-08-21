@@ -1,5 +1,12 @@
 .subscriber-forms {
   .from-group-container {
+    .header-title {
+      font-size: 34px;
+      font-family: "AllianzNeo-SemiBold", sans-serif;
+      font-style: normal;
+      font-weight: 700;
+      line-height: 34px; /* 100% */
+    }
     .download-identity-document-container,
     .form-group-content {
       border-radius: 12px;

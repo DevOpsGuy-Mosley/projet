@@ -1,6 +1,10 @@
 <div class="subscriber-forms">
   <form [formGroup]="subscriptionPackObsequeForms">
     <div formGroupName="subscriberForms" class="from-group-container">
+      <h1 class="mb-3 ps-4 my-3 header-title">
+        {{ "subscriber_information" | translate }}
+      </h1>
+
       <div class="download-identity-document-container pt-4 gap-2 form-group">
         <h5 id="subscriber-form-title" class="title text-start">
           {{ "download_identity_document" | translate }}
@@ -41,9 +45,9 @@
           class="row download-form-group form-group m-0 flex-fill justify-content-start form-group-container">
           <div
             class="col-sm-12 col-md-12 col-lg-6 gap-0 d-flex flex-column uploadfile-container">
-            <mat-label id="scan-vehicle-registration-doc" class="label mb-3">{{
-              "uploadIdDocument" | translate
-            }}</mat-label>
+            <mat-label id="scan-vehicle-registration-doc" class="label mb-3"
+              >{{ "uploadIdDocument" | translate }}</mat-label
+            >
 
             <mat-form-field appearance="outline" class="uploadfile-content">
               <mat-toolbar class="mat-toolbar gap-3">
@@ -77,9 +81,9 @@
       </div>
       <div class="row m-0 flex-fill form-group-content mt-3">
         <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-          <mat-label class="label mb-2">{{
-            "full_name" | translate
-          }}</mat-label>
+          <mat-label class="label mb-2"
+            >{{ "full_name" | translate }}</mat-label
+          >
           <mat-form-field appearance="outline" class="mat-form-field">
             <input
               matInput
@@ -95,9 +99,9 @@
         </div>
 
         <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
-          <mat-label class="label mb-2">{{
-            "phone_contact" | translate
-          }}</mat-label>
+          <mat-label class="label mb-2"
+            >{{ "phone_contact" | translate }}</mat-label
+          >
           <mat-form-field appearance="outline" class="mat-form-field">
             <input
               matInput
@@ -114,8 +118,9 @@
 
         <div class="col-sm-12 col-md-6 col-lg-4 d-flex flex-column form-group">
           <mat-label class="label mb-2"
-            >{{ "date_of_birth_insured" | translate
-            }}<span class="no-star">*</span>
+            >{{ "date_of_birth_insured" | translate }}<span class="no-star"
+              >*</span
+            >
           </mat-label>
           <mat-form-field appearance="outline" class="mat-form-field">
             <input
