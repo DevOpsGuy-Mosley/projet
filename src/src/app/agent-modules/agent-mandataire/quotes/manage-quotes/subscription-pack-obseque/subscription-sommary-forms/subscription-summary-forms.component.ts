@@ -25,6 +25,7 @@ import { SignaturePadStandAloneComponent } from "../../../../../../@shares/compo
 import { MatToolbarModule } from "@angular/material/toolbar";
 import { MatIconModule } from "@angular/material/icon";
 import { CommonModule } from "@angular/common";
+import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 
 @Component({
   selector: "app-subscription-summary-forms",
@@ -74,6 +75,12 @@ export class SubscriptionSummaryFormsComponent implements OnChanges {
   signed = false;
   sign = false;
   isAccepted = false;
+
+  constructor(private datePipeTransformService: DatePipeTransformService) {}
+
+  formatDate(date: Date): string {
+    return this.datePipeTransformService.dateTransfom(date, "dd/MM/yyyy");
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     const currentData =

@@ -38,7 +38,7 @@
                 {{ "date_of_birth_insured" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("summaryForms")
+                {{ subscriptionPackObsequeForms?.get("summaryForms")
                 ?.get("subscriberDateOfBirth")?.value }}
               </span>
             </p>
@@ -59,7 +59,7 @@
             <p>
               <span class="label"> {{ "profession" | translate }}:</span>
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("subscriberProfession")?.value }}
               </span>
             </p>
@@ -74,10 +74,51 @@
             >
           </mat-expansion-panel-header>
           <div class="info-block">
-            <p>
-              {{ subscriptionPackObsequeForms?.get("sommaryForms")
-              ?.get("insuredFirstname")?.value }}
-            </p>
+            @for (insuredPersons of
+            subscriptionPackObsequeForms?.get("summaryForms")
+            ?.get("insuredPersons")?.value; track $index) {
+            <mat-expansion-panel class="color mat-expansion-panel">
+              <mat-expansion-panel-header
+                class="mat-expansion-panel-header mat-expansion-panel-header-items">
+                <mat-panel-title>
+                  {{ "insured_person" | translate }} {{ $index + 1
+                  }}</mat-panel-title
+                >
+              </mat-expansion-panel-header>
+              <div class="info-block">
+                <p>
+                  <span class="label">
+                    {{ "insured_relationship" | translate }}:
+                  </span>
+                  <span class="value">
+                    {{ insuredPersons.relationship | translate }}
+                  </span>
+                </p>
+                <p>
+                  <span class="label"> {{ "FirstName" | translate }}: </span>
+                  <span class="value">
+                    {{ insuredPersons.insuredFirstname }}
+                  </span>
+                </p>
+                <p>
+                  <span class="label"> {{ "LastName" | translate }}: </span>
+                  <span class="value">
+                    {{ insuredPersons.insuredLastname }}
+                  </span>
+                </p>
+                <p>
+                  <span class="label"> {{ "dob" | translate }}: </span>
+                  <span class="value">
+                    {{ formatDate(insuredPersons.insuredBirthDate) }}
+                  </span>
+                </p>
+                <p>
+                  <span class="label"> {{ "ph_no" | translate }}: </span>
+                  <span class="value"> {{ insuredPersons.insuredPhone }} </span>
+                </p>
+              </div>
+            </mat-expansion-panel>
+            }
           </div>
         </mat-expansion-panel>
 
@@ -93,15 +134,15 @@
             <p>
               <span class="label"> {{ "size" | translate }}:</span>
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
-                ?.get("subscriberSize")?.value }}
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
+                ?.get("insuredSizes")?.value }}
               </span>
             </p>
             <p>
               <span class="label"> {{ "weight" | translate }}:</span>
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
-                ?.get("subscriberWeight")?.value }}
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
+                ?.get("insuredWeight")?.value }}
               </span>
             </p>
             <p>
@@ -109,7 +150,7 @@
                 {{ "has_heart_history_label" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hasHeartHistory")?.value }}
               </span>
             </p>
@@ -119,11 +160,11 @@
                 {{ "seriousIllnesses_label_text" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hasSeriousIllnesses")?.value }} </span
               >-
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("seriousIllnesses")?.value }}
               </span>
             </p>
@@ -132,11 +173,11 @@
                 {{ "diabetes_disease_label_text" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hasDiabetes")?.value }} </span
               >-
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("diabetesDisease")?.value }}
               </span>
             </p>
@@ -146,11 +187,11 @@
                 {{ "bronchopulmonary_disease_label_text" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hasBronchopulmonaryDisease")?.value }} </span
               >-
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("bronchopulmonaryDisease")?.value }}
               </span>
             </p>
@@ -159,11 +200,11 @@
                 {{ "bloodDisease_label_text" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hasBloodDisease")?.value }} </span
               >-
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("bloodDisease")?.value }}
               </span>
             </p>
@@ -172,11 +213,11 @@
                 {{ "hepatitis_label_text" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hasHepatitis")?.value }} </span
               >-
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hepatitis")?.value }}
               </span>
             </p>
@@ -185,11 +226,11 @@
                 {{ "allergies_and_asthme_label" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hasAllergiesAndAsthme")?.value }} </span
               >-
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("allergiesAndAsthme")?.value }}
               </span>
             </p>
@@ -198,11 +239,11 @@
                 {{ "heart_problems_label" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hasHeartProblems")?.value }} </span
               >-
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("heartProblems")?.value }}
               </span>
             </p>
@@ -211,7 +252,7 @@
                 {{ "has_gynecological_diseases_label" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hasGynecologicalDiseases")?.value }}
               </span>
             </p>
@@ -220,14 +261,14 @@
                 {{ "metabolic_diseases_label" | translate }}:</span
               >
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("hasMetabolicDiseases")?.value }}
               </span>
             </p>
             <p>
               <span class="label"> {{ "sincere_response" | translate }}:</span>
               <span class="value">
-                {{ subscriptionPackObsequeForms ?.get("sommaryForms")
+                {{ subscriptionPackObsequeForms ?.get("summaryForms")
                 ?.get("sincereResponse")?.value }}
               </span>
             </p>
@@ -342,11 +383,11 @@
             id="savebtn"
             [ngClass]="{
               btndisabled:
-                subscriptionPackObsequeForms?.get('sommaryForms')?.invalid,
+                subscriptionPackObsequeForms?.get('summaryForms')?.invalid,
             }"
             (click)="gotToNext()"
             [disabled]="
-              subscriptionPackObsequeForms?.get('sommaryForms')?.invalid
+              subscriptionPackObsequeForms?.get('summaryForms')?.invalid
             "
             class="btn-save-quote p-3">
             {{ "next" | translate }}

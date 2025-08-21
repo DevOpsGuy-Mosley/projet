@@ -10,4 +10,7 @@ export class DatePipeTransformService {
   dateTransfom(dataToFormate: Date, FormatDate: string) {
     return this.datepipe.transform(dataToFormate, FormatDate) ?? "";
   }
+  dateTransform(dataToFormate: Date, FormatDate: string) {
+    return this.datepipe.transform(dataToFormate, FormatDate) ?? "";
+  }
 }

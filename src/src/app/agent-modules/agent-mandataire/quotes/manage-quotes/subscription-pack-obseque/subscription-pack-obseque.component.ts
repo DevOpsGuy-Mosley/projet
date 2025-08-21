@@ -1,3 +1,4 @@
+import { DatePipeTransformService } from "&app/@core/services/datePipe-transform-service";
 import { UserService } from "&app/@core/services/user-service";
 import { TranslationService } from "&app/@core/utils";
 import { CommunCheckedValableAcountModaleComponent } from "&app/@shares/components/commun-checked-valable-acount-modale/commun-checked-valable-acount-modale.component";
@@ -29,6 +30,7 @@ export class SubscriptionPackObsequeComponent {
     private fb: FormBuilder,
     private userService: UserService,
     private dialog: MatDialog,
+    private datePipeTransformService: DatePipeTransformService,
   ) {
     this.translationService.handleTranslation();
 
@@ -38,6 +40,15 @@ export class SubscriptionPackObsequeComponent {
   handleUpdateSummaryForms() {
     setTimeout(() => {
       this.myStepper.selectedIndex = 3;
+
+      const subscriberDateOfBirth =
+        this.subscriptionPackObsequeForms.get("subscriberForms")?.value
+          .subscriberDateOfBirth;
+
+      const formatedDate = this.datePipeTransformService.dateTransform(
+        subscriberDateOfBirth as unknown as Date,
+        "dd/MM/yyyy",
+      );
 
       this.subscriptionPackObsequeForms.get("summaryForms")?.patchValue({
         identityDocType:
@@ -58,9 +69,7 @@ export class SubscriptionPackObsequeComponent {
         subscriberPartNumber:
           this.subscriptionPackObsequeForms.get("subscriberForms")?.value
             .subscriberPartNumber,
-        subscriberDateOfBirth:
-          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-            .subscriberDateOfBirth,
+        subscriberDateOfBirth: formatedDate,
         subscriberProfesion:
           this.subscriptionPackObsequeForms.get("subscriberForms")?.value
             .subscriberProfesion,
@@ -121,6 +130,9 @@ export class SubscriptionPackObsequeComponent {
         sincereResponse: this.subscriptionPackObsequeForms.get(
           "insuredMedicalQuestionnaireForms",
         )?.value.sincereResponse,
+        insuredPersons: this.subscriptionPackObsequeForms.get(
+          "insuredInformationForms",
+        )?.value.insuredPersons,
         sign: "",
         agreementTermsUse: false,
       });
@@ -282,6 +294,7 @@ export class SubscriptionPackObsequeComponent {
         subscriberPartNumber: [""],
         subscriberDateOfBirth: [""],
         subscriberProfesion: [""],
+        insuredPersons: this.fb.array(this.createMultipleInsuredPersons()),
         sign: [""],
         agreementTermsUse: [false, Validators.required],
       }),

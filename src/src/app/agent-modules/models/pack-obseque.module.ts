@@ -87,7 +87,8 @@ export interface InsuredMedicalQuestionnaireForms {
 
 export interface SummaryForms
   extends SubscriberForms,
-    InsuredMedicalQuestionnaireForms {
+    InsuredMedicalQuestionnaireForms,
+    InsuredInformationForms {
   sign: FormControl<string>;
   agreementTermsUse: FormControl<boolean>;
 }
