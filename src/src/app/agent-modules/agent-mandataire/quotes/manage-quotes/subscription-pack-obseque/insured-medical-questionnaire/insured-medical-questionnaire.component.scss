@@ -2,13 +2,12 @@
   .forms {
     .from-group-container {
       .medical-questionnaire-container {
-        .title {
-          color: var(--Primary-Grey, #333e48);
+        .header-title {
+          font-size: 34px;
           font-family: "AllianzNeo-SemiBold", sans-serif;
-          font-size: 20px;
           font-style: normal;
-          font-weight: 600;
-          line-height: normal;
+          font-weight: 700;
+          line-height: 34px; /* 100% */
         }
       }
 
