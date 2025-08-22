@@ -117,6 +117,7 @@ export class ChapChapAutoComponent {
         chargeUtile: [""],
         tracteurRoutier: [false],
         remorqueAssocie: [false],
+        isVtcAuto: [false],
       }),
 
       ownerInformationForm: this.fb.group({

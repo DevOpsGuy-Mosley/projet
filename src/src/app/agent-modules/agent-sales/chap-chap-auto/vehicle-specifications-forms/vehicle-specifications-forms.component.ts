@@ -110,6 +110,7 @@ export class VehicleSpecificationsComponent
   vehicleDetails: Vehicle[] = [];
   agentDtls: UserModule;
   numbersSeat: { value: number; label: string }[] = [];
+  isVtcAuto: boolean = false;
 
   private autoValueSubscription?: Subscription;
   private marketValueSanitizeSubscription?: Subscription;
@@ -491,6 +492,13 @@ export class VehicleSpecificationsComponent
     if (!this.isSubmited) {
       return "col-md-12";
     } else return "col-md-8";
+  }
+
+  onChangeIsVtcAuto(event: MatSlideToggleChange) {
+    this.isVtcAuto = event.checked;
+    console.log("isVtcAuto ===>>", this.isVtcAuto);
+    const value = this.isVtcAuto ? "OUI" : "NON";
+    console.log("isVtcAuto value ===>>", value);
   }
 
   onSubscribe() {

@@ -31,6 +31,7 @@ export interface AutoChapChapvehicleSpecificationsForm {
   chargeUtile: FormControl<string>;
   tracteurRoutier: FormControl<boolean>;
   remorqueAssocie: FormControl<boolean>;
+  isVtcAuto: FormControl<boolean>;
 }
 
 export interface OwnerInformationForm {
