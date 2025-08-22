@@ -63,6 +63,17 @@ export interface SubscriberForms {
   subscriberProfesion: FormControl<string>;
 }
 
+export interface SubscriberFormsData {
+  identityDocType: string;
+  identityDoc: Files;
+  subscriberFullname: string;
+  subscriberPhone: string;
+  subscriberEmail: string;
+  subscriberPartNumber: string;
+  subscriberDateOfBirth: string;
+  subscriberProfesion: string;
+}
+
 export interface InsuredMedicalQuestionnaireForms {
   insuredSizes: FormControl<number | null>;
   insuredWeight: FormControl<number | null>;

@@ -5,7 +5,10 @@ import { CommunCheckedValableAcountModaleComponent } from "&app/@shares/componen
 import { FILES } from "&app/@shares/constants";
 import { PaymentMethodeResponse } from "&app/@shares/models/payment.module";
 import { PaymentMethod } from "&app/agent-modules/models/molo-molo.module";
-import { SubscriptionPackObsequeForms } from "&app/agent-modules/models/pack-obseque.module";
+import {
+  SubscriberFormsData,
+  SubscriptionPackObsequeForms,
+} from "&app/agent-modules/models/pack-obseque.module";
 import { Component, ViewChild } from "@angular/core";
 import { FormArray, FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { MatDialog } from "@angular/material/dialog";
@@ -41,101 +44,32 @@ export class SubscriptionPackObsequeComponent {
     setTimeout(() => {
       this.myStepper.selectedIndex = 3;
 
-      const subscriberDateOfBirth =
-        this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-          .subscriberDateOfBirth;
+      const subscriberForms: SubscriberFormsData =
+        this.subscriptionPackObsequeForms.get("subscriberForms")?.value;
+      const medicalForms = this.subscriptionPackObsequeForms.get(
+        "insuredMedicalQuestionnaireForms",
+      )?.value;
+      const insuredInfoForms = this.subscriptionPackObsequeForms.get(
+        "insuredInformationForms",
+      )?.value;
 
       const formatedDate = this.datePipeTransformService.dateTransform(
-        subscriberDateOfBirth as unknown as Date,
+        subscriberForms.subscriberDateOfBirth as unknown as Date,
         "dd/MM/yyyy",
       );
 
-      this.subscriptionPackObsequeForms.get("summaryForms")?.patchValue({
-        identityDocType:
-          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-            .identityDocType,
-        identityDoc:
-          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-            .identityDoc,
-        subscriberFullname:
-          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-            .subscriberFullname,
-        subscriberPhone:
-          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-            .subscriberPhone,
-        subscriberEmail:
-          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-            .subscriberEmail,
-        subscriberPartNumber:
-          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-            .subscriberPartNumber,
+      const summaryPatch = {
+        ...subscriberForms,
         subscriberDateOfBirth: formatedDate,
-        subscriberProfesion:
-          this.subscriptionPackObsequeForms.get("subscriberForms")?.value
-            .subscriberProfesion,
-        insuredSizes: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.insuredSizes,
-        insuredWeight: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.insuredWeight,
-        hasHeartHistory: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hasHeartHistory,
-        hasSeriousIllnesses: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hasSeriousIllnesses,
-        seriousIllnesses: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.seriousIllnesses,
-        hasDiabetes: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hasDiabetes,
-        diabetesDisease: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.diabetesDisease,
-        hasBronchopulmonaryDisease: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hasBronchopulmonaryDisease,
-        bronchopulmonaryDisease: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.bronchopulmonaryDisease,
-        hasBloodDisease: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hasBloodDisease,
-        bloodDisease: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.bloodDisease,
-        hasHepatitis: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hasHepatitis,
-        hepatitis: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hepatitis,
-        hasAllergiesAndAsthme: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hasAllergiesAndAsthme,
-        hasHeartProblems: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hasHeartProblems,
-        heartProblems: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.heartProblems,
-        hasGynecologicalDiseases: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hasGynecologicalDiseases,
-        hasMetabolicDiseases: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.hasMetabolicDiseases,
-        sincereResponse: this.subscriptionPackObsequeForms.get(
-          "insuredMedicalQuestionnaireForms",
-        )?.value.sincereResponse,
-        insuredPersons: this.subscriptionPackObsequeForms.get(
-          "insuredInformationForms",
-        )?.value.insuredPersons,
+        ...medicalForms,
+        insuredPersons: insuredInfoForms.insuredPersons,
         sign: "",
         agreementTermsUse: false,
-      });
+      };
+
+      this.subscriptionPackObsequeForms
+        .get("summaryForms")
+        ?.patchValue(summaryPatch);
     }, 1);
 
     console.log("Form Values:", this.subscriptionPackObsequeForms.value);

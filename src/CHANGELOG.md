@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [standard-version](https://github.com/conventional-changelog/standard-version) for commit guidelines.
 
+## [1.79.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.78.0...v1.79.0) (2025-08-22)
+
+
+### Features
+
+* **insure-medical-question:** forms implemntation ([c830988](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/c830988dce1bd3868a21c9ec267530cd00e0a554))
+* **pack-obseque:** subscription insurance information forms implementation ([478aad0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/478aad0562575e89db12f9cc40f5aec56658173a))
+* **quote-card:** stylesheet card views ([3b3e4b1](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/3b3e4b1fada969b9e93cbd4ffe6c689ce854713c))
+* **sommary-forms:** forms implemntation ([b51faec](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/b51faec97c0cecead7aca3a83228da1bc2dc60b2))
+* **subscription:** subscrber forms testing implementation ([348fdcb](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/348fdcbbee80dc34e2fd79941e102d477bbe4603))
+* **subscription:** subscrber forms testing implementation ([8870569](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/8870569587c94583df3f67321c104a2c03a3b525))
+* **subscription:** subscription paiment forms implementation ([099168b](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/099168bf4707e404e823402f896385aaf2b038bd))
+
+
+### Bug Fixes
+
+* **subscription-pack-obseque:** fixing folders namming anomalies ([97750c5](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/commit/97750c5f7b0620616e75c4ab1072d1e06aefdf84))
+
 ## [1.78.0](https://git.box.africa/box-africa/azci/web-portal/agent/front-end/compare/v1.76.16...v1.78.0) (2025-08-14)
 
 
